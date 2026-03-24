@@ -52,7 +52,7 @@
       "id": "damage",
       "label": "Damage",
       "abilities": [
-        { "name": "STARTING POSITION", "symbol": "square", "summary": "All warriors must start the game with this square showing.", "description": "Before every Mage Knight battle, all warriors' combat dials must show this green square. This square is often split with another damage special ability color." },
+        { "name": "STARTING POSITION", "symbol": "square", "color": "#00ba00", "summary": "All warriors must start the game with this square showing.", "description": "Before every Mage Knight battle, all warriors' combat dials must show this green square. This square is often split with another damage special ability color." },
         { "name": "BERSERK",           "symbol": "square", "summary": "This warrior cannot make ranged combat attacks.", "description": "This warrior may not be given a ranged combat action and may not capture or be captured. If this warrior already controls a captive, this warrior immediately eliminates that captive." },
         { "name": "MAGIC ENHANCEMENT", "symbol": "square", "summary": "This warrior improves the damage delivered by friendly ranged combat attacks.", "description": "Any friendly figure given a ranged combat action while in base contact with this warrior will inflict 1 extra click of damage to any opposing figure(s) successfully hit by the attack." },
         { "name": "BATTLE FURY",       "symbol": "square", "summary": "This warrior cannot capture or be captured.", "description": "This warrior cannot capture or be captured. If this warrior already controls a captive: the captive is released, is no longer controlled by this warrior, and may be given actions normally." },

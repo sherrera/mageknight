@@ -166,10 +166,13 @@ function showStatus(message: string, variant: 'success' | 'danger'): void {
 function renderReference(colorMap: Map<string, string>): string {
   const categories = referenceData.categories.map((cat) => `
     <section class="ref-category">
-      <h3 class="ref-category__title">${cat.label} Abilities</h3>
-      <div class="ref-ability-list">
+      <button type="button" class="ref-category__toggle" aria-expanded="true" data-category="${cat.id}">
+        <sl-icon name="chevron-up" class="ref-category__chevron"></sl-icon>
+        <span>${cat.label} Abilities</span>
+      </button>
+      <div class="ref-ability-list" id="ref-cat-${cat.id}">
         ${cat.abilities.map((ab) => {
-          const color = colorMap.get(ab.name) ?? '#6b7280';
+          const color = (ab as { color?: string }).color ?? colorMap.get(ab.name) ?? '#6b7280';
           return `
           <div class="ref-ability" data-ability-name="${ab.name.toLowerCase()}">
             <div class="ref-ability__header">
@@ -182,6 +185,7 @@ function renderReference(colorMap: Map<string, string>): string {
         }).join('')}
       </div>
     </section>`).join('');
+
 
   return `
     <div class="ref-filter-wrap">
@@ -200,6 +204,18 @@ function renderReference(colorMap: Map<string, string>): string {
     ${categories}`;
 }
 
+function wireToggles(): void {
+  document.querySelectorAll<HTMLElement>('.ref-category__toggle').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const catId = btn.dataset.category!;
+      const list = document.getElementById(`ref-cat-${catId}`)!;
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      list.classList.toggle('ref-ability-list--collapsed', expanded);
+    });
+  });
+}
+
 function wireFilter(): void {
   const input = document.getElementById('ref-filter') as HTMLElement & { value: string };
   if (!input) return;
@@ -210,11 +226,17 @@ function wireFilter(): void {
       const name = el.dataset.abilityName ?? '';
       el.style.display = !q || name.includes(q) ? '' : 'none';
     });
-    // Hide category headers that have no visible abilities
+    // Hide categories with no matches; expand those that do
     document.querySelectorAll<HTMLElement>('.ref-category').forEach((section) => {
       const visible = Array.from(section.querySelectorAll<HTMLElement>('.ref-ability'))
         .some((el) => el.style.display !== 'none');
       section.style.display = visible ? '' : 'none';
+      if (visible && q) {
+        const btn = section.querySelector<HTMLElement>('.ref-category__toggle')!;
+        const list = section.querySelector<HTMLElement>('.ref-ability-list')!;
+        btn.setAttribute('aria-expanded', 'true');
+        list.classList.remove('ref-ability-list--collapsed');
+      }
     });
   }
 
@@ -245,6 +267,7 @@ async function init(): Promise<void> {
   const colorMap = new Map(apiAbilities.map((a) => [a.name, a.color ?? '#6b7280']));
 
   document.getElementById('abilities-reference')!.innerHTML = renderReference(colorMap);
+  wireToggles();
   wireFilter();
 
   // Management section — skip in public mode
