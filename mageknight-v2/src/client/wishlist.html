@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mage Knight — Wishlist</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn/themes/light.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn/themes/dark.css" />
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn/shoelace-autoloader.js"></script>
+
+    <link rel="stylesheet" href="./styles/main.css" />
+    <link rel="stylesheet" href="./styles/wishlist.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1 class="app-header__title">Mage Knight</h1>
+      <nav class="app-header__nav">
+        <a href="/">Browse</a>
+        <a href="/collection.html">Collection</a>
+        <a href="/armies.html" data-public-hide>Army Builder</a>
+        <a href="/abilities.html">Abilities</a>
+        <a href="/wishlist.html" class="active" data-public-hide>Wishlist</a>
+      </nav>
+      <div class="app-header__actions">
+        <a href="https://github.com/sherrera/mageknight" target="_blank" rel="noopener" aria-label="GitHub"><sl-icon name="github"></sl-icon></a>
+        <sl-icon-button id="btn-dark-mode" name="moon" label="Toggle dark mode"></sl-icon-button>
+      </div>
+    </header>
+
+    <main class="wishlist-layout">
+      <div class="wishlist-header">
+        <h2 class="wishlist-title">Wishlist</h2>
+        <p class="wishlist-count" id="wishlist-count">Loading…</p>
+      </div>
+
+      <div id="wishlist-list">
+        <p class="state-message">Loading…</p>
+      </div>
+    </main>
+
+    <script type="module" src="./wishlist.ts"></script>
+  </body>
+</html>

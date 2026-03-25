@@ -410,3 +410,11 @@ html.stat-tiers .stat--g3 .stat-value { font-weight: var(--sl-font-weight-bold);
   color: var(--sl-color-success-300);
 }
 
+
+/* ---- Wishlist heart button on browse cards ---- */
+.wishlist-btn {
+  color: var(--sl-color-neutral-400);
+}
+.wishlist-btn--active {
+  color: var(--sl-color-danger-600);
+}

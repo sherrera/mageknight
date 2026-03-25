@@ -43,6 +43,39 @@ async function addToCollection(miniatureId: number): Promise<void> {
 }
 
 // ---------------------------------------------------------------------------
+// Wishlist state
+// ---------------------------------------------------------------------------
+
+const wishlistSet = new Set<number>();
+
+async function loadWishlistState(): Promise<void> {
+  try {
+    const res = await fetch('/api/wishlist');
+    if (!res.ok) return;
+    const items: Array<{ miniature: { id: number } }> = await res.json();
+    items.forEach((i) => wishlistSet.add(i.miniature.id));
+  } catch {
+    // Non-fatal
+  }
+}
+
+async function toggleWishlist(miniatureId: number): Promise<void> {
+  if (wishlistSet.has(miniatureId)) {
+    const res = await fetch(`/api/wishlist/${miniatureId}`, { method: 'DELETE' });
+    if (!res.ok) throw new Error('Failed to remove from wishlist');
+    wishlistSet.delete(miniatureId);
+  } else {
+    const res = await fetch('/api/wishlist', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ miniature_id: miniatureId }),
+    });
+    if (!res.ok) throw new Error('Failed to add to wishlist');
+    wishlistSet.add(miniatureId);
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Sort state — browse-specific, not part of the shared filter panel
 // ---------------------------------------------------------------------------
 
@@ -99,18 +132,32 @@ async function fetchMinis(state: FilterState): Promise<Miniature[]> {
 
 let publicMode = false;
 
+function wishlistBtn(id: number): string {
+  const wishlisted = wishlistSet.has(id);
+  return `<sl-icon-button
+    name="${wishlisted ? 'heart-fill' : 'heart'}"
+    label="${wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}"
+    data-action="wishlist"
+    data-id="${id}"
+    class="wishlist-btn${wishlisted ? ' wishlist-btn--active' : ''}"
+    title="${wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}"
+  ></sl-icon-button>`;
+}
+
 function browseActions(mini: Miniature): string {
   if (publicMode) return '';
   const qty = ownedMap.get(mini.id);
   if (qty) {
     return `
       <span class="owned-badge">✓ Owned ×${qty}</span>
-      <sl-icon-button name="plus-circle" label="Add another" data-action="add" data-id="${mini.id}" style="margin-left:auto"></sl-icon-button>`;
+      <sl-icon-button name="plus-circle" label="Add another" data-action="add" data-id="${mini.id}" style="margin-left:auto"></sl-icon-button>
+      ${wishlistBtn(mini.id)}`;
   }
   return `
     <sl-button size="small" variant="primary" outline data-action="add" data-id="${mini.id}" style="width:100%">
       Add to collection
-    </sl-button>`;
+    </sl-button>
+    ${wishlistBtn(mini.id)}`;
 }
 
 let currentMinis: Miniature[] = [];
@@ -179,18 +226,35 @@ async function init(): Promise<void> {
   const sortByEl = document.getElementById('filter-sort-by') as HTMLElement & { value: string };
   sortByEl.addEventListener('sl-change', () => { sortBy = sortByEl.value; refresh(); });
 
-  // Add-to-collection via event delegation on the grid
+  // Grid click delegation — add-to-collection and wishlist toggle
   document.getElementById('cards-grid')!.addEventListener('click', async (e: Event) => {
-    const btn = (e.target as HTMLElement).closest('[data-action="add"]') as HTMLElement | null;
-    if (!btn) return;
-    const id = Number(btn.dataset.id);
-    try {
-      await addToCollection(id);
-      const mini = currentMinis.find((m) => m.id === id);
-      const card = document.querySelector<HTMLElement>(`.mini-card[data-id="${id}"]`);
-      if (card && mini) card.outerHTML = renderCard(mini, { actions: browseActions(mini) });
-    } catch (err) {
-      console.error(err);
+    const target = e.target as HTMLElement;
+
+    const addBtn = target.closest('[data-action="add"]') as HTMLElement | null;
+    if (addBtn) {
+      const id = Number(addBtn.dataset.id);
+      try {
+        await addToCollection(id);
+        const mini = currentMinis.find((m) => m.id === id);
+        const card = document.querySelector<HTMLElement>(`.mini-card[data-id="${id}"]`);
+        if (card && mini) card.outerHTML = renderCard(mini, { actions: browseActions(mini) });
+      } catch (err) {
+        console.error(err);
+      }
+      return;
+    }
+
+    const wlBtn = target.closest('[data-action="wishlist"]') as HTMLElement | null;
+    if (wlBtn) {
+      const id = Number(wlBtn.dataset.id);
+      try {
+        await toggleWishlist(id);
+        const mini = currentMinis.find((m) => m.id === id);
+        const card = document.querySelector<HTMLElement>(`.mini-card[data-id="${id}"]`);
+        if (card && mini) card.outerHTML = renderCard(mini, { actions: browseActions(mini) });
+      } catch (err) {
+        console.error(err);
+      }
     }
   });
 
@@ -218,7 +282,7 @@ async function init(): Promise<void> {
   }
 
   setupAbilityPopup();
-  await loadCollectionState();
+  await Promise.all([loadCollectionState(), loadWishlistState()]);
   await refresh();
 }
 

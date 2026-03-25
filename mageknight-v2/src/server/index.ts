@@ -8,6 +8,7 @@ import collectionRouter from './routes/collection';
 import armiesRouter from './routes/armies';
 import metricsRouter from './routes/metrics';
 import abilitiesRouter from './routes/abilities';
+import wishlistRouter from './routes/wishlist';
 
 const app = express();
 const PORT = process.env.PORT ?? 3000;
@@ -63,6 +64,7 @@ app.use('/api/minis/metrics', metricsRouter);
 app.use('/api/collection', collectionRouter);
 app.use('/api/armies', armiesRouter);
 app.use('/api/abilities', abilitiesRouter);
+app.use('/api/wishlist', wishlistRouter);
 
 /**
  * Health check — verifies the server is up and the DB is reachable.
