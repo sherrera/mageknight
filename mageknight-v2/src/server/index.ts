@@ -38,6 +38,8 @@ const PUBLIC_MODE = process.env.PUBLIC_MODE === 'true';
 if (PUBLIC_MODE) {
   app.use((req, res, next) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') {
+      // Allow the metrics regenerate endpoint through — it has its own secret check
+      if (req.path === '/api/minis/metrics/regenerate') { next(); return; }
       res.status(403).json({ error: 'Read-only mode' });
       return;
     }
