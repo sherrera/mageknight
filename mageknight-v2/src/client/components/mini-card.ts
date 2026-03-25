@@ -195,9 +195,9 @@ function renderScores(mini: Miniature): string {
   if (mini.peak_score == null && mini.sustained_score == null && mini.overall_score == null) return '';
   return `
     <div class="mini-card__scores">
-      ${scoreBadge('Peak',      mini.peak_score,      'score-badge--peak')}
-      ${scoreBadge('Sustained', mini.sustained_score, 'score-badge--sustained')}
-      ${scoreBadge('Overall',   mini.overall_score,   'score-badge--overall')}
+      ${scoreBadge('Efficiency', mini.peak_score,      'score-badge--peak')}
+      ${scoreBadge('Power',      mini.sustained_score, 'score-badge--sustained')}
+      ${scoreBadge('Rating',     mini.overall_score,   'score-badge--overall')}
     </div>`;
 }
 

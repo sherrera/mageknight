@@ -1,25 +1,17 @@
 /**
  * Scoring engine — computes three per-miniature scores and writes them to the DB.
  *
- * PEAK SCORE (0–100)
- *   How efficient is this mini's opening click compared to similarly-priced minis?
- *   Raw stat sum on click 1 ÷ point_cost → percentile within cost bracket.
- *   Ability bonus from click 1 abilities applied after percentile.
- *   Raw stats used (not weighted) because we're asking a relative question:
- *   "is this click better than its peers?" not "how strong is it absolutely?"
+ * EFFICIENCY SCORE (0–100)  [stored in peak_score column]
+ *   total_strategic_value / (cost + DAMPING) → normalised to collection range.
+ *   "How much do you get per point?" Strategic stat weights + per-click ability
+ *   bonuses. Damped so cheap minis don't dominate via ratio alone.
  *
- * SUSTAINED SCORE (0–100)
- *   Same as peak but using the average raw stat sum across all live clicks.
- *   Tells you whether the mini stays useful after click 1 or burns out quickly.
- *   Wide gap between peak and sustained = single-use/disposable profile.
+ * POWER SCORE (0–100)  [stored in sustained_score column]
+ *   total_strategic_value → normalised to collection range. No cost factor.
+ *   "How much does this mini hit, period?" Pure absolute output.
  *
- * OVERALL SCORE (0–100)
- *   Cross-bracket. Uses the exponential stat value maps (same as the old system)
- *   because here we're asking an absolute question: how strong is this click?
- *   Attack 10 is categorically different from attack 7 in game terms; the
- *   exponential scale captures that. Abilities also included in the numerator.
- *   Efficiency = weighted_value / (point_cost + DAMPING) → global percentile.
- *   DAMPING prevents a 5-pt mini from dominating by having great stats/cost ratio.
+ * RATING SCORE (0–100)  [stored in overall_score column]
+ *   (Efficiency + Power) / 2. Rewards minis that are both strong and good value.
  *
  * Ability categories are stored in the abilities.weight_category column so the
  * user can adjust them via the UI without rewriting code. A seed pass sets
@@ -92,6 +84,28 @@ const STAT_MAPS: Record<string, Record<number, number>> = {
     // 4+: strong — kills most minis in 1-2 hits even through defenses.
     0:0,  1:15, 2:35, 3:70, 4:90, 5:100,6:105,7:108,8:110
   },
+};
+
+// Strategic speed map — used by W.Value only (not Overall).
+// Below speed 6: heavy penalty (mini can't initiate or position).
+// Speed 6: viability floor (~same as current).
+// Speed 7+: slightly super-linear reward (threat projection, opponent loses choice).
+const SPEED_MAP_STRATEGIC: Record<number, number> = {
+  0:0,  1:2,  2:4,  3:6,  4:8,  5:16, 6:30, 7:42, 8:54, 9:66,
+  10:76,11:83,12:88,13:92,14:95,15:97,16:99,17:100,18:100
+};
+
+function strategicWeightedSum(cs: { speed: number | null; attack: number | null; defense: number | null; damage: number | null }): number {
+  const spd = cs.speed ?? 0;
+  const speedVal = SPEED_MAP_STRATEGIC[Math.min(spd, 18)] ?? 0;
+  return speedVal + statMapValue('attack', cs.attack) + statMapValue('defense', cs.defense) + statMapValue('damage', cs.damage);
+}
+
+// Per-click ability value — used by W.Value only.
+// Added to each click's strategic weighted sum so ability duration is naturally captured:
+// a mini with INVULNERABILITY on 6 clicks contributes 6× vs 1× on a single click.
+const PER_CLICK_ABILITY_VALUE: Record<string, number> = {
+  high: 35, medium: 18, low: 5, neutral: 0, negative: -25,
 };
 
 // How much each ability category adjusts the bracket-percentile scores (peak/sustained).
@@ -182,13 +196,13 @@ function weightedSum(cs: { speed: number | null; attack: number | null; defense:
          statMapValue('defense', cs.defense) + statMapValue('damage', cs.damage);
 }
 
-/** Percentile rank using midpoint formula: (rank - 0.5) / n * 100.
- *  Gives the lowest value ~0 and the highest ~100, with even spread between. */
-function percentileRank(allValues: number[], value: number): number {
-  const sorted = [...allValues].sort((a, b) => a - b);
-  const below  = sorted.filter((v) => v < value).length;
-  const equal  = sorted.filter((v) => v === value).length;
-  return ((below + equal / 2) / sorted.length) * 100;
+/** Normalise to collection range: lowest scores 0, highest scores 100.
+ *  Full scale always used, no dead space at either end. */
+function normaliseToRange(allValues: number[], value: number): number {
+  const min = Math.min(...allValues);
+  const max = Math.max(...allValues);
+  if (max === min) return 50;
+  return ((value - min) / (max - min)) * 100;
 }
 
 function clamp(v: number): number {
@@ -202,9 +216,9 @@ function clamp(v: number): number {
 async function seedAbilityCategories(): Promise<void> {
   const abilities = await db.abilities.findMany({ select: { id: true, name: true, weight_category: true } });
   for (const ability of abilities) {
-    // Apply INITIAL_CATEGORIES when the ability is still at the DB default ('neutral' or null)
-    // and the map has a more specific suggestion. User-set non-neutral values are left alone.
-    const isDefault = ability.weight_category == null || ability.weight_category === 'neutral';
+    // Only seed abilities that have never been set (null). Once a user explicitly
+    // sets a category — even back to neutral — that choice is respected.
+    const isDefault = ability.weight_category == null;
     const suggested = INITIAL_CATEGORIES[ability.name.toUpperCase()];
     if (isDefault && suggested != null) {
       await db.abilities.update({ where: { id: ability.id }, data: { weight_category: suggested } });
@@ -267,11 +281,8 @@ export async function computeScores(): Promise<{ updated: number }> {
   type MiniCalc = {
     id: number;
     bracket: string;
-    peakDensity: number;        // click-1 raw stat sum / point_cost
-    sustainedDensity: number;   // avg live click raw stat sum / point_cost
-    overallEfficiency: number;  // sum of weighted values across all live clicks + ability / (cost + DAMPING)
-    peakAbilityAdj: number;
-    sustainedAbilityAdj: number;
+    peakDensity: number;      // total_strategic_value / (cost + DAMPING)  [efficiency]
+    sustainedDensity: number; // total_strategic_value                      [power]
   };
 
   const calcs: MiniCalc[] = [];
@@ -280,79 +291,57 @@ export async function computeScores(): Promise<{ updated: number }> {
     const cost = mini.point_cost;
     if (!cost || cost <= 0) continue; // can't score free/costed minis
 
-    const liveClicks = mini.click_stats.filter((cs) => !isDead(cs));
+    const liveClicks = mini.click_stats.filter((cs) =>
+      !isDead(cs) &&
+      cs.abilities_click_stats_damage_ability_idToabilities?.name !== 'DEMORALIZED',
+    );
     if (liveClicks.length === 0) continue;
 
     const click1 = liveClicks[0]; // sorted by click_number asc
 
-    // Peak: click-1 raw stat density
-    const peakDensity = rawSum(click1) / cost;
-
-    // Sustained: average live-click raw stat density
-    const avgRaw = liveClicks.reduce((s, cs) => s + rawSum(cs), 0) / liveClicks.length;
-    const sustainedDensity = avgRaw / cost;
-
-    // Overall: sum of weighted stats across ALL live clicks / (cost + DAMPING).
-    // Summing across clicks penalizes glass cannons — a 1-click mini scores
-    // much less than a 6-click mini with the same per-click stats.
-    const totalWeightedValue = liveClicks.reduce((s, cs) => s + weightedSum(cs), 0);
-
-    // Bracket ability adjustments
-    const peakAbilityAdj = clickAbilityCategories(click1)
-      .reduce((s, cat) => s + (BRACKET_ABILITY_ADJ[cat] ?? 0), 0);
-
-    // Sustained: union of abilities across all live clicks (no double-counting)
-    const allAbilityCategories = new Map<string, string>();
-    for (const cs of liveClicks) {
+    const totalRaw            = liveClicks.reduce((s, cs) => s + rawSum(cs), 0);
+    const totalWeightedValue  = liveClicks.reduce((s, cs) => s + weightedSum(cs), 0);
+    const totalStrategicValue = liveClicks.reduce((s, cs) => {
+      // Per-click ability bonus: sum unique abilities on this click, weighted by category
+      const seen = new Set<string>();
+      let abilityBonus = 0;
       for (const ab of [
         cs.abilities_click_stats_speed_ability_idToabilities,
         cs.abilities_click_stats_attack_ability_idToabilities,
         cs.abilities_click_stats_defense_ability_idToabilities,
         cs.abilities_click_stats_damage_ability_idToabilities,
       ]) {
-        if (ab && !allAbilityCategories.has(ab.name)) {
-          allAbilityCategories.set(ab.name, ab.weight_category ?? 'neutral');
+        if (ab && !seen.has(ab.name)) {
+          seen.add(ab.name);
+          abilityBonus += PER_CLICK_ABILITY_VALUE[ab.weight_category ?? 'neutral'] ?? 0;
         }
       }
-    }
-    const sustainedAbilityAdj = Array.from(allAbilityCategories.values())
-      .reduce((s, cat) => s + (BRACKET_ABILITY_ADJ[cat] ?? 0), 0);
+      return s + strategicWeightedSum(cs) + abilityBonus;
+    }, 0);
 
-    // Overall ability bonus: union of all abilities across all live clicks
-    const overallAbilityBonus = Array.from(allAbilityCategories.values())
-      .reduce((s, cat) => s + (OVERALL_ABILITY_BONUS[cat] ?? 0), 0);
-    const overallEfficiency = (totalWeightedValue + overallAbilityBonus) / (cost + DAMPING);
+    // Weighted Value (peak_score column): total strategic-weighted output per point
+    // DAMPING prevents cheap minis from dominating via inflated cost ratio
+    const peakDensity = totalStrategicValue / (cost + DAMPING);
+
+    // Power (sustained_score column): total strategic output, no cost factor
+    const sustainedDensity = totalStrategicValue;
 
     calcs.push({
-      id:               mini.id,
-      bracket:          bracketFor(cost),
+      id:            mini.id,
+      bracket:       bracketFor(cost),
       peakDensity,
       sustainedDensity,
-      overallEfficiency,
-      peakAbilityAdj,
-      sustainedAbilityAdj,
     });
   }
 
-  // Group by bracket for percentile computation
-  const brackets = new Map<string, MiniCalc[]>();
-  for (const c of calcs) {
-    if (!brackets.has(c.bracket)) brackets.set(c.bracket, []);
-    brackets.get(c.bracket)!.push(c);
-  }
-
-  // Global arrays for overall score percentile
-  const allOverall = calcs.map((c) => c.overallEfficiency);
+  const allPeakDensities      = calcs.map((c) => c.peakDensity);
+  const allSustainedDensities = calcs.map((c) => c.sustainedDensity);
 
   // Write scores back to DB in a single transaction
   const updates = calcs.map((c) => {
-    const bracketMinis  = brackets.get(c.bracket)!;
-    const peakPcts      = bracketMinis.map((m) => m.peakDensity);
-    const sustainedPcts = bracketMinis.map((m) => m.sustainedDensity);
-
-    const peakScore      = clamp(percentileRank(peakPcts, c.peakDensity) + c.peakAbilityAdj);
-    const sustainedScore = clamp(percentileRank(sustainedPcts, c.sustainedDensity) + c.sustainedAbilityAdj);
-    const overallScore   = clamp(percentileRank(allOverall, c.overallEfficiency));
+    const peakScore      = clamp(normaliseToRange(allPeakDensities,      c.peakDensity));
+    const sustainedScore = clamp(normaliseToRange(allSustainedDensities, c.sustainedDensity));
+    const overallScore   = (peakScore + sustainedScore) / 2;
 
     return db.miniatures.update({
       where: { id: c.id },

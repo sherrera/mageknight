@@ -147,7 +147,7 @@ export function applyFilters<T extends Filterable>(items: T[], state: FilterStat
   });
 }
 
-export type SortField = 'name' | 'point_cost' | 'set_name' | 'rank' | 'overall_score' | 'peak_score' | 'sustained_score';
+export type SortField = 'name' | 'point_cost' | 'range' | 'peak_score' | 'sustained_score' | 'overall_score';
 
 export function applySort<T extends Filterable>(items: T[], field: SortField, order: 'asc' | 'desc'): T[] {
   return [...items].sort((a, b) => {
