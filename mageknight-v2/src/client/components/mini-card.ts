@@ -46,6 +46,7 @@ export interface Miniature {
   peak_score: number | null;
   sustained_score: number | null;
   overall_score: number | null;
+  mounted: boolean;
 }
 
 export interface CardOptions {
@@ -256,7 +257,8 @@ export function setupAbilityPopup(): void {
 }
 
 export function renderCard(mini: Miniature, options: CardOptions = {}): string {
-  const img       = mini.image_url ?? '/images/No_Image_Available.jpg';
+  const imgFallback = mini.image_url ?? '/images/No_Image_Available.jpg';
+  const imgWebp     = `/images-webp/${mini.id}.webp`;
   const name      = mini.name ?? 'Unknown';
   const rank      = mini.rank?.toUpperCase() ?? '?';
   const setLabel  = [mini.set_display_name ?? mini.set_name, mini.collector_number != null ? `#${mini.collector_number}` : null]
@@ -284,7 +286,10 @@ export function renderCard(mini: Miniature, options: CardOptions = {}): string {
   return `
     <div class="mini-card rank--${rankClass(mini.rank)}" data-id="${mini.id}">
       <div class="mini-card__image-wrap">
-        <img class="mini-card__image" src="${img}" alt="${name}" loading="lazy" />
+        <picture>
+          <source srcset="${imgWebp}" type="image/webp" />
+          <img class="mini-card__image" src="${imgFallback}" alt="${name}" loading="lazy" />
+        </picture>
         <span class="mini-card__rank-pill rank--${rankClass(mini.rank)}">${rank}</span>
       </div>
 

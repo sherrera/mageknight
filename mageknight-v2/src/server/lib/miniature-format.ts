@@ -73,6 +73,7 @@ export function formatMiniature(m: MiniatureRow) {
     peak_score:      (m as { peak_score?: number | null }).peak_score      ?? null,
     sustained_score: (m as { sustained_score?: number | null }).sustained_score ?? null,
     overall_score:   (m as { overall_score?: number | null }).overall_score   ?? null,
+    mounted:         (m as { mounted?: boolean }).mounted ?? false,
     // Rewrite the legacy /static/images/ path to the web-optimised WebPs.
     image_url: m.image_url
       ? m.image_url.replace('/static/images/', '/images-webp/').replace(/\.(jpe?g|png)$/i, '.webp')

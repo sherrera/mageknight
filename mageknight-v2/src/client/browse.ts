@@ -76,6 +76,7 @@ async function toggleWishlist(miniatureId: number): Promise<void> {
 }
 
 // ---------------------------------------------------------------------------
+// ---------------------------------------------------------------------------
 // Sort state — browse-specific, not part of the shared filter panel
 // ---------------------------------------------------------------------------
 
@@ -101,7 +102,7 @@ async function fetchFilters(): Promise<FilterOptions> {
 async function fetchMinis(state: FilterState): Promise<Miniature[]> {
   const params = new URLSearchParams();
 
-  if (state.name)      params.set('name',        state.name);
+  if (state.name)        params.set('name',         state.name);
   if (state.minCost)   params.set('min_cost',     state.minCost);
   if (state.maxCost)   params.set('max_cost',     state.maxCost);
   if (state.minSpeed)  params.set('min_speed',    state.minSpeed);
@@ -111,6 +112,9 @@ async function fetchMinis(state: FilterState): Promise<Miniature[]> {
   if (state.minRange)  params.set('min_range',    state.minRange);
   if (state.maxRange)  params.set('max_range',    state.maxRange);
   if (state.minClicks) params.set('min_clicks',   state.minClicks);
+  if (state.minRating) params.set('min_rating',   state.minRating);
+  if (state.minArc)    params.set('min_arc',      state.minArc);
+  if (state.mounted)   params.set('mounted',      state.mounted);
 
   state.factions.forEach((f) => params.append('faction',       f));
   state.ranks.forEach((r)    => params.append('rank',          r));
@@ -143,6 +147,7 @@ function wishlistBtn(id: number): string {
     title="${wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}"
   ></sl-icon-button>`;
 }
+
 
 function browseActions(mini: Miniature): string {
   if (publicMode) return '';
@@ -255,7 +260,9 @@ async function init(): Promise<void> {
       } catch (err) {
         console.error(err);
       }
+      return;
     }
+
   });
 
   // Load filter options and mount the shared panel

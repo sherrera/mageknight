@@ -12,9 +12,8 @@ interface ArmySummary {
   name: string;
   description: string | null;
   created_at: string | null;
-  mini_count: number;
-  total_quantity: number;
   total_points: number;
+  miniatures: Array<{ name: string | null; rank: string | null; point_cost: number | null; quantity: number }>;
 }
 
 // ---------------------------------------------------------------------------
@@ -27,11 +26,13 @@ async function fetchArmies(): Promise<ArmySummary[]> {
   return res.json();
 }
 
-async function createArmy(name: string, description: string): Promise<ArmySummary> {
+const DEFAULT_ARMY_NAME = 'New Army';
+
+async function createArmy(name: string): Promise<ArmySummary> {
   const res = await fetch('/api/armies', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ name, description: description || undefined }),
+    body: JSON.stringify({ name }),
   });
   if (!res.ok) throw new Error('Failed to create army');
   return res.json();
@@ -46,32 +47,52 @@ async function deleteArmy(id: number): Promise<void> {
 // Rendering
 // ---------------------------------------------------------------------------
 
-function renderArmyCard(a: ArmySummary): string {
+function renderArmyRow(a: ArmySummary): string {
+  const miniList = a.miniatures.length > 0
+    ? a.miniatures.map((m) => {
+        const rankClass = m.rank ? `rank--${m.rank.toLowerCase()}` : '';
+        const qty = m.quantity > 1 ? ` ×${m.quantity}` : '';
+        const cost = m.point_cost != null ? ` (${(m.point_cost) * m.quantity})` : '';
+        return `<span class="army-row__mini ${rankClass}">${m.name ?? '—'}${qty}${cost}</span>`;
+      }).join('')
+    : '<span class="army-row__empty">No minis yet</span>';
+
   return `
-    <div class="army-card" data-army-id="${a.id}">
-      <p class="army-card__name">${a.name}</p>
-      ${a.description ? `<p class="army-card__description">${a.description}</p>` : ''}
-      <div class="army-card__stats">
-        <span class="army-card__stat"><strong>${a.mini_count}</strong> type${a.mini_count !== 1 ? 's' : ''}</span>
-        <span class="army-card__stat"><strong>${a.total_quantity}</strong> piece${a.total_quantity !== 1 ? 's' : ''}</span>
-        <span class="army-card__stat"><strong>${a.total_points}</strong> pts</span>
-      </div>
-      <div class="army-card__actions" data-stop-nav>
+    <tr class="army-row" data-army-id="${a.id}">
+      <td class="army-row__name">
+        ${a.name}
+        ${a.description ? `<span class="army-row__desc">${a.description}</span>` : ''}
+      </td>
+      <td class="army-row__points">${a.total_points} pts</td>
+      <td class="army-row__minis">${miniList}</td>
+      <td class="army-row__actions" data-stop-nav>
         <sl-icon-button name="trash" label="Delete army" data-action="delete" data-id="${a.id}"
           style="color:var(--sl-color-danger-600)"></sl-icon-button>
-      </div>
-    </div>`;
+      </td>
+    </tr>`;
 }
 
 let armies: ArmySummary[] = [];
 
 function renderGrid(): void {
   const grid = document.getElementById('army-cards')!;
-  if (armies.length === 0) {
+  const visible = armies.filter((a) => a.name !== DEFAULT_ARMY_NAME);
+  if (visible.length === 0) {
     grid.innerHTML = '<p class="state-message">No armies yet. Create one to get started.</p>';
     return;
   }
-  grid.innerHTML = armies.map(renderArmyCard).join('');
+  grid.innerHTML = `
+    <table class="armies-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Points</th>
+          <th>Minis</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>${visible.map(renderArmyRow).join('')}</tbody>
+    </table>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -113,31 +134,16 @@ async function init(): Promise<void> {
       return;
     }
 
-    // Navigate to army detail on card click (but not on action button clicks)
-    const card = (e.target as HTMLElement).closest<HTMLElement>('.army-card');
-    if (card) {
-      window.location.href = `/army.html?id=${card.dataset.armyId}`;
+    // Navigate to army detail on row click (but not on action button clicks)
+    const row = (e.target as HTMLElement).closest<HTMLElement>('.army-row');
+    if (row && !(e.target as HTMLElement).closest('[data-stop-nav]')) {
+      window.location.href = `/army.html?id=${row.dataset.armyId}`;
     }
   });
 
-  // New army dialog
-  const dialog   = document.getElementById('new-army-dialog') as HTMLElement & { show(): void; hide(): void };
-  const nameEl   = document.getElementById('new-army-name')        as HTMLElement & { value: string };
-  const descEl   = document.getElementById('new-army-description') as HTMLElement & { value: string };
-
-  document.getElementById('btn-new-army')!.addEventListener('click', () => {
-    nameEl.value = '';
-    descEl.value = '';
-    dialog.show();
-  });
-  document.getElementById('btn-cancel-new-army')!.addEventListener('click', () => dialog.hide());
-  document.getElementById('btn-confirm-new-army')!.addEventListener('click', async () => {
-    const name = nameEl.value.trim();
-    if (!name) return;
+  document.getElementById('btn-new-army')!.addEventListener('click', async () => {
     try {
-      const army = await createArmy(name, descEl.value.trim());
-      dialog.hide();
-      // Navigate directly to the new army's builder page
+      const army = await createArmy(DEFAULT_ARMY_NAME);
       window.location.href = `/army.html?id=${army.id}`;
     } catch (err) { console.error(err); }
   });

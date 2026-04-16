@@ -418,3 +418,9 @@ html.stat-tiers .stat--g3 .stat-value { font-weight: var(--sl-font-weight-bold);
 .wishlist-btn--active {
   color: var(--sl-color-danger-600);
 }
+.mounted-btn {
+  color: var(--sl-color-neutral-400);
+}
+.mounted-btn--active {
+  color: var(--sl-color-warning-600);
+}

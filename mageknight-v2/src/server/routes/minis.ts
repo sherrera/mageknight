@@ -91,6 +91,9 @@ router.get('/', async (req, res, next) => {
       max_range,
       range_targets,
       min_clicks,
+      min_rating,
+      min_arc,
+      mounted,
       sort_by = 'name',
       sort_order = 'asc',
     } = req.query;
@@ -107,6 +110,8 @@ router.get('/', async (req, res, next) => {
     if (name) {
       where.name = { contains: name as string, mode: 'insensitive' };
     }
+
+
 
     if (factions.length > 0) {
       where.miniature_factions = { some: { factions: { name: { in: factions } } } };
@@ -172,8 +177,8 @@ router.get('/', async (req, res, next) => {
       where.AND = andConditions;
     }
 
-    const simpleFields  = ['name', 'point_cost', 'set_name', 'rank'] as const;
-    const nullableFields = ['peak_score', 'sustained_score', 'overall_score'] as const;
+    const simpleFields  = ['name', 'set_name', 'rank'] as const;
+    const nullableFields = ['point_cost', 'range', 'peak_score', 'sustained_score', 'overall_score'] as const;
     type SimpleField   = (typeof simpleFields)[number];
     type NullableField = (typeof nullableFields)[number];
     const order = sort_order === 'desc' ? 'desc' : 'asc';
@@ -190,6 +195,17 @@ router.get('/', async (req, res, next) => {
         : 'name';
       orderBy = { [field]: order };
     }
+
+    if (min_rating) {
+      where.overall_score = { gte: Number(min_rating) };
+    }
+
+    if (min_arc) {
+      where.arc = { gte: Number(min_arc) };
+    }
+
+    if (mounted === 'yes') where.mounted = true;
+    if (mounted === 'no')  where.mounted = false;
 
     let minis = await db.miniatures.findMany({
       where,

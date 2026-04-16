@@ -3,20 +3,12 @@
  * and a remove button for each.
  */
 
+import { renderCard, type Miniature } from './components/mini-card';
+
 interface WishlistItem {
   id: number;
   added_at: string;
-  miniature: {
-    id: number;
-    name: string | null;
-    set_name: string | null;
-    set_display_name: string | null;
-    rank: string | null;
-    point_cost: number | null;
-    collector_number: number | null;
-    image_url: string | null;
-    factions: string[];
-  };
+  miniature: Miniature;
 }
 
 // ---------------------------------------------------------------------------
@@ -31,12 +23,54 @@ function applyTheme(dark: boolean): void {
 }
 
 // ---------------------------------------------------------------------------
+// Hover preview — same pattern as army.ts roster preview
+// ---------------------------------------------------------------------------
+
+let previewEl: HTMLDivElement | null = null;
+
+function getPreviewEl(): HTMLDivElement {
+  if (!previewEl) {
+    previewEl = document.createElement('div');
+    previewEl.id = 'wishlist-preview';
+    document.body.appendChild(previewEl);
+  }
+  return previewEl;
+}
+
+function showPreview(mini: Miniature, anchor: HTMLElement): void {
+  const el  = getPreviewEl();
+  el.innerHTML = renderCard(mini, {});
+  el.style.display = 'block';
+
+  const rect  = anchor.getBoundingClientRect();
+  const GAP   = 12;
+  const width = 280;
+  let left = rect.right + GAP;
+  let top  = rect.top;
+
+  if (left + width > window.innerWidth - 8) {
+    left = rect.left - width - GAP;
+  }
+  const maxTop = window.innerHeight - el.offsetHeight - 8;
+  top = Math.max(8, Math.min(top, maxTop));
+
+  el.style.left = `${left}px`;
+  el.style.top  = `${top}px`;
+}
+
+function hidePreview(): void {
+  if (previewEl) previewEl.style.display = 'none';
+}
+
+// ---------------------------------------------------------------------------
 // Rendering
 // ---------------------------------------------------------------------------
 
 function nobleKnightUrl(name: string): string {
   return `https://www.nobleknight.com/Search-Results?zQuery=${encodeURIComponent(name + ' mage knight')}`;
 }
+
+let items: WishlistItem[] = [];
 
 function renderItem(item: WishlistItem): string {
   const mini = item.miniature;
@@ -53,8 +87,8 @@ function renderItem(item: WishlistItem): string {
       <img class="wishlist-item__image" src="${img}" alt="${name}" loading="lazy" />
       <div class="wishlist-item__info">
         <div class="wishlist-item__name-row">
-          <span class="wishlist-item__name">${name}</span>
-          <span class="wishlist-item__rank rank--${rank.toLowerCase()}">${rank}</span>
+          <span class="wishlist-item__name" data-hover-id="${mini.id}">${name}</span>
+          <span class="wishlist-item__rank">${rank}</span>
           ${mini.point_cost != null ? `<span class="wishlist-item__cost">${mini.point_cost} pts</span>` : ''}
         </div>
         <div class="wishlist-item__meta">${setLabel}</div>
@@ -76,7 +110,7 @@ function renderItem(item: WishlistItem): string {
     </div>`;
 }
 
-function renderList(items: WishlistItem[]): void {
+function renderList(): void {
   const list  = document.getElementById('wishlist-list')!;
   const count = document.getElementById('wishlist-count')!;
 
@@ -88,6 +122,17 @@ function renderList(items: WishlistItem[]): void {
 
   list.innerHTML = items.map(renderItem).join('');
   count.textContent = `${items.length} mini${items.length === 1 ? '' : 's'}`;
+  wireHovers();
+}
+
+function wireHovers(): void {
+  document.querySelectorAll<HTMLElement>('[data-hover-id]').forEach((nameEl) => {
+    const id   = Number(nameEl.dataset.hoverId);
+    const item = items.find((i) => i.miniature.id === id);
+    if (!item) return;
+    nameEl.addEventListener('mouseenter', () => showPreview(item.miniature, nameEl));
+    nameEl.addEventListener('mouseleave', hidePreview);
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -116,32 +161,23 @@ async function init(): Promise<void> {
     applyTheme(!document.documentElement.classList.contains('sl-theme-dark'));
   });
 
-  // Remove via event delegation
   document.getElementById('wishlist-list')!.addEventListener('click', async (e: Event) => {
     const btn = (e.target as HTMLElement).closest('[data-action="remove"]') as HTMLElement | null;
     if (!btn) return;
     const id = Number(btn.dataset.id);
     try {
       await removeFromWishlist(id);
-      const item = document.querySelector<HTMLElement>(`.wishlist-item[data-miniature-id="${id}"]`);
-      if (item) item.remove();
-      const list = document.getElementById('wishlist-list')!;
-      const remaining = list.querySelectorAll('.wishlist-item').length;
-      const count = document.getElementById('wishlist-count')!;
-      if (remaining === 0) {
-        list.innerHTML = '<p class="state-message">Your wishlist is empty. Add minis from the Browse page.</p>';
-        count.textContent = '0 minis';
-      } else {
-        count.textContent = `${remaining} mini${remaining === 1 ? '' : 's'}`;
-      }
+      items = items.filter((i) => i.miniature.id !== id);
+      hidePreview();
+      renderList();
     } catch (err) {
       console.error(err);
     }
   });
 
   try {
-    const items = await loadWishlist();
-    renderList(items);
+    items = await loadWishlist();
+    renderList();
   } catch (err) {
     document.getElementById('wishlist-list')!.innerHTML = '<p class="state-message">Error loading wishlist.</p>';
     console.error(err);

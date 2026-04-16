@@ -92,6 +92,9 @@ model miniatures {
   peak_score                  Float?
   sustained_score             Float?
   overall_score               Float?
+  mounted                     Boolean               @default(false)
+  image_status                String                @default("unreviewed") @db.VarChar(20)
+  image_source                String?               @db.VarChar(30)
   army_miniatures             army_miniatures[]
   click_stats                 click_stats[]
   collection_items            collection_items[]

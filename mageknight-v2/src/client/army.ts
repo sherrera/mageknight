@@ -12,7 +12,7 @@
  * Name and description autosave on sl-change — no explicit save button needed.
  */
 
-import { renderCard, rankClass, type Miniature } from './components/mini-card';
+import { renderCard, rankClass, setupAbilityPopup, type Miniature } from './components/mini-card';
 import {
   createFilterPanel,
   applyFilters,
@@ -467,6 +467,8 @@ async function init(): Promise<void> {
     filterOptions,
     (state) => { filterState = state; renderCollectionGrid(); },
   );
+
+  setupAbilityPopup();
 
   try {
     const [army, coll] = await Promise.all([fetchArmy(armyId), fetchCollection()]);

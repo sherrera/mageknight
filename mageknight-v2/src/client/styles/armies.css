@@ -25,66 +25,89 @@
   font-weight: var(--sl-font-weight-bold);
 }
 
-/* ---- Army cards grid ---- */
+/* ---- Army table ---- */
 
 .army-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: var(--sl-spacing-medium);
-  align-items: start;
+  /* container kept for state-message fallback */
 }
 
-.army-card {
-  background: var(--sl-color-neutral-0);
-  border: 1px solid var(--sl-color-neutral-200);
-  border-radius: var(--sl-border-radius-large);
-  padding: var(--sl-spacing-medium);
-  display: flex;
-  flex-direction: column;
-  gap: var(--sl-spacing-small);
-  cursor: pointer;
-  transition: border-color 0.15s, box-shadow 0.15s;
-  text-decoration: none;
-  color: inherit;
-}
-
-.army-card:hover {
-  border-color: var(--sl-color-primary-400);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-}
-
-.army-card__name {
-  font-size: var(--sl-font-size-medium);
-  font-weight: var(--sl-font-weight-bold);
-  margin: 0;
-}
-
-.army-card__description {
+.armies-table {
+  width: 100%;
+  border-collapse: collapse;
   font-size: var(--sl-font-size-small);
-  color: var(--sl-color-neutral-500);
-  margin: 0;
-  line-height: 1.4;
 }
 
-.army-card__stats {
-  display: flex;
-  gap: var(--sl-spacing-medium);
+.armies-table thead th {
+  text-align: left;
   font-size: var(--sl-font-size-x-small);
+  font-weight: var(--sl-font-weight-semibold);
   color: var(--sl-color-neutral-500);
-  border-top: 1px solid var(--sl-color-neutral-100);
-  padding-top: var(--sl-spacing-small);
-  margin-top: auto;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0 var(--sl-spacing-small) var(--sl-spacing-small);
+  border-bottom: 1px solid var(--sl-color-neutral-200);
 }
 
-.army-card__stat strong {
-  color: var(--sl-color-neutral-900);
+.army-row {
+  cursor: pointer;
+  transition: background 0.1s;
 }
 
-.army-card__actions {
+.army-row:hover {
+  background: var(--sl-color-neutral-100);
+}
+
+.army-row td {
+  padding: var(--sl-spacing-small);
+  border-bottom: 1px solid var(--sl-color-neutral-100);
+  vertical-align: middle;
+}
+
+.army-row__name {
+  font-weight: var(--sl-font-weight-semibold);
+  white-space: nowrap;
+}
+
+.army-row__desc {
+  display: block;
+  font-size: var(--sl-font-size-x-small);
+  font-weight: var(--sl-font-weight-normal);
+  color: var(--sl-color-neutral-500);
+  margin-top: 2px;
+}
+
+.army-row__points {
+  white-space: nowrap;
+  color: var(--sl-color-neutral-600);
+  width: 80px;
+}
+
+.army-row__minis {
   display: flex;
-  justify-content: flex-end;
-  gap: var(--sl-spacing-x-small);
-  /* Stop clicks on action buttons from navigating to army detail */
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.army-row__mini {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--sl-font-size-x-small);
+  background: var(--sl-color-neutral-100);
+  border-radius: var(--sl-border-radius-pill);
+  padding: 1px 7px;
+  border-left: 3px solid var(--rank-color, var(--sl-color-neutral-300));
+}
+
+.army-row__empty {
+  font-size: var(--sl-font-size-x-small);
+  color: var(--sl-color-neutral-400);
+  font-style: italic;
+}
+
+.army-row__actions {
+  width: 40px;
+  text-align: right;
 }
 
 /* ---- Army builder layout — sidebar + main, same grid as browse/collection ---- */

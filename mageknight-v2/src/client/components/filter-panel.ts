@@ -30,6 +30,9 @@ export interface FilterState {
   maxRange: string;
   rangeTargets: string[];
   minClicks: string;
+  minRating: string;
+  minArc: string;
+  mounted: '' | 'yes' | 'no';
 }
 
 export interface FilterOptions {
@@ -62,6 +65,9 @@ export function defaultState(): FilterState {
     maxRange: '',
     rangeTargets: [],
     minClicks: '',
+    minRating: '',
+    minArc: '',
+    mounted: '',
   };
 }
 
@@ -78,6 +84,7 @@ export interface Filterable {
   range: number | null;
   range_targets: number | null;
   set_name: string | null;
+  arc: number | null;
   peak_score: number | null;
   sustained_score: number | null;
   overall_score: number | null;
@@ -143,6 +150,11 @@ export function applyFilters<T extends Filterable>(items: T[], state: FilterStat
       if (live < Number(state.minClicks)) return false;
     }
 
+    if (state.minRating && (m.overall_score ?? 0) < Number(state.minRating)) return false;
+    if (state.minArc && (m.arc ?? 0) < Number(state.minArc)) return false;
+    if (state.mounted === 'yes' && !m.mounted) return false;
+    if (state.mounted === 'no'  &&  m.mounted) return false;
+
     return true;
   });
 }
@@ -202,6 +214,7 @@ export function createFilterPanel(
   get('fp-name').addEventListener('sl-input',  () => { state.name = get('fp-name').value; dNotify(); });
   get('fp-name').addEventListener('sl-clear',  () => { state.name = ''; notify(); });
 
+
   // Multi-selects — immediate.
   // Factions and abilities use numeric index values (see renderHTML); map back to names here.
   getM('fp-faction').addEventListener('sl-change',  () => { state.factions = getM('fp-faction').value.map((i) => options.factions[Number(i)]).filter(Boolean); notify(); });
@@ -209,6 +222,7 @@ export function createFilterPanel(
   getM('fp-ability').addEventListener('sl-change',  () => { state.abilities = getM('fp-ability').value.map((i) => options.abilities[Number(i)]?.name).filter(Boolean) as string[]; notify(); });
   getM('fp-set').addEventListener('sl-change',      () => { state.sets = getM('fp-set').value.map((i) => options.sets[Number(i)]?.key).filter(Boolean) as string[]; notify(); });
   getM('fp-targets').addEventListener('sl-change',  () => { state.rangeTargets = getM('fp-targets').value; notify(); });
+  get('fp-mounted').addEventListener('sl-change',   () => { state.mounted = get('fp-mounted').value as '' | 'yes' | 'no'; notify(); });
 
   // Number inputs — debounced
   const numFields: [string, keyof FilterState][] = [
@@ -221,6 +235,8 @@ export function createFilterPanel(
     ['fp-min-range',   'minRange'],
     ['fp-max-range',   'maxRange'],
     ['fp-min-clicks',  'minClicks'],
+    ['fp-min-rating',  'minRating'],
+    ['fp-min-arc',     'minArc'],
   ];
   for (const [id, key] of numFields) {
     get(id).addEventListener('sl-input', () => {
@@ -246,6 +262,7 @@ export function createFilterPanel(
     for (const [id] of numFields) {
       (get(id) as unknown as { value: string }).value = '';
     }
+    (get('fp-mounted') as unknown as { value: string }).value = '';
   }
 
   return {
@@ -351,6 +368,25 @@ function renderHTML(options: FilterOptions): string {
     <div>
       <p class="filters__section-label">Min live clicks</p>
       <sl-input id="fp-min-clicks" type="number" placeholder="e.g. 5" size="small" min="1"></sl-input>
+    </div>
+
+    <div>
+      <p class="filters__section-label">Min rating</p>
+      <sl-input id="fp-min-rating" type="number" placeholder="e.g. 60" size="small" min="0" max="100"></sl-input>
+    </div>
+
+    <div>
+      <p class="filters__section-label">Min arc</p>
+      <sl-input id="fp-min-arc" type="number" placeholder="e.g. 180" size="small" min="0"></sl-input>
+    </div>
+
+    <div>
+      <p class="filters__section-label">Mounted</p>
+      <sl-select id="fp-mounted" size="small" value="" clearable>
+        <sl-option value="">All</sl-option>
+        <sl-option value="yes">Mounted only</sl-option>
+        <sl-option value="no">Not mounted</sl-option>
+      </sl-select>
     </div>
 
     <sl-button id="fp-reset" variant="default" size="small" outline style="width:100%">

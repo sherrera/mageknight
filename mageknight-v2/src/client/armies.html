@@ -10,6 +10,7 @@
     <script type="module" src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn/shoelace-autoloader.js"></script>
 
     <link rel="stylesheet" href="./styles/main.css" />
+    <link rel="stylesheet" href="./styles/mini-card.css" />
     <link rel="stylesheet" href="./styles/armies.css" />
   </head>
   <body>
@@ -42,18 +43,7 @@
       </div>
     </main>
 
-    <!-- New army dialog -->
-    <sl-dialog id="new-army-dialog" label="New Army" style="--width: 420px">
-      <div style="display:flex;flex-direction:column;gap:var(--sl-spacing-medium)">
-        <sl-input id="new-army-name" label="Name" placeholder="e.g. Tournament Build" autofocus></sl-input>
-        <sl-textarea id="new-army-description" label="Description (optional)" placeholder="Notes about this army…" rows="3"></sl-textarea>
-      </div>
-      <div slot="footer" style="display:flex;justify-content:flex-end;gap:var(--sl-spacing-small)">
-        <sl-button id="btn-cancel-new-army" variant="default">Cancel</sl-button>
-        <sl-button id="btn-confirm-new-army" variant="primary">Create</sl-button>
-      </div>
-    </sl-dialog>
 
-    <script type="module" src="./armies.ts"></script>
+<script type="module" src="./armies.ts"></script>
   </body>
 </html>

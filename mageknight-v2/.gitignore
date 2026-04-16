@@ -7,3 +7,6 @@ prisma/generated/
 public/images/
 public/images-resized/
 public/images-nobg/
+
+# Processed output (game assets + intermediate; images-webp/ is copied from here)
+output/

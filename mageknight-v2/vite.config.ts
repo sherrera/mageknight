@@ -15,7 +15,7 @@ export default defineConfig({
         armies:     resolve(__dirname, 'src/client/armies.html'),
         army:       resolve(__dirname, 'src/client/army.html'),
         abilities:  resolve(__dirname, 'src/client/abilities.html'),
-        wishlist:   resolve(__dirname, 'src/client/wishlist.html'),
+        wishlist:      resolve(__dirname, 'src/client/wishlist.html'),
       },
     },
   },

@@ -42,7 +42,8 @@ router.get('/', async (_req, res, next) => {
       orderBy: { created_at: 'desc' },
       include: {
         army_miniatures: {
-          include: { miniatures: { select: { point_cost: true } } },
+          orderBy: { miniatures: { name: 'asc' } },
+          include: { miniatures: { select: { name: true, rank: true, point_cost: true } } },
         },
       },
     });
@@ -52,9 +53,13 @@ router.get('/', async (_req, res, next) => {
       name:           a.name,
       description:    a.description,
       created_at:     a.created_at,
-      mini_count:     a.army_miniatures.length,
-      total_quantity: a.army_miniatures.reduce((s, r) => s + r.quantity, 0),
       total_points:   totalPoints(a.army_miniatures),
+      miniatures:     a.army_miniatures.map((r) => ({
+        name:       r.miniatures.name,
+        rank:       r.miniatures.rank,
+        point_cost: r.miniatures.point_cost,
+        quantity:   r.quantity,
+      })),
     })));
   } catch (err) {
     next(err);
@@ -74,7 +79,28 @@ router.post('/', async (req, res, next) => {
       return;
     }
 
-    const army = await db.armies.create({ data: { name: name.trim(), description: description ?? null } });
+    const trimmed = name.trim();
+
+    // "New Army" is the reserved draft name — at most one may exist at a time.
+    // If one already exists, return it rather than creating a duplicate.
+    if (trimmed === 'New Army') {
+      const existing = await db.armies.findFirst({
+        where: { name: 'New Army' },
+        include: { army_miniatures: { include: { miniatures: { select: { point_cost: true } } } } },
+      });
+      if (existing) {
+        res.status(200).json({
+          id: existing.id, name: existing.name, description: existing.description,
+          created_at: existing.created_at,
+          mini_count: existing.army_miniatures.length,
+          total_quantity: existing.army_miniatures.reduce((s, r) => s + r.quantity, 0),
+          total_points: totalPoints(existing.army_miniatures),
+        });
+        return;
+      }
+    }
+
+    const army = await db.armies.create({ data: { name: trimmed, description: description ?? null } });
     res.status(201).json({ id: army.id, name: army.name, description: army.description,
       created_at: army.created_at, mini_count: 0, total_quantity: 0, total_points: 0 });
   } catch (err) {
