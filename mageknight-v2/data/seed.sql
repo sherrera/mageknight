@@ -2,10 +2,10 @@
 -- PostgreSQL database dump
 --
 
-\restrict IAfMAS0gVO1qy4V5mdckv2VgWxTgS6QulcSkjEHi100QMxlp53D9gL2gvfOCKhh
+\restrict 8d780Bvqef05VunOVI1cWabuXvR8xdI02PSabcIZWqcHXcSw2OlU5Zaskwib4fN
 
--- Dumped from database version 14.22 (Ubuntu 14.22-0ubuntu0.22.04.1)
--- Dumped by pg_dump version 14.22 (Ubuntu 14.22-0ubuntu0.22.04.1)
+-- Dumped from database version 14.24 (Ubuntu 14.24-0ubuntu0.22.04.1)
+-- Dumped by pg_dump version 14.24 (Ubuntu 14.24-0ubuntu0.22.04.1)
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -19,12 +19,11 @@ SET client_min_messages = warning;
 SET row_security = off;
 
 --
--- Data for Name: abilities; Type: TABLE DATA; Schema: public; Owner: mageknight_user
+-- Data for Name: abilities; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.abilities (id, name, color, weight_category) FROM stdin;
 24	MAGIC LEVITATION	#00d4ff	neutral
-29	POLEARM	#ff0000	medium
 30	QUICKNESS	#ff0000	medium
 31	RAM	#000000	medium
 34	SNEAK ATTACK	#00d4ff	high
@@ -36,10 +35,11 @@ COPY public.abilities (id, name, color, weight_category) FROM stdin;
 11	DODGE	#ff0000	high
 12	FLAME/LIGHTNING	#ff9c05	medium
 8	DEAD	#ffffff	negative
-3	BATTLE FURY	#ff9c05	negative
 16	INVULNERABILITY	#808080	high
+20	MAGIC ENHANCEMENT	#00d4ff	low
 18	MAGIC BLAST	#00d4ff	high
-20	MAGIC ENHANCEMENT	#ffffff	low
+29	POLE ARM	#ff0000	medium
+14	FORCED MARCH	#ff0000	medium
 22	MAGIC HEALING	#808080	medium
 25	MAGIC RETALIATION	#00d4ff	low
 26	NECROMANCY	#000000	high
@@ -52,11 +52,11 @@ COPY public.abilities (id, name, color, weight_category) FROM stdin;
 38	VAMPIRISM	#000000	medium
 39	VENOM	#ff0000	medium
 2	BATTLE ARMOR	#00ba00	medium
+3	BATTLE FURY	#ff9c05	neutral
 4	BERSERK	#ff0000	negative
 6	CHARGE	#00ba00	high
 9	DEFEND	#ffff00	medium
 13	FLIGHT	#ff9c05	medium
-14	FORCE MARCH	#ff0000	medium
 15	HEALING	#00ba00	medium
 17	LIMITED INVISIBILITY	#000000	high
 19	MAGIC CONFUSION	#000000	low
@@ -67,1099 +67,1098 @@ COPY public.abilities (id, name, color, weight_category) FROM stdin;
 
 
 --
--- Data for Name: miniatures; Type: TABLE DATA; Schema: public; Owner: mageknight_user
+-- Data for Name: miniatures; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.miniatures (id, name, set_name, rank, point_cost, collector_number, frq, arc, range, range_targets, image_url, source_url, overall_score, peak_score, sustained_score) FROM stdin;
-334	Soaring Crossbowman On Dragonfly Mount	lancers	WEAK	30	94	3	180	8	1	/static/images/lancers/94.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2094.html	86.9	92	89.8
-330	Soaring Gunner On Dragonfly Mount	lancers	TOUGH	45	90	5	180	10	1	/static/images/lancers/90.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2090.html	90.2	83.2	50.6
-332	Scorpem Crossbowman On Scorpion Mount	lancers	STANDARD	37	92	4	180	8	1	/static/images/lancers/92.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2092.html	37.4	13	5.2
-333	Scorpem Crossbowman On Scorpion Mount	lancers	TOUGH	39	93	5	180	10	1	/static/images/lancers/93.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2093.html	43.1	11.9	4.3
-335	Soaring Crossbowman On Dragonfly Mount	lancers	STANDARD	34	95	4	180	10	1	/static/images/lancers/95.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2095.html	89.4	64.9	54.7
-326	Scorpem Gunner On Scorpion Mount	lancers	STANDARD	46	86	4	180	10	1	/static/images/lancers/86.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2086.html	47.5	23.5	10.7
-327	Scorpem Gunner On Scorpion Mount	lancers	TOUGH	47	87	5	180	10	1	/static/images/lancers/87.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2087.html	53.2	24.7	12.7
-336	Soaring Crossbowman On Dragonfly Mount	lancers	TOUGH	37	96	5	180	10	1	/static/images/lancers/96.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2096.html	89.5	54.4	32.4
-440	Squalid Gremlin	pyramid	Standard	16	26	2	90	0	1	/static/images/pyramid/26.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2026.html	17.9	30.2	23.6
-374	Techun On Dragonfly Mount	lancers	UNIQUE	96	134	6	180	12	1	/static/images/lancers/134.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/134.html	79.2	63.4	66.4
-373	High Battle Mage On Scorpion Mount	lancers	UNIQUE	143	133	6	270	12	2	/static/images/lancers/133.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/133.html	3	28.5	20.5
-443	Desert Ape	pyramid	Standard	24	29	2	90	0	1	/static/images/pyramid/29.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2029.html	76.6	77.2	61.2
-444	Desert Ape	pyramid	Tough	28	30	3	90	0	1	/static/images/pyramid/30.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2030.html	81	45.2	19
-528	Dwarven Miner	siniste	TOUGH	29	24	3	90	6	1	/static/images/siniste/24.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2024.html	38	13	0
-529	Elven Recruit	siniste	WEAK	7	25	1	90	0	1	/static/images/siniste/25.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2025.html	1.3	73.3	35.3
-732	Temple Blademaster	alpha	TOUGH	36	108	5	90	0	1	/static/images/alpha/108.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/108.html	93.6	71.4	44.6
-474	Possessing Spirit	pyramid	Unique	60	62	6	90	0	1	/static/images/pyramid/62.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2062.html	18.7	69	86.5
-475	Desert Bladestalker	pyramid	Unique	111	63	6	90	8	1	/static/images/pyramid/63.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2063.html	39.4	50.4	50.1
-476	Hooded Assassin	pyramid	Unique	58	64	6	180	0	1	/static/images/pyramid/64.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2064.html	64.7	78.7	95.6
-477	Jackal Guardian	pyramid	Unique	50	65	6	270	0	1	/static/images/pyramid/65.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2065.html	75	89.3	87.7
-478	Hawk Guardian	pyramid	Unique	90	66	6	180	8	1	/static/images/pyramid/66.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2066.html	13.1	15.5	40.7
-479	Draconum Mummy	pyramid	Unique	116	67	6	90	0	1	/static/images/pyramid/67.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2067.html	17.9	27.4	30.1
-480	Revenant Draconum	pyramid	Unique	108	68	6	180	10	1	/static/images/pyramid/68.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2068.html	52.4	70.4	68.1
-481	Carlana	pyramid	Unique	74	69	6	180	0	1	/static/images/pyramid/69.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2069.html	71.4	9.8	14.6
-482	Jadreen	pyramid	Unique	70	70	6	90	8	1	/static/images/pyramid/70.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2070.html	32.8	25.6	12.5
-483	Ravenbane	pyramid	Unique	64	71	6	90	8	1	/static/images/pyramid/71.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2071.html	39.3	33.8	31.6
-484	Delara	pyramid	Unique	69	72	6	90	8	1	/static/images/pyramid/72.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2072.html	29.5	16.4	14.9
-485	Seeker Azruk	pyramid	Unique	85	73	6	180	0	1	/static/images/pyramid/73.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2073.html	37.1	76.1	35
-486	Seeker Contri	pyramid	Unique	70	74	6	90	8	1	/static/images/pyramid/74.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2074.html	47.9	46.5	24.3
-573	Troll Zombie	siniste	TOUGH	34	69	5	90	0	1	/static/images/siniste/69.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2069.html	86.1	15.6	26.3
-574	Corrupted Priest	siniste	WEAK	48	70	3	90	10	1	/static/images/siniste/70.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2070.html	23.8	55.4	8.3
-575	Corrupted Priest	siniste	STANDARD	55	71	4	90	10	1	/static/images/siniste/71.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2071.html	34.5	93.2	65.4
-576	Corrupted Priest	siniste	TOUGH	61	72	5	90	10	1	/static/images/siniste/72.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2072.html	28.4	77.7	50.5
-577	Fanged Gunslinger	siniste	WEAK	33	73	3	90	6	2	/static/images/siniste/73.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2073.html	26.2	62.3	60.4
-578	Fanged Gunslinger	siniste	STANDARD	44	74	4	90	6	3	/static/images/siniste/74.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2074.html	26	55.3	38.8
-579	Fanged Gunslinger	siniste	TOUGH	56	75	5	90	6	4	/static/images/siniste/75.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2075.html	15.4	68.5	65.2
-580	Detonating Zombie	siniste	WEAK	12	76	3	90	6	1	/static/images/siniste/76.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2076.html	0.3	82.7	99.3
-505	Scouting Automaton	siniste	WEAK	15	1	1	90	0	1	/static/images/siniste/1.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%20%201.html	78.6	75.6	78.5
-506	Scouting Automaton	siniste	STANDARD	24	2	2	90	0	1	/static/images/siniste/2.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%20%202.html	91.7	74.2	78.2
-507	Scouting Automaton	siniste	TOUGH	28	3	3	90	0	1	/static/images/siniste/3.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%20%203.html	96.1	42.2	44.1
-508	Fighting Automaton	siniste	WEAK	18	4	1	90	0	1	/static/images/siniste/4.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%20%204.html	91.9	40.5	42.7
-509	Fighting Automaton	siniste	STANDARD	22	5	2	90	0	1	/static/images/siniste/5.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%20%205.html	97.5	92	93.7
-510	Fighting Automaton	siniste	TOUGH	24	6	3	90	0	1	/static/images/siniste/6.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%20%206.html	99.3	79.3	75.5
-511	Warrior Sprite	siniste	WEAK	19	7	1	90	4	1	/static/images/siniste/7.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%20%207.html	15.9	19.6	3.6
-512	Warrior Sprite	siniste	STANDARD	22	8	2	90	4	1	/static/images/siniste/8.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%20%208.html	41.7	85.3	64.1
-581	Detonating Zombie	siniste	STANDARD	21	77	4	90	6	1	/static/images/siniste/77.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2077.html	1.4	91.7	95.7
-582	Detonating Zombie	siniste	TOUGH	25	78	5	90	6	1	/static/images/siniste/78.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2078.html	6.2	52.9	60.8
-583	Golem Mechanic	siniste	WEAK	24	79	3	90	0	1	/static/images/siniste/79.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2079.html	5.4	43.5	12.4
-586	Wrath Golem	siniste	WEAK	59	82	3	90	10	1	/static/images/siniste/82.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2082.html	51.1	63.2	46.5
-587	Wrath Golem	siniste	STANDARD	64	83	4	90	10	1	/static/images/siniste/83.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2083.html	65.2	42.2	31.6
-588	Wrath Golem	siniste	TOUGH	71	84	5	90	10	1	/static/images/siniste/84.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2084.html	52.4	26.4	6.5
-589	Tomb Horror	siniste	WEAK	36	85	3	90	0	1	/static/images/siniste/85.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2085.html	25.5	22.1	21
-590	Tomb Horror	siniste	STANDARD	37	86	4	90	0	1	/static/images/siniste/86.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2086.html	26.5	23.9	22.8
-591	Tomb Horror	siniste	TOUGH	38	87	5	90	0	1	/static/images/siniste/87.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2087.html	38.1	17.7	32.1
-592	Trog	siniste	WEAK	26	88	3	90	4	1	/static/images/siniste/88.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2088.html	20	43.9	29.4
-593	Trog	siniste	STANDARD	29	89	4	90	4	1	/static/images/siniste/89.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2089.html	38.6	18.5	0
-594	Trog	siniste	TOUGH	35	90	5	90	4	1	/static/images/siniste/90.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2090.html	72	49.4	5
-595	Thunder Golem	siniste	UNIQUE	94	91	6	90	14	1	/static/images/siniste/91.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2091.html	76.3	24.4	33.3
-596	Centaur Champion	siniste	UNIQUE	59	92	6	90	0	1	/static/images/siniste/92.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2092.html	89.6	79.3	75.8
-597	Necropolis Judge	siniste	UNIQUE	87	93	6	90	10	2	/static/images/siniste/93.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2093.html	28.8	73.3	63.6
-598	Dwarven Stomper	siniste	UNIQUE	94	94	6	270	12	1	/static/images/siniste/94.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2094.html	50.2	42.8	36.9
-599	Mummy	siniste	UNIQUE	77	95	6	90	0	1	/static/images/siniste/95.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2095.html	79.8	80.1	92.9
-600	Solonavi Avenger	siniste	UNIQUE	86	96	6	180	0	1	/static/images/siniste/96.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2096.html	79.8	91.5	100
-601	Solonavi Destroyer	siniste	UNIQUE	90	97	6	180	12	1	/static/images/siniste/97.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2097.html	52	77.7	82.2
-602	Solonavi Striker	siniste	UNIQUE	112	98	6	180	14	1	/static/images/siniste/98.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2098.html	44.5	91.6	91.4
-603	Solonavi Tormentor	siniste	UNIQUE	121	99	6	180	0	1	/static/images/siniste/99.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2099.html	43.8	75.9	50.6
-604	Solonavi Creator	siniste	UNIQUE	178	100	6	180	14	1	/static/images/siniste/100.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/100.html	23.1	96.3	95.3
-605	Lord Andreus	siniste	PROMO	77	101	0	90	10	1	/static/images/siniste/101.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/101.html	63.6	100	74.8
-606	Searle Of Congers	siniste	PROMO	90	102	0	90	0	1	/static/images/siniste/102.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/102.html	15.8	16.5	7.7
-607	Ribhan Crag	siniste	PROMO	93	103	0	90	0	1	/static/images/siniste/103.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/103.html	37.8	33.6	21.4
-608	Rax Coldstone	siniste	PROMO	97	104	0	90	0	1	/static/images/siniste/104.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/104.html	53.4	13	7.6
-609	Duncan The Red	siniste	PROMO	93	105	0	180	0	1	/static/images/siniste/105.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/105.html	56.6	28.6	22.8
-611	Cerberus	siniste	PROMO	75	107	0	90	10	2	/static/images/siniste/107.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/107.html	57.5	52.5	90.7
-612	Gronther	siniste	PROMO	55	108	0	90	0	1	/static/images/siniste/108.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/108.html	95.2	83.7	77.3
-613	Pickett	siniste	PROMO	44	109	0	90	8	1	/static/images/siniste/109.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/109.html	92.1	40	13.4
-614	Crupo The Lucky	siniste	PROMO	24	110	0	90	8	1	/static/images/siniste/110.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/110.html	33.9	57.4	43.6
-615	Enderek Os Fena	siniste	PROMO	29	111	0	90	10	1	/static/images/siniste/111.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/111.html	3.6	13	0
-616	Amotep Norda	siniste	PROMO	55	112	0	90	6	2	/static/images/siniste/112.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/112.html	7.1	60.6	35.9
-617	Midden (Zombie)	siniste	PROMO	40	113	0	90	0	1	/static/images/siniste/113.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/113.html	71.4	27.5	37.3
-618	Chofni	siniste	PROMO	43	114	0	90	10	1	/static/images/siniste/114.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/114.html	48.7	88	63.9
-619	Foster Gray	siniste	PROMO	63	115	0	90	10	3	/static/images/siniste/115.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/115.html	19.4	55.9	52.9
-620	Razi (Zombie)	siniste	PROMO	14	116	0	90	12	1	/static/images/siniste/116.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/116.html	0.1	52.2	86.1
-501	Geddion Longblade	pyramid	Unique	74	89	6	180	0	1	/static/images/pyramid/89.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2089.html	60.4	25	9.3
-681	Blade Golem	alpha	TOUGH	36	57	4	90	0	1	/static/images/alpha/57.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2057.html	100	67.4	75.7
-682	Altem Guardsman	alpha	WEAK	31	58	2	90	6	1	/static/images/alpha/58.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2058.html	95.8	93.7	91
-683	Altem Guardsman	alpha	STANDARD	33	59	3	90	6	1	/static/images/alpha/59.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2059.html	94.6	85.7	83
-684	Altem Guardsman	alpha	TOUGH	37	60	4	90	6	1	/static/images/alpha/60.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2060.html	96.5	57.4	52.3
-389	Gale Bronzeboss	lancers	PROMO	24	149	0	90	0	1	/static/images/lancers/149.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/149.html	12.5	55.1	22.8
-158	Spirit Taker	minions	STANDARD	23	38	3	90	0	1	/static/images/minions/38.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2038.html	28.2	85.2	66.6
-159	Spirit Taker	minions	TOUGH	26	39	4	90	0	1	/static/images/minions/39.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2039.html	57.8	61.2	43.1
-160	Dwarven Bombard	minions	WEAK	24	40	2	90	12	1	/static/images/minions/40.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2040.html	42.8	38.5	37.1
-161	Dwarven Bombard	minions	STANDARD	27	41	3	90	12	1	/static/images/minions/41.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2041.html	54.8	18.8	13.8
-162	Dwarven Bombard	minions	TOUGH	32	42	4	90	12	1	/static/images/minions/42.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2042.html	66.2	62.6	48.3
-163	Glade Guardian	minions	WEAK	22	43	2	90	0	1	/static/images/minions/43.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2043.html	26.8	65.8	93.7
-164	Glade Guardian	minions	STANDARD	26	44	3	90	0	1	/static/images/minions/44.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2044.html	40.3	31	50.1
-165	Glade Guardian	minions	TOUGH	29	45	4	90	0	1	/static/images/minions/45.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2045.html	41.5	21.9	29.6
-405	Keening Daemona	lancers	PROMO	53	165	0	180	10	1	\N	http://www.knight-ware.com/cmg/mageknight/lancers/165.html	55.9	96.7	79.1
-407	Elroodon Lightfoot	lancers	PROMO	38	167	0	180	0	1	\N	http://www.knight-ware.com/cmg/mageknight/lancers/167.html	60.1	37.2	16.8
-214	Galeshi Sun Prophet	minions	UNIQUE	67	94	6	90	0	1	/static/images/minions/94.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2094.html	63.4	47.6	51.9
-225	Warpath	minions	PROMO	36	105	0	90	0	1	/static/images/minions/105.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/105.html	33.6	46.7	50.6
-765	Werebear	alpha	TOUGH	45	141	5	90	0	1	/static/images/alpha/141.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/141.html	99.5	0.4	46.1
-28	Demolishing Ape	mkd	WEAK	20	28	2	90	4	1	/static/images/mkd/28.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2028.html	39.9	88.3	77.7
-29	Demolishing Ape	mkd	STANDARD	26	29	3	90	4	1	/static/images/mkd/29.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2029.html	65.4	53.2	30
-30	Demolishing Ape	mkd	TOUGH	29	30	4	90	4	1	/static/images/mkd/30.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2030.html	73.8	32.5	6
-31	Werecat	mkd	WEAK	19	31	2	90	0	1	/static/images/mkd/31.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2031.html	36.9	0.2	21.3
-32	Werecat	mkd	STANDARD	22	32	3	90	0	1	/static/images/mkd/32.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2032.html	62.8	9.5	79.5
-33	Werecat	mkd	TOUGH	25	33	4	90	0	1	/static/images/mkd/33.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2033.html	70.9	1.5	62.4
-34	Minotaur Warrior	mkd	WEAK	39	34	2	90	0	1	/static/images/mkd/34.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2034.html	67.2	22.8	0.3
-35	Minotaur Warrior	mkd	STANDARD	42	35	3	90	0	1	/static/images/mkd/35.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2035.html	70.4	72.4	27.5
-36	Minotaur Warrior	mkd	TOUGH	49	36	4	90	0	1	/static/images/mkd/36.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2036.html	71	37.7	1.8
-37	Minotaur Mage	mkd	WEAK	32	37	3	90	8	1	/static/images/mkd/37.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2037.html	52.7	78.1	55.4
-38	Minotaur Mage	mkd	STANDARD	44	38	4	90	8	1	/static/images/mkd/38.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2038.html	46.2	62.4	19.5
-39	Minotaur Mage	mkd	TOUGH	47	39	5	90	8	1	/static/images/mkd/39.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2039.html	48.3	47.7	12.7
-787	Ramkare	alpha	PROMO	25	163	0	90	0	1	/static/images/alpha/163.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/163.html	92.6	51.9	27.4
-788	Anunub	alpha	PROMO	32	164	0	90	12	1	/static/images/alpha/164.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/164.html	6.4	49.7	2.8
-801	Incendiary Golem	ww	WEAK	27	1	1	90	8	1	/static/images/ww/1.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%20%201.html	87.7	23.8	38.4
-40	Medusa	mkd	WEAK	19	40	3	180	0	1	/static/images/mkd/40.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2040.html	20.8	5.6	3.1
-41	Medusa	mkd	STANDARD	24	41	4	180	0	1	/static/images/mkd/41.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2041.html	25.2	47.1	43.1
-42	Medusa	mkd	TOUGH	29	42	5	180	0	1	/static/images/mkd/42.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2042.html	17.8	14.5	0
-43	Hydra Serpent	mkd	WEAK	30	43	3	180	0	1	/static/images/mkd/43.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2043.html	46.4	75	77.7
-71	Oracle Matteo	mkd	UNIQUE	61	71	6	90	8	1	/static/images/mkd/71.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2071.html	56.3	48.3	35.5
-72	Arman Gessep	mkd	UNIQUE	65	72	6	90	8	1	/static/images/mkd/72.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2072.html	53.9	34.6	22.7
-73	Serillia Silverblade	mkd	UNIQUE	51	73	6	90	0	1	/static/images/mkd/73.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2073.html	90.4	93.5	80.4
-74	Scholar-Magus Bessa	mkd	UNIQUE	67	74	6	90	10	2	/static/images/mkd/74.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2074.html	18.4	25	0.8
-75	Treesianna	mkd	UNIQUE	63	75	6	90	0	1	/static/images/mkd/75.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2075.html	37.2	54.4	34.2
-76	Zenephret	mkd	UNIQUE	62	76	6	90	0	1	/static/images/mkd/76.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2076.html	70.3	69.1	57.6
-77	Lord Oren	mkd	UNIQUE	74	77	6	90	0	1	/static/images/mkd/77.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2077.html	83.7	42.6	18.5
-78	Joram Hawklord	mkd	UNIQUE	62	78	6	180	10	1	/static/images/mkd/78.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2078.html	55.7	66.1	43.6
-79	Priest Wyndfenner	mkd	UNIQUE	72	79	6	90	6	1	/static/images/mkd/79.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2079.html	34.4	11.6	5.3
-80	Secris Of Caero	mkd	UNIQUE	67	80	6	90	0	1	/static/images/mkd/80.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2080.html	51.6	52	30.5
-81	Alsyn Vale	mkd	UNIQUE	63	81	6	180	0	1	/static/images/mkd/81.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2081.html	61.3	57.3	27.7
-802	Incendiary Golem	ww	STANDARD	33	2	2	90	10	1	/static/images/ww/2.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%20%202.html	85.4	37.3	56.4
-803	Incendiary Golem	ww	TOUGH	37	3	3	90	10	1	/static/images/ww/3.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%20%203.html	83.4	24.9	29.3
-804	Elite Surok Apprentice	ww	WEAK	18	4	1	90	0	1	/static/images/ww/4.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%20%204.html	38.2	38	3.3
-805	Elite Surok Apprentice	ww	STANDARD	20	5	2	90	0	1	/static/images/ww/5.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%20%205.html	72.2	100	76.3
-806	Elite Surok Apprentice	ww	TOUGH	22	6	3	90	0	1	/static/images/ww/6.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%20%206.html	72.7	91.5	64.2
-808	Tanglewood Spirit	ww	STANDARD	18	8	2	180	0	1	/static/images/ww/8.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%20%208.html	33	22.4	47.4
-809	Tanglewood Spirit	ww	TOUGH	20	9	3	180	0	1	/static/images/ww/9.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%20%209.html	45.2	95.7	100
-810	Crystal Sprite	ww	WEAK	14	10	1	90	6	1	/static/images/ww/10.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2010.html	0	59.8	10.2
-811	Crystal Sprite	ww	STANDARD	16	11	2	90	6	1	/static/images/ww/11.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2011.html	2.3	30.2	6.8
-82	Erithia Starsdawn	mkd	UNIQUE	66	82	6	90	8	2	/static/images/mkd/82.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2082.html	38.9	34.5	26.2
-83	Priestess Wylune	mkd	UNIQUE	90	83	6	90	10	1	/static/images/mkd/83.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2083.html	23.9	19.5	5.6
-84	Shayle	mkd	UNIQUE	90	84	6	90	12	1	/static/images/mkd/84.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2084.html	21	38.5	15.1
-85	Hitash Levat	mkd	UNIQUE	82	85	6	90	6	1	/static/images/mkd/85.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2085.html	69.4	55.4	60
-86	Avante Reaver	mkd	UNIQUE	65	86	6	90	10	1	/static/images/mkd/86.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2086.html	42	16.8	24.9
-87	Daketh Zhagrim	mkd	UNIQUE	62	87	6	90	6	1	/static/images/mkd/87.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2087.html	41.6	31.7	34.9
-88	Vermin Plinker	mkd	UNIQUE	68	88	6	90	6	2	/static/images/mkd/88.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2088.html	49.1	26.5	27.7
-717	Dwarven Fuser	alpha	TOUGH	26	93	4	90	10	1	/static/images/alpha/93.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2093.html	46.4	33.2	11.7
-718	Steam Golem	alpha	WEAK	56	94	2	90	10	1	/static/images/alpha/94.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2094.html	63.5	75.3	57.9
-812	Crystal Sprite	ww	TOUGH	19	12	3	90	6	1	/static/images/ww/12.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2012.html	1.9	7.6	0
-813	Zombie Hound	ww	WEAK	19	13	1	90	0	1	/static/images/ww/13.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2013.html	10.7	8.4	36.5
-814	Zombie Hound	ww	STANDARD	20	14	2	90	0	1	/static/images/ww/14.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2014.html	19.6	82.3	100
-815	Zombie Hound	ww	TOUGH	22	15	3	90	0	1	/static/images/ww/15.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2015.html	42.9	56.6	87.3
-816	Rancid Bloodsucker	ww	WEAK	28	16	1	180	0	1	/static/images/ww/16.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2016.html	24.4	27.7	3.8
-817	Rancid Bloodsucker	ww	STANDARD	33	17	2	180	0	1	/static/images/ww/17.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2017.html	34.9	65.3	32.3
-818	Rancid Bloodsucker	ww	TOUGH	37	18	3	180	0	1	/static/images/ww/18.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2018.html	38.7	40.7	10.6
-819	Galeshi Dervish	ww	WEAK	23	19	1	90	6	1	/static/images/ww/19.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2019.html	54.2	58.8	70.1
-820	Galeshi Dervish	ww	STANDARD	26	20	2	90	6	1	/static/images/ww/20.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2020.html	71.1	37	35.7
-821	Galeshi Dervish	ww	TOUGH	32	21	3	90	6	1	/static/images/ww/21.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2021.html	73.8	73.6	72.7
-822	Amazon Mancatcher	ww	WEAK	16	22	1	90	0	1	/static/images/ww/22.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2022.html	61	69.6	39
-823	Amazon Mancatcher	ww	STANDARD	19	23	2	90	0	1	/static/images/ww/23.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2023.html	74.9	44.6	7.3
-824	Amazon Mancatcher	ww	TOUGH	24	24	3	90	0	1	/static/images/ww/24.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2024.html	66.9	91.4	55.2
-826	Standard Bearer	ww	STANDARD	13	26	2	90	0	1	/static/images/ww/26.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2026.html	47.4	90.5	77.5
-827	Standard Bearer	ww	TOUGH	15	27	3	90	0	1	/static/images/ww/27.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2027.html	63.8	80.2	70.5
-828	Rivvenguard	ww	WEAK	16	28	1	90	0	1	/static/images/ww/28.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2028.html	48.3	48.6	49.2
-829	Rivvenguard	ww	STANDARD	18	29	2	90	0	1	/static/images/ww/29.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2029.html	45.6	22.4	28.6
-830	Rivvenguard	ww	TOUGH	19	30	3	90	0	1	/static/images/ww/30.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2030.html	59.1	24.3	26.2
-831	Berserker	ww	WEAK	28	31	1	90	0	1	/static/images/ww/31.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2031.html	62.5	8	43.2
-832	Berserker	ww	STANDARD	34	32	2	90	0	1	/static/images/ww/32.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2032.html	61.8	24.6	58.1
-834	Launcher	ww	WEAK	21	34	1	90	10	1	/static/images/ww/34.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2034.html	18.2	76.6	59.5
-835	Launcher	ww	STANDARD	25	35	2	90	12	1	/static/images/ww/35.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2035.html	20.7	40.7	22
-836	Launcher	ww	TOUGH	31	36	3	90	12	1	/static/images/ww/36.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2036.html	32.5	60.7	44.9
-837	Krugg Thug	ww	WEAK	23	37	1	90	0	1	/static/images/ww/37.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2037.html	92.8	75.7	70
-838	Krugg Thug	ww	STANDARD	26	38	2	90	0	1	/static/images/ww/38.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2038.html	97.6	47.9	49.7
-839	Krugg Thug	ww	TOUGH	28	39	3	90	0	1	/static/images/ww/39.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2039.html	98.1	39.2	34.2
-840	Krugg Heaver	ww	WEAK	23	40	1	90	8	1	/static/images/ww/40.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2040.html	77	67.2	62.6
-841	Krugg Heaver	ww	STANDARD	26	41	2	90	8	1	/static/images/ww/41.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2041.html	88	35.2	31.9
-842	Krugg Heaver	ww	TOUGH	27	42	3	90	8	1	/static/images/ww/42.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2042.html	93.2	34.1	30
-843	Heart Seeker	ww	WEAK	25	43	1	90	6	1	/static/images/ww/43.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2043.html	17.4	58.6	52.3
-844	Heart Seeker	ww	STANDARD	29	44	2	90	6	1	/static/images/ww/44.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2044.html	31.6	20.5	11.4
-845	Heart Seeker	ww	TOUGH	33	45	3	90	6	1	/static/images/ww/45.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2045.html	22.4	68.3	55
-847	Bond Maker	ww	STANDARD	34	47	2	90	0	1	/static/images/ww/47.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2047.html	38.5	81.6	60.6
-848	Bond Maker	ww	TOUGH	36	48	3	90	0	1	/static/images/ww/48.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2048.html	33.3	70.4	41.9
-849	Battle Queen	ww	WEAK	28	49	2	90	10	1	/static/images/ww/49.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2049.html	92.9	42.2	41.8
-850	Battle Queen	ww	STANDARD	43	50	3	90	10	1	/static/images/ww/50.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2050.html	89.8	60	74.3
-851	Battle Queen	ww	TOUGH	47	51	4	90	10	1	/static/images/ww/51.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2051.html	90.3	30.7	50.5
-852	Wild Mountain Troll	ww	WEAK	33	52	2	90	10	1	/static/images/ww/52.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2052.html	53.7	37.7	34.2
-853	Wild Mountain Troll	ww	STANDARD	38	53	3	90	12	1	/static/images/ww/53.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2053.html	57.4	15.4	7.1
-854	Wild Mountain Troll	ww	TOUGH	53	54	4	90	12	2	/static/images/ww/54.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2054.html	40.5	64.4	61
-855	Nightwitch	ww	WEAK	32	55	2	90	8	1	/static/images/ww/55.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2055.html	19.2	81.1	41.3
-856	Nightwitch	ww	STANDARD	41	56	3	90	10	1	/static/images/ww/56.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2056.html	23.5	75.5	36.9
-155	Thorn Maiden	minions	STANDARD	30	35	3	180	4	1	/static/images/minions/35.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2035.html	32	100	100
-156	Thorn Maiden	minions	TOUGH	32	36	4	180	4	1	/static/images/minions/36.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2036.html	50.1	99.1	100
-157	Spirit Taker	minions	WEAK	18	37	2	90	0	1	/static/images/minions/37.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2037.html	12.3	38	21.4
-190	Khamsin Peacekeeper	minions	WEAK	24	70	3	90	8	1	/static/images/minions/70.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2070.html	64.3	70.4	64.6
-191	Khamsin Peacekeeper	minions	STANDARD	27	71	4	90	8	1	/static/images/minions/71.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2071.html	87.4	48	38.3
-226	Hadim	minions	PROMO	27	106	0	90	0	1	/static/images/minions/106.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/106.html	74	54	52.8
-227	Marrow	minions	PROMO	28	107	0	90	0	1	/static/images/minions/107.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/107.html	40.9	51.2	46.3
-228	Grizaphus	minions	PROMO	66	108	0	180	8	1	/static/images/minions/108.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/108.html	99.7	54.4	80.8
-229	Black Dirge	minions	PROMO	35	109	0	90	0	1	/static/images/minions/109.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/109.html	59.5	24.2	66.7
-230	Sovalis	minions	PROMO	41	110	0	180	0	1	/static/images/minions/110.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/110.html	70.5	93.9	99.4
-231	Captain Sarjhet	minions	PROMO	29	111	0	90	8	1	/static/images/minions/111.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/111.html	19.3	11.9	0
-232	Torg Boneknitter	minions	PROMO	48	112	0	180	8	1	/static/images/minions/112.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/112.html	30.5	6.3	0
-233	Wolfwitch	minions	PROMO	48	113	0	90	10	1	/static/images/minions/113.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/113.html	27	23	10.5
-236	Boronx	minions	PROMO	54	116	0	90	0	1	/static/images/minions/116.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/116.html	71.9	91.9	82.7
-237	Anopheles	minions	PROMO	43	117	0	90	4	1	/static/images/minions/117.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/117.html	75.8	49.7	89.8
-238	Bloodaxe	minions	PROMO	36	118	0	180	0	1	/static/images/minions/118.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/118.html	88.7	64.8	56.6
-239	Lord Chaos	minions	PROMO	58	119	0	90	8	1	/static/images/minions/119.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/119.html	97.1	65.5	95.4
-240	Mondravalis	minions	PROMO	37	120	0	180	12	2	/static/images/minions/120.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/120.html	29.2	37.7	64
-242	Whirling Golem	lancers	STANDARD	21	2	2	180	0	1	/static/images/lancers/2.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%20%202.html	64.2	92.3	89.5
-243	Whirling Golem	lancers	TOUGH	24	3	3	180	0	1	/static/images/lancers/3.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%20%203.html	79.7	70.4	63.7
-245	Iron Lung	lancers	STANDARD	13	5	2	90	0	1	/static/images/lancers/5.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%20%205.html	21.4	66.6	43.7
-246	Iron Lung	lancers	TOUGH	15	6	3	90	0	1	/static/images/lancers/6.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%20%206.html	30.8	58.2	22.1
-764	Werebear	alpha	STANDARD	40	140	4	90	0	1	/static/images/alpha/140.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/140.html	98.2	2.4	72.3
-1	Gnoll Hunter	mkd	WEAK	8	1	1	90	0	1	/static/images/mkd/1.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%20%201.html	9.8	43.3	22
-807	Tanglewood Spirit	ww	WEAK	14	7	1	180	0	1	/static/images/ww/7.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%20%207.html	10.3	64.5	79.8
-858	Dwarven Rotary Fuser	ww	WEAK	29	58	2	90	10	2	/static/images/ww/58.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2058.html	21.2	12	0
-859	Dwarven Rotary Fuser	ww	STANDARD	35	59	3	90	10	2	/static/images/ww/59.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2059.html	33.2	25.2	1.2
-860	Dwarven Rotary Fuser	ww	TOUGH	38	60	4	90	10	2	/static/images/ww/60.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2060.html	44.4	13.7	0.8
-865	Clurch Piper	ww	STANDARD	18	65	3	90	0	1	/static/images/ww/65.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2065.html	28.6	26	5.7
-866	Clurch Piper	ww	TOUGH	20	66	4	90	0	1	/static/images/ww/66.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2066.html	62.1	92.3	76.5
-867	Shelled One	ww	WEAK	17	67	2	90	0	1	/static/images/ww/67.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2067.html	79	39.6	28.9
-869	Shelled One	ww	TOUGH	25	69	4	90	0	1	/static/images/ww/69.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2069.html	95.4	61.6	39.8
-870	Thorn Crawler	ww	WEAK	33	70	2	90	8	1	/static/images/ww/70.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2070.html	70.1	0	38.6
-871	Thorn Crawler	ww	STANDARD	37	71	3	90	8	1	/static/images/ww/71.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2071.html	86.2	0	14.6
-872	Thorn Crawler	ww	TOUGH	38	72	4	90	8	1	/static/images/ww/72.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2072.html	87.2	0	11.9
-873	Tormented Soul	ww	WEAK	28	73	2	90	0	1	/static/images/ww/73.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2073.html	0.7	62.3	100
-874	Tormented Soul	ww	STANDARD	29	74	3	90	0	1	/static/images/ww/74.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2074.html	0.8	66.4	100
-875	Tormented Soul	ww	TOUGH	30	75	4	90	0	1	/static/images/ww/75.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2075.html	0.5	100	100
-876	Mind Thief	ww	WEAK	30	76	2	90	8	1	/static/images/ww/76.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2076.html	20.1	65.1	61.4
-877	Mind Thief	ww	STANDARD	36	77	3	90	8	1	/static/images/ww/77.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2077.html	31.5	19.1	10.3
-878	Mind Thief	ww	TOUGH	38	78	4	90	8	1	/static/images/ww/78.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2078.html	32.2	22.4	1.4
-724	Royal Pikeman	alpha	WEAK	14	100	3	90	0	1	/static/images/alpha/100.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/100.html	36.7	66.5	64.2
-218	Magestone Draconum	minions	UNIQUE	88	98	6	180	12	3	/static/images/minions/98.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2098.html	28.3	51.9	66.1
-219	Vampiric Draconum	minions	UNIQUE	87	99	6	90	0	1	/static/images/minions/99.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2099.html	58.7	20.3	75.9
-220	Amazon Draconum	minions	UNIQUE	108	100	6	180	12	1	/static/images/minions/100.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/100.html	22.1	64.9	89.1
-723	Noble Archer	alpha	TOUGH	22	99	5	90	12	2	/static/images/alpha/99.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2099.html	24.2	76.3	65.7
-626	Utem Crossbowman	alpha	Standard	11	2	2	90	8	1	/static/images/alpha/2.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%20%202.html	19.9	89.4	69.2
-685	Wood Golem	alpha	WEAK	23	61	2	90	0	1	/static/images/alpha/61.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2061.html	74.8	49.8	64.6
-704	Nightstalker	alpha	STANDARD	27	80	3	90	8	1	/static/images/alpha/80.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2080.html	34.1	66.1	12.1
-244	Iron Lung	lancers	WEAK	11	4	1	90	0	1	/static/images/lancers/4.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%20%204.html	14.1	84.9	64.4
-259	Shield Maiden	lancers	WEAK	16	19	1	90	0	1	/static/images/lancers/19.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2019.html	4.6	29.2	6.3
-260	Shield Maiden	lancers	STANDARD	18	20	2	90	0	1	/static/images/lancers/20.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2020.html	16.7	18.4	0
-261	Shield Maiden	lancers	TOUGH	22	21	3	90	0	1	/static/images/lancers/21.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2021.html	11.9	69.3	32.7
-262	Khamsin Gunslinger	lancers	WEAK	12	22	1	90	6	1	/static/images/lancers/22.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2022.html	4.1	78.6	55.2
-263	Khamsin Gunslinger	lancers	STANDARD	15	23	2	90	6	1	/static/images/lancers/23.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2023.html	14.2	49.5	24.9
-264	Khamsin Gunslinger	lancers	TOUGH	17	24	3	90	6	1	/static/images/lancers/24.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2024.html	16.3	35.6	3.8
-271	Longbow Archer	lancers	WEAK	16	31	1	90	14	1	/static/images/lancers/31.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2031.html	4	26.2	32.1
-341	Nightmare Reaper On Nightmare	lancers	STANDARD	41	101	4	180	0	1	/static/images/lancers/101.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/101.html	30.9	64.5	43.4
-879	Soul Stealer	ww	WEAK	35	79	2	90	0	1	/static/images/ww/79.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2079.html	35.6	65.1	51.1
-880	Soul Stealer	ww	STANDARD	44	80	3	90	0	1	/static/images/ww/80.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2080.html	44.6	75.9	63.9
-881	Soul Stealer	ww	TOUGH	49	81	4	90	0	1	/static/images/ww/81.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2081.html	36.6	47.3	23.4
-882	Scalesworn Thrall	ww	WEAK	12	82	2	90	4	1	/static/images/ww/82.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2082.html	10.5	83.5	73.8
-291	Technomancer	lancers	TOUGH	29	51	4	180	8	1	/static/images/lancers/51.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2051.html	15.3	14	0
-298	Huntsman	lancers	WEAK	24	58	2	90	10	1	/static/images/lancers/58.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2058.html	5.1	21.2	7.9
-289	Technomancer	lancers	WEAK	25	49	2	180	8	1	/static/images/lancers/49.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2049.html	6.3	37.7	6.6
-290	Technomancer	lancers	STANDARD	27	50	3	180	8	1	/static/images/lancers/50.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2050.html	12	25.5	8.1
-299	Huntsman	lancers	STANDARD	26	59	3	90	10	1	/static/images/lancers/59.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2059.html	12.8	14.5	3.4
-300	Huntsman	lancers	TOUGH	27	60	4	90	10	1	/static/images/lancers/60.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2060.html	15.2	13.6	2.2
-314	Bone Grinder	lancers	STANDARD	19	74	3	90	0	1	/static/images/lancers/74.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2074.html	35.3	5.6	0
-315	Bone Grinder	lancers	TOUGH	21	75	4	90	0	1	/static/images/lancers/75.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2075.html	49	82.7	61
-316	Barber-Surgeon	lancers	WEAK	14	76	2	90	0	1	/static/images/lancers/76.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2076.html	5	50.8	35.5
-325	Scorpem Gunner On Scorpion Mount	lancers	WEAK	43	85	3	180	8	1	/static/images/lancers/85.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2085.html	30.7	26.7	22.7
-331	Scorpem Crossbowman On Scorpion Mount	lancers	WEAK	35	91	3	180	8	1	/static/images/lancers/91.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2091.html	23.7	14.6	13.2
-441	Squalid Gremlin	pyramid	Tough	21	27	3	90	0	1	/static/images/pyramid/27.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2027.html	16.7	67.1	54.9
-446	Temple Cat	pyramid	Standard	24	32	2	90	0	1	/static/images/pyramid/32.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2032.html	72.3	60.4	70.7
-447	Temple Cat	pyramid	Tough	29	33	3	90	0	1	/static/images/pyramid/33.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2033.html	58.1	18.5	27.2
-448	Skull Warder	pyramid	Weak	30	34	1	90	0	1	/static/images/pyramid/34.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2034.html	86.3	88.2	73.1
-449	Skull Warder	pyramid	Standard	35	35	2	90	0	1	/static/images/pyramid/35.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2035.html	84.4	62	18.4
-451	Ironblood Ettin	pyramid	Weak	30	37	3	180	0	1	/static/images/pyramid/37.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2037.html	47.8	85	65.7
-452	Ironblood Ettin	pyramid	Standard	39	38	4	180	0	1	/static/images/pyramid/38.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2038.html	50.9	27.9	0
-453	Ironblood Ettin	pyramid	Tough	45	39	5	180	0	1	/static/images/pyramid/39.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2039.html	59.5	68.4	32.7
-454	Gorgon	pyramid	Weak	20	40	3	180	4	1	/static/images/pyramid/40.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2040.html	11.6	86.8	77.3
-456	Gorgon	pyramid	Tough	33	42	5	180	4	1	/static/images/pyramid/42.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2042.html	6.8	53	19.4
-461	Acid Ooze	pyramid	Standard	23	47	4	90	4	1	/static/images/pyramid/47.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2047.html	83.1	49.8	79.1
-462	Rattletail	pyramid	Weak	25	49	3	90	0	1	/static/images/pyramid/49.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2049.html	78.4	72.2	52.3
-463	Rattletail	pyramid	Standard	28	50	4	90	0	1	/static/images/pyramid/50.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2050.html	85.9	39.9	15.9
-464	Rattletail	pyramid	Tough	31	51	5	90	0	1	/static/images/pyramid/51.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2051.html	95.2	92.2	76
-465	Vine Golem	pyramid	Weak	25	52	3	270	0	1	/static/images/pyramid/52.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2052.html	88.4	30.1	60.4
-466	Vine Golem	pyramid	Standard	30	53	4	270	0	1	/static/images/pyramid/53.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2053.html	89.3	75	84.4
-468	Stone Boar	pyramid	Standard	35	56	4	90	0	1	/static/images/pyramid/56.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2056.html	78.6	11	26.1
-883	Scalesworn Thrall	ww	STANDARD	22	83	3	90	4	1	/static/images/ww/83.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2083.html	69.5	76.4	81.7
-887	Unicorn Bladesman On Unicorn	ww	TOUGH	53	87	5	180	0	1	/static/images/ww/87.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2087.html	56.7	96.3	81
-888	Sislith Bladesman On Sislith	ww	WEAK	38	88	3	180	0	1	/static/images/ww/88.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2088.html	80.5	22.8	27.2
-889	Sislith Bladesman On Sislith	ww	STANDARD	43	89	4	180	0	1	/static/images/ww/89.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2089.html	78.5	52.7	38.7
-890	Sislith Bladesman On Sislith	ww	TOUGH	51	90	5	180	0	1	/static/images/ww/90.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2090.html	57.2	91.5	75.7
-891	Unicorn Tracker On Unicorn	ww	WEAK	37	91	3	180	8	1	/static/images/ww/91.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2091.html	64	32.9	39
-469	Stone Boar	pyramid	Tough	40	57	5	90	0	1	/static/images/pyramid/57.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2057.html	80.2	42.7	54.5
-892	Unicorn Tracker On Unicorn	ww	STANDARD	45	92	4	180	8	1	/static/images/ww/92.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2092.html	49.3	50.7	51.2
-894	Sislith Tracker On Sislith	ww	WEAK	43	94	3	180	8	1	/static/images/ww/94.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2094.html	67.5	38.8	45.8
-895	Sislith Tracker On Sislith	ww	STANDARD	47	95	4	180	8	1	/static/images/ww/95.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2095.html	51.4	24.5	10.9
-897	Galeshi Cavalryman On Steam Horse	ww	WEAK	44	97	3	180	6	1	/static/images/ww/97.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2097.html	46.9	36	70.4
-719	Steam Golem	alpha	STANDARD	61	95	3	90	10	1	/static/images/alpha/95.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2095.html	86.6	58.5	53.4
-898	Galeshi Cavalryman On Steam Horse	ww	STANDARD	49	98	4	180	6	1	/static/images/ww/98.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2098.html	38.3	24.9	31.1
-899	Galeshi Cavalryman On Steam Horse	ww	TOUGH	57	99	5	180	6	1	/static/images/ww/99.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2099.html	39.2	72.4	77.7
-901	Galeshi Ram Charger On Steam Ram	ww	STANDARD	47	101	4	180	6	1	/static/images/ww/101.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/101.html	40.8	66.4	44.8
-893	Unicorn Tracker On Unicorn	ww	TOUGH	52	93	5	180	8	1	/static/images/ww/93.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2093.html	47.1	88	83.7
-2	Gnoll Hunter	mkd	STANDARD	10	2	2	90	0	1	/static/images/mkd/2.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%20%202.html	29.2	98.3	86.5
-3	Gnoll Hunter	mkd	TOUGH	11	3	3	90	0	1	/static/images/mkd/3.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%20%203.html	55.6	91.6	84.5
-4	Gnoll Fletcher	mkd	WEAK	9	4	1	90	8	1	/static/images/mkd/4.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%20%204.html	9.5	26.7	8.7
-5	Gnoll Fletcher	mkd	STANDARD	10	5	2	90	8	1	/static/images/mkd/5.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%20%205.html	21.7	96.4	85.8
-846	Bond Maker	ww	WEAK	31	46	1	90	0	1	/static/images/ww/46.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2046.html	17.3	100	77
-896	Sislith Tracker On Sislith	ww	TOUGH	49	96	5	180	0	1	/static/images/ww/96.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2096.html	57.3	18.9	4.6
-906	Dwarven Ram On Steam Ram	ww	WEAK	39	106	3	180	10	1	/static/images/ww/106.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/106.html	48.6	46.7	24.6
-909	Horned Hatchetkrugg On Horned Drake	ww	WEAK	35	109	3	180	0	1	/static/images/ww/109.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/109.html	96.3	42.6	64.2
-910	Horned Hatchetkrugg On Horned Drake	ww	STANDARD	42	110	4	180	0	1	/static/images/ww/110.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/110.html	96.8	65.3	72.6
-911	Horned Hatchetkrugg On Horned Drake	ww	TOUGH	44	111	5	180	0	1	/static/images/ww/111.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/111.html	95.7	59.4	60.7
-913	War Hatchetkrugg On War Yak	ww	STANDARD	39	113	4	180	0	1	/static/images/ww/113.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/113.html	99.2	48.7	36.8
-917	Horned Impaler On Horned Drake	ww	TOUGH	49	117	5	180	10	1	/static/images/ww/117.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/117.html	82.4	18.9	14
-918	War Impaler On War Yak	ww	WEAK	40	118	3	180	10	1	/static/images/ww/118.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/118.html	77.8	87.3	77.7
-930	Swooping Invader On Flying Horse	ww	WEAK	36	130	3	180	0	1	/static/images/ww/130.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/130.html	58.2	84.9	75.8
-931	Swooping Invader On Flying Horse	ww	STANDARD	46	131	4	180	0	1	/static/images/ww/131.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/131.html	65.1	84.6	82.1
-932	Swooping Invader On Flying Horse	ww	TOUGH	55	132	5	180	0	1	/static/images/ww/132.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/132.html	61.9	97.9	91.8
-934	Thunderdoom Troll On Sislith	ww	UNIQUE	90	134	6	180	0	1	/static/images/ww/134.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/134.html	66.5	33.5	61.6
-936	Mountain King On Steam Ram	ww	UNIQUE	108	136	6	180	12	1	/static/images/ww/136.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/136.html	34	89.4	71.9
-937	Orc Captain On Cave Runner	ww	UNIQUE	148	137	6	180	0	1	/static/images/ww/137.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/137.html	8.3	50.5	34.5
-938	Half-Troll Behemoth On Ankhar	ww	UNIQUE	120	138	6	180	8	1	/static/images/ww/138.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/138.html	36.5	4.1	11.6
-941	Shyft Matriarch	ww	UNIQUE	119	141	6	90	12	1	/static/images/ww/141.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/141.html	13.2	20.6	26.9
-942	Mortis Draconum	ww	UNIQUE	78	142	6	90	0	1	/static/images/ww/142.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/142.html	85.7	99.8	96.9
-944	Koranub	ww	PROMO	41	144	0	90	8	1	/static/images/ww/144.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/144.html	68.8	89.5	50.6
-952	Yoloria The Devoted	ww	PROMO	32	152	0	90	0	1	/static/images/ww/152.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/152.html	69	90.3	69.1
-960	Thaniel Sollar	ww	PROMO	64	160	0	180	10	1	/static/images/ww/160.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/160.html	43	51.5	26
-964	Haagor Dunebreaker	ww	PROMO	54	164	0	180	8	1	/static/images/ww/164.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/164.html	40.4	99.4	88.9
-965	Ironshod Ako Bron	ww	PROMO	71	165	0	180	10	1	/static/images/ww/165.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/165.html	17.6	22.2	16.2
-470	Sun Leopard	pyramid	Weak	35	58	3	90	4	1	/static/images/pyramid/58.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2058.html	62.9	15.6	27.6
-472	Sun Leopard	pyramid	Tough	54	60	5	90	4	1	/static/images/pyramid/60.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2060.html	60.7	71.6	58.1
-493	Amir	pyramid	Unique	82	81	6	270	0	1	/static/images/pyramid/81.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2081.html	41	31.9	51.9
-495	Khoura	pyramid	Unique	73	83	6	90	8	1	/static/images/pyramid/83.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2083.html	54.7	29.4	12.4
-496	Hazna	pyramid	Unique	65	84	6	90	4	1	/static/images/pyramid/84.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2084.html	51.5	61	44.3
-498	Ember	pyramid	Unique	60	86	6	90	12	1	/static/images/pyramid/86.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2086.html	71.5	82.8	57.8
-499	Trollkiller	pyramid	Unique	86	87	6	180	0	1	/static/images/pyramid/87.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2087.html	63	63.5	35.8
-500	Phreggs	pyramid	Unique	82	88	6	90	12	1	/static/images/pyramid/88.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2088.html	11.3	40.2	16
-439	Squalid Gremlin	pyramid	Weak	12	25	1	90	0	1	/static/images/pyramid/25.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2025.html	7.6	77.8	68.8
-450	Skull Warder	pyramid	Tough	39	36	3	90	0	1	/static/images/pyramid/36.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2036.html	82.1	33.1	0
-100	Locksmith Karg	mkd	UNIQUE	82	100	6	90	0	1	/static/images/mkd/100.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/100.html	42.1	63.4	49
-101	Tracker	mkd	PROMO	13	101	0	90	0	1	/static/images/mkd/101.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/101.html	89.7	83.7	76.4
-102	Dead-Eye	mkd	PROMO	13	102	0	90	12	1	/static/images/mkd/102.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/102.html	23	72.4	67.8
-103	Jawless Jenkins	mkd	PROMO	24	103	0	90	0	1	/static/images/mkd/103.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/103.html	93.3	77.2	76.2
-235	Shadowbane	minions	PROMO	35	115	0	90	8	1	/static/images/minions/115.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/115.html	30.3	67.1	40.9
-525	Dwarven Pikeman	siniste	TOUGH	26	21	3	90	0	1	/static/images/siniste/21.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2021.html	86.7	47.9	23
-526	Dwarven Miner	siniste	WEAK	23	22	1	90	6	1	/static/images/siniste/22.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2022.html	16.1	48.8	34.5
-527	Dwarven Miner	siniste	STANDARD	26	23	2	90	6	1	/static/images/siniste/23.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2023.html	38.4	27	8.9
-104	Young Rich	mkd	PROMO	18	104	0	90	8	2	/static/images/mkd/104.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/104.html	7.2	22.4	47.4
-105	Murrk	mkd	PROMO	21	105	0	90	0	1	/static/images/mkd/105.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/105.html	80	100	81.2
-106	Headstone	mkd	PROMO	25	106	0	90	0	1	/static/images/mkd/106.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/106.html	85.3	63.6	65.7
-107	Volcorga	mkd	PROMO	21	107	0	90	0	1	/static/images/mkd/107.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/107.html	94.2	86.3	100
-562	Digger	siniste	WEAK	14	58	2	90	6	1	/static/images/siniste/58.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2058.html	1	59.5	44.9
-563	Digger	siniste	STANDARD	18	59	3	90	6	1	/static/images/siniste/59.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2059.html	12.1	17.4	3.3
-138	Mindsifter	minions	TOUGH	34	18	3	90	10	1	/static/images/minions/18.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2018.html	77.4	59.9	66
-139	Dwarven Thunder Gunner	minions	WEAK	22	19	1	90	8	4	/static/images/minions/19.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2019.html	3.4	51.6	34.4
-140	Dwarven Thunder Gunner	minions	STANDARD	29	20	2	90	8	4	/static/images/minions/20.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2020.html	8	6.9	0
-141	Dwarven Thunder Gunner	minions	TOUGH	32	21	3	90	8	4	/static/images/minions/21.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2021.html	7.7	54.3	22.1
-142	Khamsin Sniper	minions	WEAK	17	22	1	90	14	1	/static/images/minions/22.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2022.html	5.3	20.2	17
-143	Khamsin Sniper	minions	STANDARD	21	23	2	90	14	1	/static/images/minions/23.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2023.html	15	77.6	50.3
-144	Khamsin Sniper	minions	TOUGH	22	24	3	90	14	1	/static/images/minions/24.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2024.html	26.8	73.3	51.7
-145	Wereraven	minions	WEAK	22	25	1	90	10	1	/static/images/minions/25.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2025.html	35.8	9.5	71.2
-146	Wereraven	minions	STANDARD	26	26	2	90	10	1	/static/images/minions/26.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2026.html	56.2	0.6	30.1
-147	Wereraven	minions	TOUGH	27	27	3	90	10	1	/static/images/minions/27.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2027.html	67.3	1.5	29.5
-148	Phooka	minions	WEAK	18	28	1	90	8	1	/static/images/minions/28.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2028.html	4.8	10.1	4.3
-149	Phooka	minions	STANDARD	25	29	2	90	8	1	/static/images/minions/29.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2029.html	8.9	34.1	19.1
-968	Wandering Mochooch	ww	PROMO	43	168	0	180	0	1	/static/images/ww/168.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/168.html	99.1	92.9	81.5
-971	Vancharlaikia	ww	PROMO	75	171	0	180	6	1	/static/images/ww/171.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/171.html	9.3	53.3	64.5
-972	Flying Tarnapii	ww	PROMO	51	172	0	180	8	1	/static/images/ww/172.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/172.html	70.6	100	95.7
-150	Phooka	minions	TOUGH	26	30	3	90	10	1	/static/images/minions/30.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2030.html	13.4	32	19.5
-151	Brass Commander	minions	WEAK	27	31	2	90	0	1	/static/images/minions/31.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2031.html	34.6	17.6	27.3
-152	Brass Commander	minions	STANDARD	36	32	3	90	0	1	/static/images/minions/32.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2032.html	19.8	10.9	28.6
-153	Brass Commander	minions	TOUGH	43	33	4	90	0	1	/static/images/minions/33.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2033.html	27.4	21.9	38.7
-154	Thorn Maiden	minions	WEAK	26	34	2	180	4	1	/static/images/minions/34.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2034.html	39.1	50.9	62.6
-420	Gnoll Poacher	pyramid	Tough	13	6	3	90	10	1	/static/images/pyramid/6.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%20%206.html	32.1	80.3	68.7
-421	Tomb Skeleton	pyramid	Weak	10	7	1	90	0	1	/static/images/pyramid/7.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%20%207.html	19.1	100	100
-422	Tomb Skeleton	pyramid	Standard	14	8	2	90	0	1	/static/images/pyramid/8.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%20%208.html	44.8	66.5	71.5
-423	Tomb Skeleton	pyramid	Tough	18	9	3	90	0	1	/static/images/pyramid/9.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%20%209.html	82.8	18.4	22.5
-424	Stinging Skeleton	pyramid	Weak	13	10	1	90	10	1	/static/images/pyramid/10.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2010.html	3.8	68.6	91.7
-425	Stinging Skeleton	pyramid	Standard	16	11	2	90	10	1	/static/images/pyramid/11.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2011.html	7.1	29.2	58.5
-426	Stinging Skeleton	pyramid	Tough	18	12	3	90	10	1	/static/images/pyramid/12.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2012.html	33	18.4	47.5
-427	Fire Salamander	pyramid	Weak	12	13	1	90	4	1	/static/images/pyramid/13.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2013.html	46.7	91.5	79.1
-428	Fire Salamander	pyramid	Standard	14	14	2	90	4	1	/static/images/pyramid/14.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2014.html	73.6	71.5	62.3
-973	Slithering Moi	ww	PROMO	72	173	0	180	0	1	/static/images/ww/173.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/173.html	35.7	14.8	15.6
-975	Xandressan Diver	up	Weak	13	1	1	90	0	1	/static/images/up/1.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%20%201.html	27.7	77	71.8
-884	Scalesworn Thrall	ww	TOUGH	32	84	4	90	6	1	/static/images/ww/84.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2084.html	94.1	78.3	82.3
-885	Unicorn Bladesman On Unicorn	ww	WEAK	37	85	3	180	0	1	/static/images/ww/85.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2085.html	75.7	38.9	35.2
-6	Gnoll Fletcher	mkd	TOUGH	11	6	3	90	8	1	/static/images/mkd/6.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%20%206.html	32.6	91.6	83.1
-7	Armored Skeleton	mkd	WEAK	9	7	1	90	0	1	/static/images/mkd/7.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%20%207.html	24.6	39.7	39.7
-8	Armored Skeleton	mkd	STANDARD	14	8	2	90	0	1	/static/images/mkd/8.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%20%208.html	50.7	66.5	72.2
-9	Armored Skeleton	mkd	TOUGH	20	9	3	90	0	1	/static/images/mkd/9.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%20%209.html	91.2	100	97.4
-10	Skeleton Archer	mkd	WEAK	7	10	1	90	8	1	/static/images/mkd/10.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2010.html	4.9	73.3	70
-11	Skeleton Archer	mkd	STANDARD	10	11	2	90	8	1	/static/images/mkd/11.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2011.html	20.6	96.4	97.4
-429	Fire Salamander	pyramid	Tough	17	15	3	90	4	1	/static/images/pyramid/15.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2015.html	88.3	49.2	32.7
-430	Skulk	pyramid	Weak	20	16	1	90	0	1	/static/images/pyramid/16.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2016.html	43.7	94.8	100
-431	Skulk	pyramid	Standard	25	17	2	90	0	1	/static/images/pyramid/17.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2017.html	56.9	49.9	59.8
-432	Skulk	pyramid	Tough	28	18	3	90	0	1	/static/images/pyramid/18.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2018.html	81.1	29.8	34.2
-433	Stone Golem	pyramid	Weak	14	19	1	90	0	1	/static/images/pyramid/19.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2019.html	32.9	62.4	90.3
-434	Stone Golem	pyramid	Standard	17	20	2	90	0	1	/static/images/pyramid/20.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2020.html	61.5	31.4	65
-435	Stone Golem	pyramid	Tough	20	21	3	90	0	1	/static/images/pyramid/21.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2021.html	78	88.8	100
-436	Ram Warrior	pyramid	Weak	12	22	1	90	0	1	/static/images/pyramid/22.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2022.html	4.8	88.8	82.7
-437	Ram Warrior	pyramid	Standard	15	23	2	90	0	1	/static/images/pyramid/23.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2023.html	13.8	57.6	57
-12	Skeleton Archer	mkd	TOUGH	12	12	3	90	8	1	/static/images/mkd/12.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2012.html	64.8	85.8	90.6
-13	Lizard Man	mkd	WEAK	10	13	1	90	0	1	/static/images/mkd/13.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2013.html	60	100	90.8
-14	Lizard Man	mkd	STANDARD	13	14	2	90	0	1	/static/images/mkd/14.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2014.html	76.9	88.5	70.6
-15	Lizard Man	mkd	TOUGH	15	15	3	90	0	1	/static/images/mkd/15.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2015.html	92.2	73.6	53.8
-886	Unicorn Bladesman On Unicorn	ww	STANDARD	46	86	4	180	0	1	/static/images/ww/86.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2086.html	74.4	49.5	34.2
-976	Xandressan Diver	up	Standard	16	2	2	90	0	1	/static/images/up/2.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%20%202.html	52.3	42.6	46.1
-977	Xandressan Diver	up	Tough	17	3	3	90	0	1	/static/images/up/3.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%20%203.html	60.7	36.6	40.4
-978	Forest Nymph	up	Weak	32	4	1	90	0	1	/static/images/up/4.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%20%204.html	56.1	75.1	84
-979	Forest Nymph	up	Standard	38	5	2	90	0	1	/static/images/up/5.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%20%205.html	63.1	48.7	31.3
-980	Forest Nymph	up	Tough	44	6	3	90	0	1	/static/images/up/6.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%20%206.html	57	73.9	68.3
-981	Steam Gunner	up	Weak	16	7	1	90	8	1	/static/images/up/7.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%20%207.html	47	36.9	33.9
-982	Steam Gunner	up	Standard	18	8	2	90	8	1	/static/images/up/8.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%20%208.html	46.1	11.2	15
-983	Steam Gunner	up	Tough	21	9	3	90	8	1	/static/images/up/9.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%20%209.html	75	81.8	75.1
-984	Whelp Alchemist	up	Weak	25	10	1	90	10	1	/static/images/up/10.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2010.html	14	52.9	40.5
-985	Whelp Alchemist	up	Standard	27	11	2	90	10	1	/static/images/up/11.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2011.html	11.8	43	21.2
-986	Whelp Alchemist	up	Tough	29	12	3	90	10	1	/static/images/up/12.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2012.html	31	32.4	13.6
-987	Whelp Monk	up	Weak	23	13	1	90	0	1	/static/images/up/13.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2013.html	35.9	82.7	72.6
-988	Whelp Monk	up	Standard	27	14	2	90	0	1	/static/images/up/14.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2014.html	23.5	49	30.2
-16	Gargoyle	mkd	WEAK	14	16	1	90	0	1	/static/images/mkd/16.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2016.html	87.5	84	88.1
-17	Gargoyle	mkd	STANDARD	17	17	2	90	0	1	/static/images/mkd/17.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2017.html	93	55.2	59
-18	Gargoyle	mkd	TOUGH	19	18	3	90	0	1	/static/images/mkd/18.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2018.html	96.4	41.2	37.4
-19	Magma Guardian	mkd	WEAK	12	19	2	90	0	1	/static/images/mkd/19.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2019.html	84.6	84.7	98
-20	Magma Guardian	mkd	STANDARD	14	20	3	90	0	1	/static/images/mkd/20.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2020.html	94.8	71.5	84.5
-21	Magma Guardian	mkd	TOUGH	17	21	4	90	0	1	/static/images/mkd/21.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2021.html	97.3	38.6	57.6
-22	Satyr	mkd	WEAK	15	22	2	90	0	1	/static/images/mkd/22.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2022.html	7.5	68.5	65.3
-23	Satyr	mkd	STANDARD	18	23	3	90	0	1	/static/images/mkd/23.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2023.html	20.5	38	37.9
-24	Satyr	mkd	TOUGH	21	24	4	90	0	1	/static/images/mkd/24.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2024.html	41.4	99.2	94.3
-25	Potbellied Gremlin	mkd	WEAK	14	25	2	90	0	1	/static/images/mkd/25.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2025.html	10.2	47.6	48.5
-26	Potbellied Gremlin	mkd	STANDARD	19	26	3	90	0	1	/static/images/mkd/26.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2026.html	22	7	2.1
-27	Potbellied Gremlin	mkd	TOUGH	25	27	4	90	0	1	/static/images/mkd/27.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2027.html	17.4	20.4	14.7
-720	Steam Golem	alpha	TOUGH	69	96	4	90	10	1	/static/images/alpha/96.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2096.html	62.3	39.8	12.1
-722	Noble Archer	alpha	STANDARD	17	98	4	90	12	2	/static/images/alpha/98.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2098.html	11.1	18.8	23
-721	Noble Archer	alpha	WEAK	13	97	3	90	12	2	/static/images/alpha/97.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2097.html	4.5	65.6	65.3
-328	Soaring Gunner On Dragonfly Mount	lancers	WEAK	40	88	3	180	10	1	/static/images/lancers/88.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2088.html	82.7	93.1	83.1
-329	Soaring Gunner On Dragonfly Mount	lancers	STANDARD	44	89	4	180	10	1	/static/images/lancers/89.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2089.html	88.1	82.4	55.4
-460	Acid Ooze	pyramid	Weak	18	46	3	90	4	1	/static/images/pyramid/46.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2046.html	75.9	4.7	40.9
-471	Sun Leopard	pyramid	Standard	43	59	4	90	4	1	/static/images/pyramid/59.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2059.html	67.1	48	34.5
-494	En-Zar	pyramid	Unique	79	82	6	180	8	1	/static/images/pyramid/82.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2082.html	10.9	50.4	37.4
-390	Lightning Tallman	lancers	PROMO	25	150	0	90	6	3	/static/images/lancers/150.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/150.html	21.5	48.9	22.9
-502	Rurik The Blessed	pyramid	Unique	91	90	6	90	8	1	/static/images/pyramid/90.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2090.html	23.3	41.6	7.1
-503	Morvana Stormbringer	pyramid	Unique	66	91	6	90	10	1	/static/images/pyramid/91.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2091.html	27.8	31.5	17.4
-504	Lyra Fairhame	pyramid	Unique	71	92	6	90	0	1	/static/images/pyramid/92.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2092.html	54.6	64.7	30.2
-399	Scarabet	lancers	PROMO	53	159	0	180	10	1	/static/images/lancers/159.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/159.html	35.5	76.2	66.3
-400	Abydor	lancers	PROMO	49	160	0	180	10	1	/static/images/lancers/160.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/160.html	90.5	73.7	26.8
-401	Karnardria	lancers	PROMO	57	161	0	180	10	1	/static/images/lancers/161.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/161.html	14.9	46.1	41.6
-402	Hierajet	lancers	PROMO	41	162	0	180	10	1	/static/images/lancers/162.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/162.html	76.8	95.2	65
-415	Gnoll Robber	pyramid	Weak	9	1	1	90	0	1	/static/images/pyramid/1.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%20%201.html	16.4	13.3	2
-416	Gnoll Robber	pyramid	Standard	10	2	2	90	0	1	/static/images/pyramid/2.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%20%202.html	56	93.5	85.8
-417	Gnoll Robber	pyramid	Tough	11	3	3	90	0	1	/static/images/pyramid/3.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%20%203.html	51.7	91.6	84.1
-418	Gnoll Poacher	pyramid	Weak	10	4	1	90	10	1	/static/images/pyramid/4.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%20%204.html	25	96.4	87.9
-419	Gnoll Poacher	pyramid	Standard	12	5	2	90	10	1	/static/images/pyramid/5.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%20%205.html	18	85.8	70.8
-438	Ram Warrior	pyramid	Tough	19	24	3	90	0	1	/static/images/pyramid/24.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2024.html	29.9	13.6	15.4
-457	Tridrax	pyramid	Weak	24	43	3	180	0	1	/static/images/pyramid/43.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2043.html	76.2	44.2	62.9
-487	Seeker Elydia	pyramid	Unique	77	75	6	180	8	1	/static/images/pyramid/75.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2075.html	25.1	40	50.5
-488	Seeker Mock	pyramid	Unique	83	76	6	90	0	1	/static/images/pyramid/76.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2076.html	24	71.1	53.4
-857	Nightwitch	ww	TOUGH	43	57	4	90	10	1	/static/images/ww/57.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2057.html	22.2	70.7	22.6
-44	Hydra Serpent	mkd	STANDARD	34	44	4	180	0	1	/static/images/mkd/44.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2044.html	61.8	45.7	53.3
-45	Hydra Serpent	mkd	TOUGH	40	45	5	180	0	1	/static/images/mkd/45.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2045.html	78.3	79.6	84.2
-46	Animated Mud	mkd	WEAK	20	46	3	90	0	1	/static/images/mkd/46.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2046.html	97.7	79.3	95.6
-47	Animated Mud	mkd	STANDARD	25	47	4	90	0	1	/static/images/mkd/47.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2047.html	98.4	30.1	46.4
-241	Whirling Golem	lancers	WEAK	19	1	1	180	0	1	/static/images/lancers/1.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%20%201.html	45	15.3	22.2
-48	Animated Mud	mkd	TOUGH	27	48	5	90	0	1	/static/images/mkd/48.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2048.html	98.8	25.5	31.8
-49	Manticore	mkd	WEAK	30	49	3	180	8	1	/static/images/mkd/49.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2049.html	57.9	94.4	78.2
-50	Manticore	mkd	STANDARD	35	50	4	180	8	1	/static/images/mkd/50.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2050.html	68.3	64	30.7
-51	Manticore	mkd	TOUGH	40	51	5	180	8	1	/static/images/mkd/51.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2051.html	82	88.5	67.4
-989	Whelp Monk	up	Tough	30	15	3	90	0	1	/static/images/up/15.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2015.html	48.2	100	85.3
-990	Quarterstaff Warrior	up	Weak	24	16	1	270	0	1	/static/images/up/16.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2016.html	79.4	82.7	73.6
-991	Quarterstaff Warrior	up	Standard	26	17	2	270	0	1	/static/images/up/17.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2017.html	74.6	65.3	59.6
-992	Quarterstaff Warrior	up	Tough	30	18	3	270	0	1	/static/images/up/18.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2018.html	92	100	94.3
-993	Impaler	up	Weak	30	19	1	90	0	1	/static/images/up/19.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2019.html	82.1	78	89.7
-994	Impaler	up	Standard	33	20	2	90	0	1	/static/images/up/20.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2020.html	74	48.7	64.3
-995	Impaler	up	Tough	38	21	3	90	0	1	/static/images/up/21.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2021.html	79.3	13.8	18.1
-996	Succubus	up	Weak	33	22	1	90	6	1	/static/images/up/22.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2022.html	96.9	92.2	97.4
-997	Succubus	up	Standard	36	23	2	90	6	1	/static/images/up/23.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2023.html	95.1	68.4	79.7
-998	Succubus	up	Tough	41	24	3	90	6	1	/static/images/up/24.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2024.html	88.6	96.9	96.3
-999	Goblin Runner	up	Weak	15	25	1	90	0	1	/static/images/up/25.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2025.html	24.6	60.2	68.7
-1000	Goblin Runner	up	Standard	17	26	2	90	0	1	/static/images/up/26.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2026.html	43.4	38.6	50.2
-1001	Goblin Runner	up	Tough	18	27	3	90	0	1	/static/images/up/27.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2027.html	43.5	34	44.4
-1002	Orc Tracker	up	Weak	22	28	1	90	6	1	/static/images/up/28.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2028.html	80.7	82.4	73.8
-1003	Orc Tracker	up	Standard	28	29	2	90	6	1	/static/images/up/29.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2029.html	81.5	35.7	27.9
-1004	Orc Tracker	up	Tough	31	30	3	90	6	1	/static/images/up/30.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2030.html	85.2	96.9	88.1
-1005	Orc Sentry	up	Weak	25	31	1	90	0	1	/static/images/up/31.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2031.html	59.8	52.6	65.5
-1006	Orc Sentry	up	Standard	31	32	2	90	0	1	/static/images/up/32.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2032.html	69.1	74.1	80.9
-1007	Orc Sentry	up	Tough	38	33	3	90	0	1	/static/images/up/33.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2033.html	78.2	31	38.2
-1008	Shyft Piper	up	Weak	27	34	1	90	6	1	/static/images/up/34.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2034.html	25.7	41	34
-1009	Shyft Piper	up	Standard	34	35	2	90	6	1	/static/images/up/35.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2035.html	37.6	60.9	61.6
-1010	Shyft Piper	up	Tough	38	36	3	90	6	1	/static/images/up/36.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2036.html	33.5	20.7	25.1
-1011	Prieskan Barbarian	up	Weak	31	37	2	270	0	1	/static/images/up/37.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2037.html	60.9	88.1	86.6
-1012	Prieskan Barbarian	up	Standard	35	38	3	270	0	1	/static/images/up/38.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2038.html	83.5	66.1	66.6
-1013	Prieskan Barbarian	up	Tough	39	39	4	270	0	1	/static/images/up/39.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2039.html	71.2	37.9	35
-1014	Amazon Priestess	up	Weak	30	40	2	90	0	1	/static/images/up/40.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2040.html	52.8	99	94.6
-1015	Amazon Priestess	up	Standard	33	41	3	90	0	1	/static/images/up/41.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2041.html	68.4	73.4	65.7
-1016	Amazon Priestess	up	Tough	39	42	4	90	0	1	/static/images/up/42.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2042.html	53.5	34.8	15.4
-489	Dagon	pyramid	Unique	69	77	6	180	0	1	/static/images/pyramid/77.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2077.html	64.6	48.4	21
-490	Fathom	pyramid	Unique	70	78	6	90	10	1	/static/images/pyramid/78.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2078.html	32.7	25.7	10
-491	Pearl	pyramid	Unique	82	79	6	90	8	1	/static/images/pyramid/79.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2079.html	31.7	83.7	31.6
-492	Coral	pyramid	Unique	75	80	6	90	4	1	/static/images/pyramid/80.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2080.html	49.4	100	95.5
-459	Tridrax	pyramid	Tough	35	45	5	180	0	1	/static/images/pyramid/45.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2045.html	81.8	34.6	46.4
-1017	Elven Falconer	up	Weak	37	43	2	90	10	2	/static/images/up/43.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2043.html	5.9	10	0
-571	Troll Zombie	siniste	WEAK	27	67	3	90	0	1	/static/images/siniste/67.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2067.html	51.9	5.6	11.1
-1018	Elven Falconer	up	Standard	42	44	3	90	10	2	/static/images/up/44.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2044.html	16.6	26.1	21.2
-1019	Elven Falconer	up	Tough	48	45	4	90	10	2	/static/images/up/45.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2045.html	11.2	12.6	2.2
-1020	Gyre Falcon	up	Weak	30	46	2	180	0	1	/static/images/up/46.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2046.html	77.5	100	95.9
-1021	Gyre Falcon	up	Standard	34	47	3	180	0	1	/static/images/up/47.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2047.html	86.1	81.6	68.6
-1022	Gyre Falcon	up	Tough	39	48	4	180	0	1	/static/images/up/48.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2048.html	84.7	43.1	33.7
-1023	Vampiric Thrall	up	Weak	33	49	2	90	0	1	/static/images/up/49.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2049.html	87.1	64.4	86.7
-1024	Vampiric Thrall	up	Standard	38	50	3	90	0	1	/static/images/up/50.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2050.html	93.8	40	51.3
-1025	Vampiric Thrall	up	Tough	43	51	4	90	0	1	/static/images/up/51.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2051.html	96.4	76.6	91.3
-1026	Half-Troll Gorger	up	Weak	44	52	2	90	0	1	/static/images/up/52.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2052.html	90.1	30	60.8
-1027	Half-Troll Gorger	up	Standard	53	53	3	90	0	1	/static/images/up/53.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2053.html	85.8	63.5	72.4
-1028	Half-Troll Gorger	up	Tough	65	54	4	90	0	1	/static/images/up/54.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2054.html	79.6	20.9	34.4
-1029	Half-Orc Hatcheteer	up	Weak	35	55	2	180	6	2	/static/images/up/55.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2055.html	47.6	59.4	45.1
-1030	Half-Orc Hatcheteer	up	Standard	43	56	3	180	6	2	/static/images/up/56.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2056.html	54	74.9	59.5
-1031	Half-Orc Hatcheteer	up	Tough	51	57	4	180	6	2	/static/images/up/57.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2057.html	62.6	97.1	85.9
-1032	Solonavi Siren	up	Weak	29	58	2	90	8	1	/static/images/up/58.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2058.html	58.9	32.4	27.6
-1033	Solonavi Siren	up	Standard	33	59	3	90	8	1	/static/images/up/59.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2059.html	52.2	80.7	79.8
-1034	Solonavi Siren	up	Tough	40	60	4	90	8	1	/static/images/up/60.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2060.html	57.1	88.1	86.1
-1035	Shield Golem	up	Weak	60	61	3	90	0	1	/static/images/up/61.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2061.html	1.5	15.3	31.5
-1036	Shield Golem	up	Standard	63	62	4	90	0	1	/static/images/up/62.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2062.html	2.8	17.3	45
-1037	Shield Golem	up	Tough	74	63	5	90	0	1	/static/images/up/63.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2063.html	3.1	0	0
-1038	Magestone Knight	up	Weak	46	64	3	180	10	1	/static/images/up/64.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2064.html	13.5	19.5	10
-1041	Amotep Maiden	up	Weak	41	67	3	90	10	2	/static/images/up/67.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2067.html	20.2	22.9	54.6
-1042	Amotep Maiden	up	Standard	53	68	4	90	10	2	/static/images/up/68.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2068.html	19	49.3	66.5
-1043	Amotep Maiden	up	Tough	62	69	5	90	10	2	/static/images/up/69.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2069.html	15.5	22.6	37.9
-1044	Tribow	up	Weak	50	70	3	90	12	3	/static/images/up/70.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2070.html	17	64.6	76.3
-1045	Tribow	up	Standard	57	71	4	90	12	3	/static/images/up/71.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2071.html	18.5	30.4	44.6
-1046	Tribow	up	Tough	65	72	5	90	12	3	/static/images/up/72.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2072.html	20.4	21.4	36.6
-1047	Fuser Orc	up	Weak	46	73	3	90	8	1	/static/images/up/73.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2073.html	9	21.4	0
-1048	Fuser Orc	up	Standard	55	74	4	90	10	1	/static/images/up/74.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2074.html	12.6	58.6	47.8
-513	Warrior Sprite	siniste	TOUGH	27	9	3	90	6	1	/static/images/siniste/9.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%20%209.html	50.3	40.1	28.5
-514	Woodland Sniper	siniste	WEAK	13	10	1	90	10	1	/static/images/siniste/10.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2010.html	22.7	77	67.3
-515	Woodland Sniper	siniste	STANDARD	20	11	2	90	12	1	/static/images/siniste/11.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2011.html	36.4	91.3	82.6
-516	Woodland Sniper	siniste	TOUGH	24	12	3	90	12	1	/static/images/siniste/12.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2012.html	50.5	69.2	50.6
-517	Gibbering Ghoul	siniste	WEAK	16	13	1	90	0	1	/static/images/siniste/13.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2013.html	27.6	50.8	30.9
-518	Gibbering Ghoul	siniste	STANDARD	20	14	2	90	0	1	/static/images/siniste/14.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2014.html	27.2	97.7	78.9
-519	Gibbering Ghoul	siniste	TOUGH	24	15	3	90	0	1	/static/images/siniste/15.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2015.html	62.4	79.3	57.1
-520	Throttle Worms	siniste	WEAK	22	16	1	270	0	1	/static/images/siniste/16.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2016.html	0.4	4.5	3.6
-521	Throttle Worms	siniste	STANDARD	27	17	2	270	0	1	/static/images/siniste/17.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2017.html	1.7	6.2	6.2
-522	Throttle Worms	siniste	TOUGH	35	18	3	270	0	1	/static/images/siniste/18.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2018.html	2.6	7.6	6.7
-523	Dwarven Pikeman	siniste	WEAK	18	19	1	90	0	1	/static/images/siniste/19.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2019.html	51.2	24.4	9.9
-524	Dwarven Pikeman	siniste	STANDARD	22	20	2	90	0	1	/static/images/siniste/20.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2020.html	77.9	84.4	63.9
-1049	Fuser Orc	up	Tough	63	75	5	90	12	1	/static/images/up/75.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2075.html	24.6	37	31.7
-1050	Steppe Ranger	up	Weak	29	76	3	270	0	1	/static/images/up/76.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2076.html	49.7	17.9	19.2
-1051	Steppe Ranger	up	Standard	33	77	4	270	0	1	/static/images/up/77.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2077.html	36.2	43.3	56.8
-1052	Steppe Ranger	up	Tough	37	78	5	270	0	1	/static/images/up/78.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2078.html	61.3	38.9	33.2
-1053	Galeshi Knife Dancer	up	Weak	29	79	3	90	0	1	/static/images/up/79.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2079.html	18.3	16.4	15.3
-1054	Galeshi Knife Dancer	up	Standard	34	80	4	90	0	1	/static/images/up/80.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2080.html	24.3	45.7	40
-1039	Magestone Knight	up	Standard	52	65	4	180	10	1	/static/images/up/65.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2065.html	28.6	63	74
-53	Deadwood Golem	mkd	STANDARD	32	53	4	90	0	1	/static/images/mkd/53.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2053.html	97.9	78.8	80.3
-54	Deadwood Golem	mkd	TOUGH	36	54	5	90	0	1	/static/images/mkd/54.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2054.html	97.2	50.3	53.7
-55	Wereboar	mkd	WEAK	40	55	3	90	0	1	/static/images/mkd/55.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2055.html	80.4	5.4	63.1
-56	Wereboar	mkd	STANDARD	44	56	4	90	0	1	/static/images/mkd/56.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2056.html	84.8	4.2	23.4
-57	Wereboar	mkd	TOUGH	52	57	5	90	0	1	/static/images/mkd/57.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2057.html	82.3	5.9	68.3
-1040	Magestone Knight	up	Tough	56	66	5	180	10	1	/static/images/up/66.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2066.html	26.9	45.5	64.3
-234	Duke Skala	minions	PROMO	32	114	0	90	8	3	/static/images/minions/114.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/114.html	5.8	28.4	28.9
-89	Jarl Frostriven	mkd	UNIQUE	87	89	6	90	6	1	/static/images/mkd/89.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2089.html	74.2	67.6	47.1
-90	Tinker Geely	mkd	UNIQUE	65	90	6	90	10	1	/static/images/mkd/90.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2090.html	23.7	21.1	2.9
-91	Tor Thundercloud	mkd	UNIQUE	68	91	6	90	6	1	/static/images/mkd/91.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2091.html	81.9	40.2	19.4
-92	Kimble Garn	mkd	UNIQUE	68	92	6	90	8	1	/static/images/mkd/92.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2092.html	19	21.5	1
-93	Maboc The Bully	mkd	UNIQUE	59	93	6	90	0	1	/static/images/mkd/93.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2093.html	95	68.3	49.4
-94	Chaotic Grimm	mkd	UNIQUE	62	94	6	90	6	1	/static/images/mkd/94.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2094.html	95.6	76.6	62.5
-95	Barber Hurgg	mkd	UNIQUE	52	95	6	90	8	1	/static/images/mkd/95.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2095.html	58.8	89.2	57.5
-96	Sneaky Grook	mkd	UNIQUE	68	96	6	90	8	1	/static/images/mkd/96.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2096.html	24.8	30.2	0
-97	Kamune The Mighty	mkd	UNIQUE	93	97	6	90	0	1	/static/images/mkd/97.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2097.html	56.4	43	21.2
-98	Norfur Thott	mkd	UNIQUE	73	98	6	90	10	1	/static/images/mkd/98.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2098.html	50	23.5	0
-99	Morg Bloodspiller	mkd	UNIQUE	89	99	6	90	8	1	/static/images/mkd/99.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2099.html	36	31.7	4.9
-108	Mirajon	mkd	PROMO	17	108	0	90	8	1	/static/images/mkd/108.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/108.html	1.2	54.2	90
-109	Trick	mkd	PROMO	28	109	0	90	0	1	/static/images/mkd/109.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/109.html	53.6	10.2	24.9
-110	Sneenox	mkd	PROMO	32	110	0	90	4	1	/static/images/mkd/110.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/110.html	91.3	88.6	81.4
-111	Ankhet	mkd	PROMO	32	111	0	90	0	1	/static/images/mkd/111.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/111.html	72.5	15.6	67.2
-112	Brimbidus Grimm	mkd	PROMO	56	112	0	90	0	1	/static/images/mkd/112.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/112.html	51	77.5	50
-113	Morgarius Stamp	mkd	PROMO	54	113	0	90	8	1	/static/images/mkd/113.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/113.html	50.4	79.8	57.5
-114	Silver	mkd	PROMO	32	114	0	180	0	1	/static/images/mkd/114.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/114.html	71.7	72.8	60.3
-313	Bone Grinder	lancers	WEAK	17	73	2	90	0	1	/static/images/lancers/73.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2073.html	15.6	23.4	5.8
-1055	Galeshi Knife Dancer	up	Tough	41	81	5	90	0	1	/static/images/up/81.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2081.html	35.2	65.8	62
-1056	Orc Blaster	up	Weak	38	82	3	180	6	4	/static/images/up/82.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2082.html	13.1	15.4	0
-572	Troll Zombie	siniste	STANDARD	29	68	4	90	0	1	/static/images/siniste/68.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2068.html	77.7	0	3.1
-458	Tridrax	pyramid	Standard	28	44	4	180	0	1	/static/images/pyramid/44.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2044.html	78.9	13.7	27.3
-473	Guardian Sphinx	pyramid	Unique	79	61	6	90	10	1	/static/images/pyramid/61.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2061.html	45.8	97.4	100
-584	Golem Mechanic	siniste	STANDARD	30	80	4	90	0	1	/static/images/siniste/80.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2080.html	11.9	78	40.1
-585	Golem Mechanic	siniste	TOUGH	32	81	5	90	0	1	/static/images/siniste/81.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2081.html	16.2	59.3	13.9
-621	Rigger Turga	siniste	PROMO	33	117	0	90	0	1	/static/images/siniste/117.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/117.html	7.3	46.7	10.4
-622	Anunub'S Shield	siniste	PROMO	84	118	0	90	12	1	/static/images/siniste/118.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/118.html	29	19.4	28.3
-623	Zopheratu	siniste	PROMO	34	119	0	90	0	1	/static/images/siniste/119.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/119.html	39.6	46.7	48.9
-624	Bek	siniste	PROMO	45	120	0	90	6	2	/static/images/siniste/120.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/120.html	45.9	37.7	0
-625	Utem Crossbowman	alpha	Weak	10	1	1	90	8	1	/static/images/alpha/1.JPG	http://www.knight-ware.com/cmg/mageknight/rebelli/%20%201.html	11.7	96.4	82.1
-627	Utem Crossbowman	alpha	Tough	12	3	3	90	10	1	/static/images/alpha/3.JPG	http://www.knight-ware.com/cmg/mageknight/rebelli/%20%203.html	30.4	85.8	65.8
-632	Brass Golem	alpha	Standard	21	8	2	90	0	1	/static/images/alpha/8.JPG	http://www.knight-ware.com/cmg/mageknight/rebelli/%20%208.html	69.9	66.1	88.8
-638	Woodland Scout	alpha	Standard	12	14	2	90	6	1	/static/images/alpha/14.JPG	http://www.knight-ware.com/cmg/mageknight/rebelli/%2014.html	2.4	76.8	59.2
-628	Utem Guardsman	alpha	Weak	11	4	1	90	0	1	/static/images/alpha/4.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%20%204.html	30	91.6	72.3
-629	Utem Guardsman	alpha	Standard	13	5	2	90	0	1	/static/images/alpha/5.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%20%205.html	45.7	82.7	55.7
-630	Utem Guardsman	alpha	Tough	14	6	3	90	0	1	/static/images/alpha/6.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%20%206.html	58.5	78.6	49
-631	Brass Golem	alpha	Weak	18	7	1	90	0	1	/static/images/alpha/7.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%20%207.html	65.3	7.3	27.3
-633	Brass Golem	alpha	Tough	23	9	3	90	0	1	/static/images/alpha/9.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%20%209.html	73	58.9	76.1
-634	Demi-Magus	alpha	Weak	22	10	1	90	10	1	/static/images/alpha/10.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2010.html	8.6	66.8	20.8
-635	Demi-Magus	alpha	Standard	25	11	2	90	10	1	/static/images/alpha/11.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2011.html	6	34.1	2.6
-636	Demi-Magus	alpha	Tough	27	12	3	90	10	1	/static/images/alpha/12.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2012.html	9.9	24.8	5.3
-637	Woodland Scout	alpha	Weak	7	13	1	90	6	1	/static/images/alpha/13.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2013.html	1.6	63.3	48.7
-639	Woodland Scout	alpha	Tough	14	15	3	90	6	1	/static/images/alpha/15.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2015.html	8.7	62.4	38
-640	Mending Priestess	alpha	Weak	21	16	1	90	6	1	/static/images/alpha/16.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2016.html	2.4	69.1	55.6
-1057	Orc Blaster	up	Standard	48	83	4	180	6	4	/static/images/up/83.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2083.html	19.7	11.3	0
-641	Mending Priestess	alpha	Standard	26	17	2	90	6	1	/static/images/alpha/17.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2017.html	4.3	31	7.3
-642	Mending Priestess	alpha	Tough	29	18	3	90	6	1	/static/images/alpha/18.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2018.html	3.9	11.9	0
-1058	Orc Blaster	up	Tough	57	84	5	180	6	4	/static/images/up/84.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2084.html	25.4	52.4	40
-1059	General Russo	up	Unique	75	85	6	180	0	1	/static/images/up/85.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2085.html	75.3	96.9	78.1
-1060	Magus Anendu	up	Unique	87	86	6	90	12	1	/static/images/up/86.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2086.html	30.1	24.3	25.9
-1061	Red Duchess Of Khamsin	up	Unique	86	87	6	90	12	1	/static/images/up/87.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2087.html	45.1	23.1	10.2
-1062	Queen Corella	up	Unique	74	88	6	180	0	1	/static/images/up/88.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2088.html	85.1	51.4	31.5
-1063	Warrior Huhn	up	Unique	87	89	6	90	12	1	/static/images/up/89.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2089.html	53.3	59	26.1
-1064	Council Lord Jamus	up	Unique	87	90	6	90	0	1	/static/images/up/90.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2090.html	56.5	66	56.3
-1065	Rivvenguard Jaysa	up	Unique	76	91	6	180	0	1	/static/images/up/91.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2091.html	76.5	87.7	80.6
-1066	Darq The Corrupt	up	Unique	105	92	6	90	0	1	/static/images/up/92.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2092.html	66.6	100	91.9
-1067	Kzar Nabar	up	Unique	104	93	6	90	0	1	/static/images/up/93.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2093.html	61.1	77.6	92.6
-1068	Patchwork	up	Unique	76	94	6	90	8	1	/static/images/up/94.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2094.html	84.2	93.6	92.3
-1070	Spiritcatcher	up	Unique	64	96	6	90	6	1	/static/images/up/96.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2096.html	46.6	36.8	26.5
-1069	Seeress Kess	up	Unique	67	95	6	90	8	2	/static/images/up/95.jpg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2095.html	44.3	35.6	22.2
-769	Magus	alpha	UNIQUE	68	145	6	180	12	2	/static/images/alpha/145.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/145.html	25	42.2	22.3
-770	Storm Golem	alpha	UNIQUE	115	146	6	180	14	3	/static/images/alpha/146.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/146.html	38.8	32.1	50.9
-1071	Emerald Warder	alpha	UNIQUE	68	147	6	90	10	1	/static/images/alpha/147.jpeg	http://www.knight-ware.com/cmg/mageknight/unlimit/147.html	44.7	46.6	23.8
-1072	Troll Knight	alpha	UNIQUE	101	148	6	90	0	1	/static/images/alpha/148.jpeg	http://www.knight-ware.com/cmg/mageknight/unlimit/148.html	55.1	85.1	59.6
-1073	Zombie Baron	alpha	UNIQUE	82	149	6	90	10	1	/static/images/alpha/149.jpeg	http://www.knight-ware.com/cmg/mageknight/unlimit/149.html	60.6	82.7	82.4
-1074	Order Of Uhlrik	alpha	UNIQUE	88	150	6	90	0	1	/static/images/alpha/150.jpeg	http://www.knight-ware.com/cmg/mageknight/unlimit/150.html	46	77	74.9
-1075	Dwarven Hammerskald	alpha	UNIQUE	97	151	6	180	0	1	/static/images/alpha/151.jpeg	http://www.knight-ware.com/cmg/mageknight/unlimit/151.html	66.3	49.9	44.2
-58	Weresabertooth	mkd	WEAK	44	58	3	90	0	1	/static/images/mkd/58.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2058.html	81.3	5.2	42.2
-59	Weresabertooth	mkd	STANDARD	50	59	4	90	0	1	/static/images/mkd/59.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2059.html	87.3	37.7	84.2
-60	Weresabertooth	mkd	TOUGH	60	60	5	90	0	1	/static/images/mkd/60.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2060.html	85.6	3.5	48.1
-61	Wind Minion	mkd	UNIQUE	85	61	6	90	10	1	/static/images/mkd/61.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2061.html	47.7	88	88
-62	Flame Minion	mkd	UNIQUE	85	62	6	90	10	1	/static/images/mkd/62.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2062.html	40.6	78.1	89.1
-63	Water Minion	mkd	UNIQUE	85	63	6	90	8	1	/static/images/mkd/63.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2063.html	63.2	92.6	95.6
-1076	Amazon Huntress	alpha	UNIQUE	73	152	6	90	12	1	/static/images/alpha/152.jpeg	http://www.knight-ware.com/cmg/mageknight/unlimit/152.html	65.5	33.5	29.7
-1077	Temple Lord	alpha	UNIQUE	68	153	6	90	0	1	/static/images/alpha/153.jpeg	http://www.knight-ware.com/cmg/mageknight/unlimit/153.html	67.9	71.5	49.8
-1078	Summoner	alpha	UNIQUE	76	154	6	90	12	1	/static/images/alpha/154.jpeg	http://www.knight-ware.com/cmg/mageknight/unlimit/154.html	64.5	100	100
-1079	Pyre Spirit	alpha	UNIQUE	87	155	6	180	0	1	/static/images/alpha/155.jpeg	http://www.knight-ware.com/cmg/mageknight/unlimit/155.html	32.1	81.1	82
-1080	Whelp Master	alpha	UNIQUE	40	156	6	90	6	1	/static/images/alpha/156.jpeg	http://www.knight-ware.com/cmg/mageknight/unlimit/156.html	84.9	97.6	92.6
-1081	Bladesmith Draconum	alpha	UNIQUE	58	157	6	90	6	1	/static/images/alpha/157.jpeg	http://www.knight-ware.com/cmg/mageknight/unlimit/157.html	52.1	87.5	90.5
-1082	Eldritch Draconum	alpha	UNIQUE	93	158	6	180	10	1	/static/images/alpha/158.jpeg	http://www.knight-ware.com/cmg/mageknight/unlimit/158.html	36.9	39.4	47.6
-1084	Regal Draconum	alpha	UNIQUE	174	160	6	180	14	4	/static/images/alpha/160.jpeg	http://www.knight-ware.com/cmg/mageknight/unlimit/160.html	10	55	56
-825	Standard Bearer	ww	WEAK	11	25	1	90	0	1	/static/images/ww/25.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2025.html	25.9	98	91.9
-643	Crystal Bladesman	alpha	Weak	15	19	1	90	0	1	/static/images/alpha/19.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2019.html	42.4	63.2	56.7
-644	Crystal Bladesman	alpha	Standard	16	20	2	90	0	1	/static/images/alpha/20.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2020.html	68.1	59.1	43.4
-645	Crystal Bladesman	alpha	Tough	17	21	3	90	0	1	/static/images/alpha/21.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2021.html	80.3	47.6	40.5
-646	Ranger	alpha	Weak	15	22	1	90	8	1	/static/images/alpha/22.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2022.html	34.8	55.6	54.3
-833	Berserker	ww	TOUGH	36	33	3	90	0	1	/static/images/ww/33.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2033.html	79.5	11.4	35
-861	Immortal Fanatic	ww	WEAK	23	61	2	180	0	1	/static/images/ww/61.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2061.html	45.2	73.2	83.6
-862	Immortal Fanatic	ww	STANDARD	25	62	3	180	0	1	/static/images/ww/62.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2062.html	53.6	74.2	77.4
-863	Immortal Fanatic	ww	TOUGH	27	63	4	180	0	1	/static/images/ww/63.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2063.html	65.8	68.1	75.9
-864	Clurch Piper	ww	WEAK	15	64	2	90	0	1	/static/images/ww/64.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2064.html	30.6	52.2	39.1
-868	Shelled One	ww	STANDARD	21	68	3	90	0	1	/static/images/ww/68.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2068.html	93.5	91.7	78.2
-900	Galeshi Ram Charger On Steam Ram	ww	WEAK	42	100	3	180	6	1	/static/images/ww/100.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/100.html	50	90.2	84.4
-902	Galeshi Ram Charger On Steam Ram	ww	TOUGH	48	102	5	180	6	1	/static/images/ww/102.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/102.html	50.8	68.3	47.9
-903	Dwarven Mounted Fuser On Steam Horse	ww	WEAK	41	103	3	180	10	1	/static/images/ww/103.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/103.html	43.2	59.8	76.9
-904	Dwarven Mounted Fuser On Steam Horse	ww	STANDARD	47	104	4	180	10	1	/static/images/ww/104.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/104.html	29.6	35.2	22.2
-905	Dwarven Mounted Fuser On Steam Horse	ww	TOUGH	50	105	5	180	10	1	/static/images/ww/105.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/105.html	41.8	93.8	99.1
-907	Dwarven Ram On Steam Ram	ww	STANDARD	45	107	4	180	10	1	/static/images/ww/107.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/107.html	34.2	83.8	54.1
-908	Dwarven Ram On Steam Ram	ww	TOUGH	53	108	5	180	10	1	/static/images/ww/108.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/108.html	34.7	100	94.2
-912	War Hatchetkrugg On War Yak	ww	WEAK	36	112	3	180	0	1	/static/images/ww/112.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/112.html	95.9	61.8	61.7
-914	War Hatchetkrugg On War Yak	ww	TOUGH	40	114	5	180	0	1	/static/images/ww/114.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/114.html	98.9	100	88.6
-915	Horned Impaler On Horned Drake	ww	WEAK	41	115	3	180	10	1	/static/images/ww/115.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/115.html	81	53.8	77.5
-916	Horned Impaler On Horned Drake	ww	STANDARD	47	116	4	180	10	1	/static/images/ww/116.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/116.html	82.2	21.7	22
-920	War Impaler On War Yak	ww	TOUGH	44	120	5	180	10	1	/static/images/ww/120.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/120.html	90.5	73.9	57.9
-921	Serpent Sniper On Land Serpent	ww	WEAK	52	121	3	180	6	1	/static/images/ww/121.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/121.html	39	67.3	79.1
-922	Serpent Sniper On Land Serpent	ww	STANDARD	63	122	4	180	6	1	/static/images/ww/122.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/122.html	37.7	24.1	39.7
-923	Serpent Sniper On Land Serpent	ww	TOUGH	67	123	5	180	6	1	/static/images/ww/123.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/123.html	32.4	15.4	24.9
-924	Swooping Sniper On Flying Horse	ww	WEAK	33	124	3	180	6	1	/static/images/ww/124.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/124.html	61.2	92.2	92.2
-925	Swooping Sniper On Flying Horse	ww	STANDARD	41	125	4	180	6	1	/static/images/ww/125.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/125.html	66.7	100	93.2
-281	Goblin Cannibal	lancers	STANDARD	11	41	2	90	0	1	/static/images/lancers/41.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2041.html	7.9	83.6	76.7
-310	Tribal Brute	lancers	WEAK	26	70	2	90	0	1	/static/images/lancers/70.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2070.html	79.9	27.2	19.7
-311	Tribal Brute	lancers	STANDARD	30	71	3	90	0	1	/static/images/lancers/71.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2071.html	76	75.2	67.9
-312	Tribal Brute	lancers	TOUGH	31	72	4	90	0	1	/static/images/lancers/72.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2072.html	77.6	65.7	60.6
-127	Elven Acolyte	minions	WEAK	18	7	1	90	8	1	/static/images/minions/7.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%20%207.html	20.2	19.4	17.4
-128	Elven Acolyte	minions	STANDARD	23	8	2	90	8	1	/static/images/minions/8.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%20%208.html	44.2	76.7	66.6
-647	Ranger	alpha	Standard	18	23	2	90	8	1	/static/images/alpha/23.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2023.html	60.3	22.4	21.4
-673	Amotep Gunner	alpha	WEAK	19	49	2	90	8	1	/static/images/alpha/49.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2049.html	42.3	20.3	0
-674	Amotep Gunner	alpha	STANDARD	22	50	3	90	10	1	/static/images/alpha/50.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2050.html	59.9	87.5	47.7
-675	Amotep Gunner	alpha	TOUGH	24	51	4	90	12	1	/static/images/alpha/51.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2051.html	72.6	79.3	31.6
-676	Amotep Incinerator	alpha	WEAK	20	52	2	90	8	1	/static/images/alpha/52.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2052.html	26.2	88.8	48.2
-677	Amotep Incinerator	alpha	STANDARD	24	53	3	90	8	1	/static/images/alpha/53.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2053.html	43.9	55.1	11.7
-678	Amotep Incinerator	alpha	TOUGH	27	54	4	90	8	1	/static/images/alpha/54.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2054.html	47.2	25.5	2.4
-679	Blade Golem	alpha	WEAK	29	55	2	90	0	1	/static/images/alpha/55.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2055.html	99.6	36.5	45.6
-680	Blade Golem	alpha	STANDARD	33	56	3	90	0	1	/static/images/alpha/56.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2056.html	99.9	85	85.9
-115	Susservus	mkd	PROMO	41	115	0	180	0	1	/static/images/mkd/115.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/115.html	86.9	81.4	86
-116	Yumus	mkd	PROMO	35	116	0	90	0	1	/static/images/mkd/116.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/116.html	91.8	24.6	33.8
-117	Draxx	mkd	PROMO	50	117	0	180	8	2	/static/images/mkd/117.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/117.html	63.2	90.9	78.5
-118	Deathroot	mkd	PROMO	37	118	0	90	0	1	/static/images/mkd/118.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/118.html	94.4	23.3	27.1
-129	Elven Acolyte	minions	TOUGH	26	9	3	90	8	1	/static/images/minions/9.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%20%209.html	65.7	44.3	35
-130	Crystal Protector	minions	WEAK	13	10	1	90	0	1	/static/images/minions/10.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2010.html	1.1	72.8	46.1
-926	Swooping Sniper On Flying Horse	ww	TOUGH	43	126	5	180	6	1	/static/images/ww/126.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/126.html	68.9	98.8	92.4
-927	Serpent Invader On Land Serpent	ww	WEAK	49	127	3	180	0	1	/static/images/ww/127.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/127.html	52.5	13.7	13.5
-928	Serpent Invader On Land Serpent	ww	STANDARD	57	128	4	180	0	1	/static/images/ww/128.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/128.html	59	52.5	66.2
-929	Serpent Invader On Land Serpent	ww	TOUGH	62	129	5	180	0	1	/static/images/ww/129.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/129.html	54.5	36.7	56.1
-933	Emerald Glade Mystery On Unicorn	ww	UNIQUE	68	133	6	180	8	1	/static/images/ww/133.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/133.html	12.4	36.2	55.4
-935	Golden Orb Myrmidon On Steam Horse	ww	UNIQUE	86	135	6	180	0	1	/static/images/ww/135.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/135.html	34.5	53.4	46.1
-939	Krugg Seer	ww	UNIQUE	45	139	6	90	8	1	/static/images/ww/139.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/139.html	69.7	48.7	28.7
-940	Shyft Fiend	ww	UNIQUE	73	140	6	90	10	2	/static/images/ww/140.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/140.html	64.1	50.8	53.1
-943	Construct Of Koranub	ww	PROMO	50	143	0	90	12	1	/static/images/ww/143.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/143.html	88.5	97.3	98.6
-945	Thornhusk	ww	PROMO	44	145	0	180	4	1	/static/images/ww/145.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/145.html	31.3	56.3	48.4
-946	Arial Frostfall	ww	PROMO	37	146	0	90	12	1	/static/images/ww/146.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/146.html	11.5	46.7	14.4
-119	Tusk	mkd	PROMO	57	119	0	90	0	1	/static/images/mkd/119.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/119.html	80.6	5.3	52.6
-120	Atayet	mkd	PROMO	73	120	0	90	0	1	/static/images/mkd/120.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/120.html	69.8	3.3	3.8
-121	Xandressan Sailor	minions	WEAK	16	1	1	90	0	1	/static/images/minions/1.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%20%201.html	18.8	45.6	31.3
-122	Xandressan Sailor	minions	STANDARD	18	2	2	90	0	1	/static/images/minions/2.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%20%202.html	43.5	19.4	9.7
-123	Xandressan Sailor	minions	TOUGH	22	3	3	90	0	1	/static/images/minions/3.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%20%203.html	47.3	85.4	72.7
-124	Submersible Golem	minions	WEAK	26	4	1	90	8	1	/static/images/minions/4.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%20%204.html	39.7	18.5	28.8
-125	Submersible Golem	minions	STANDARD	31	5	2	90	8	1	/static/images/minions/5.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%20%205.html	56.8	52.7	62.2
-126	Submersible Golem	minions	TOUGH	34	6	3	90	8	1	/static/images/minions/6.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%20%206.html	76.1	24.7	36.9
-747	Imp	alpha	TOUGH	8	123	5	90	0	1	/static/images/alpha/123.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/123.html	8.5	56.3	18.3
-779	Wraith	alpha	UNIQUE	61	155	6	90	8	1	/static/images/alpha/155.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/155.html	86.3	83.4	85.3
-383	Shazardek	lancers	PROMO	25	143	0	180	0	1	/static/images/lancers/143.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/143.html	78.8	57.9	50.5
-384	Jolum The Fish	lancers	PROMO	19	144	0	90	0	1	/static/images/lancers/144.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/144.html	42.9	14.6	1.3
-166	Galeshi Emissary	minions	WEAK	22	46	2	90	0	1	/static/images/minions/46.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2046.html	77.4	88.3	82
-167	Galeshi Emissary	minions	STANDARD	25	47	3	90	0	1	/static/images/minions/47.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2047.html	62	60.9	52.8
-168	Galeshi Emissary	minions	TOUGH	28	48	4	90	0	1	/static/images/minions/48.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2048.html	81.5	41.7	25.7
-182	Xandressan Captain	minions	STANDARD	28	62	4	90	8	1	/static/images/minions/62.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2062.html	78.7	33.7	23.1
-183	Xandressan Captain	minions	TOUGH	31	63	5	90	8	1	/static/images/minions/63.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2063.html	83	98.2	83.2
-184	Medicine Troll	minions	WEAK	36	64	3	180	0	1	/static/images/minions/64.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2064.html	35	15.1	1.7
-185	Medicine Troll	minions	STANDARD	41	65	4	180	0	1	/static/images/minions/65.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2065.html	44	42.8	19.6
-186	Shadow	minions	WEAK	32	55	2	90	0	1	/static/images/minions/55.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2066.html	70.2	54.7	100
-947	Rottooth (Zombie)	ww	PROMO	27	147	0	90	0	1	/static/images/ww/147.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/147.html	68.5	23.8	75.1
-949	Ashek Sandslayer	ww	PROMO	45	149	0	180	6	1	/static/images/ww/149.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/149.html	33.8	53.7	31.4
-950	Helkate Hookjaw	ww	PROMO	31	150	0	90	0	1	/static/images/ww/150.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/150.html	79.1	100	81.2
-951	Ashell The Driven	ww	PROMO	24	151	0	90	0	1	/static/images/ww/151.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/151.html	64.4	77.7	61.8
-953	Krech Dartcatcher	ww	PROMO	51	153	0	90	0	1	/static/images/ww/153.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/153.html	48.8	67.5	81.3
-954	Snurga Longstrike	ww	PROMO	31	154	0	90	12	1	/static/images/ww/154.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/154.html	42.2	85.1	47.1
-956	Muloch	ww	PROMO	39	156	0	90	8	1	/static/images/ww/156.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/156.html	73.1	14.1	4.3
-957	Methefesokoi	ww	PROMO	35	157	0	90	6	1	/static/images/ww/157.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/157.html	36.8	88.3	64.3
-958	Hambulandroika	ww	PROMO	41	158	0	90	0	1	/static/images/ww/158.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/158.html	63.3	100	90.3
-959	Haan Redwood	ww	PROMO	73	159	0	180	0	1	/static/images/ww/159.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/159.html	23.4	21.8	11.6
-961	Aycorn Trueshot	ww	PROMO	64	161	0	180	12	1	/static/images/ww/161.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/161.html	26.6	35.8	32.1
-131	Crystal Protector	minions	STANDARD	15	11	2	90	0	1	/static/images/minions/11.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2011.html	2.9	53.6	24.9
-132	Crystal Protector	minions	TOUGH	17	12	3	90	0	1	/static/images/minions/12.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2012.html	6.7	25.2	11
-133	Darkwing Zombie	minions	WEAK	17	13	1	90	0	1	/static/images/minions/13.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2013.html	37	21.8	42.8
-134	Darkwing Zombie	minions	STANDARD	21	14	2	90	0	1	/static/images/minions/14.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2014.html	41.1	73.6	80.1
-135	Darkwing Zombie	minions	TOUGH	24	15	3	90	0	1	/static/images/minions/15.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2015.html	71.3	46.2	57.7
-136	Mindsifter	minions	WEAK	24	16	1	90	10	1	/static/images/minions/16.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2016.html	49.2	69.2	65.9
-962	Roleric Stormborn	ww	PROMO	59	162	0	180	10	1	/static/images/ww/162.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/162.html	34.3	52.5	38.1
-963	Kahlan	ww	PROMO	60	163	0	180	8	1	/static/images/ww/163.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/163.html	24.1	61.1	67.5
-966	Sig Eightfingers	ww	PROMO	53	166	0	180	10	1	/static/images/ww/166.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/166.html	63.7	100	83.2
-967	Booshac	ww	PROMO	52	167	0	180	0	1	/static/images/ww/167.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/167.html	87.6	88	80.8
-970	Oombafoo	ww	PROMO	53	170	0	180	10	1	/static/images/ww/170.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/170.html	69.3	96	76.1
-974	Pexapatia Mar	ww	PROMO	56	174	0	180	0	1	/static/images/ww/174.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/174.html	65.6	100	95.5
-358	Heavy Cavalier On Heavy Warhorse	lancers	WEAK	35	118	3	180	0	1	/static/images/lancers/118.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/118.html	66.8	57.7	38.8
-347	Nightmare Banshee On Nightmare	lancers	STANDARD	42	107	4	180	8	1	/static/images/lancers/107.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/107.html	17.7	25.6	21.6
-353	Heavy Lancer On Heavy Warhorse	lancers	STANDARD	46	113	4	180	0	1	/static/images/lancers/113.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/113.html	48.8	34.4	11.7
-360	Heavy Cavalier On Heavy Warhorse	lancers	TOUGH	47	120	5	180	0	1	/static/images/lancers/120.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/120.html	84.1	43.2	24.1
-367	Cave Archer On Cave Runner	lancers	WEAK	25	127	3	180	8	1	/static/images/lancers/127.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/127.html	14.9	33.1	52
-371	Ankhar Archer On Ankhar	lancers	STANDARD	33	131	4	180	8	1	/static/images/lancers/131.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/131.html	13.7	23	28.7
-340	Nightmare Reaper On Nightmare	lancers	WEAK	40	100	3	180	0	1	/static/images/lancers/100.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/100.html	28	63.3	50.5
-342	Nightmare Reaper On Nightmare	lancers	TOUGH	42	102	5	180	0	1	/static/images/lancers/102.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/102.html	37.3	57.3	48.2
-343	Fell Banshee On Skeletal Fell Beast	lancers	WEAK	40	103	3	180	8	1	/static/images/lancers/103.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/103.html	45.4	89.5	71.6
-344	Fell Banshee On Skeletal Fell Beast	lancers	STANDARD	42	104	4	180	8	1	/static/images/lancers/104.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/104.html	47.6	85.1	61.2
-345	Fell Banshee On Skeletal Fell Beast	lancers	TOUGH	46	105	5	180	8	1	/static/images/lancers/105.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/105.html	55.3	74.4	47.7
-346	Nightmare Banshee On Nightmare	lancers	WEAK	40	106	3	180	8	1	/static/images/lancers/106.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/106.html	15.7	31.5	34.3
-348	Nightmare Banshee On Nightmare	lancers	TOUGH	45	108	5	180	8	1	/static/images/lancers/108.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/108.html	20.9	22.8	12.8
-349	Light Lancer On Light Warhorse	lancers	WEAK	28	109	3	180	0	1	/static/images/lancers/109.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/109.html	49.6	21.7	15.6
-350	Light Lancer On Light Warhorse	lancers	STANDARD	33	110	4	180	0	1	/static/images/lancers/110.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/110.html	43.4	51.7	47.4
-351	Light Lancer On Light Warhorse	lancers	TOUGH	36	111	5	180	0	1	/static/images/lancers/111.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/111.html	58	34.1	21.7
-352	Heavy Lancer On Heavy Warhorse	lancers	WEAK	35	112	3	180	0	1	/static/images/lancers/112.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/112.html	48.9	51.7	25.2
-354	Heavy Lancer On Heavy Warhorse	lancers	TOUGH	51	114	5	180	0	1	/static/images/lancers/114.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/114.html	65.5	95.1	80
-355	Light Cavalier On Light Warhorse	lancers	WEAK	28	115	3	180	0	1	/static/images/lancers/115.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/115.html	66.1	24.7	25
-919	War Impaler On War Yak	ww	STANDARD	43	119	4	180	10	1	/static/images/ww/119.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/119.html	89	71.9	62.6
-356	Light Cavalier On Light Warhorse	lancers	STANDARD	32	116	4	180	0	1	/static/images/lancers/116.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/116.html	60.5	65.3	74.9
-357	Light Cavalier On Light Warhorse	lancers	TOUGH	37	117	5	180	0	1	/static/images/lancers/117.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/117.html	69	30.9	26
-359	Heavy Cavalier On Heavy Warhorse	lancers	STANDARD	42	119	4	180	0	1	/static/images/lancers/119.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/119.html	76.4	71.3	53.4
-362	Cave Butcher On Cave Runner	lancers	STANDARD	35	122	4	180	0	1	/static/images/lancers/122.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/122.html	29.4	34.6	25.2
-363	Cave Butcher On Cave Runner	lancers	TOUGH	44	123	5	180	0	1	/static/images/lancers/123.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/123.html	18.6	32	1.3
-364	Ankhar Butcher On Ankhar	lancers	WEAK	36	124	3	180	0	1	/static/images/lancers/124.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/124.html	59.6	18.1	17.3
-365	Ankhar Butcher On Ankhar	lancers	STANDARD	37	125	4	180	0	1	/static/images/lancers/125.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/125.html	67.4	12.3	16.2
-366	Ankhar Butcher On Ankhar	lancers	TOUGH	45	126	5	180	0	1	/static/images/lancers/126.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/126.html	72.1	24.8	21.7
-369	Cave Archer On Cave Runner	lancers	TOUGH	31	129	5	180	8	1	/static/images/lancers/129.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/129.html	17.3	48.7	67.6
-370	Ankhar Archer On Ankhar	lancers	WEAK	28	130	3	180	8	1	/static/images/lancers/130.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/130.html	14.6	11.8	16.3
-372	Ankhar Archer On Ankhar	lancers	TOUGH	35	132	5	180	8	1	/static/images/lancers/132.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/132.html	25.6	15.2	13.6
-375	King Of The Dead On Skeletal Fell Beast	lancers	UNIQUE	124	135	6	180	0	1	/static/images/lancers/135.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/135.html	27.3	45.6	51.4
-376	Uhlrik Charger On Nightmare	lancers	UNIQUE	118	136	6	180	0	1	/static/images/lancers/136.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/136.html	16	22.9	13.4
-361	Cave Butcher On Cave Runner	lancers	WEAK	33	121	3	180	0	1	\N	http://www.knight-ware.com/cmg/mageknight/lancers/121.html	21.6	32.3	33.2
-379	High Elf General	lancers	UNIQUE	60	139	6	90	0	1	/static/images/lancers/139.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/139.html	91.7	86.3	86.3
-725	Royal Pikeman	alpha	STANDARD	16	101	4	90	0	1	/static/images/alpha/101.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/101.html	68.1	50.8	43.1
-187	Cursed Hag	minions	WEAK	32	67	3	90	10	1	/static/images/minions/67.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2067.html	23.2	54.3	49.8
-188	Cursed Hag	minions	STANDARD	36	68	4	90	10	1	/static/images/minions/68.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2068.html	22.5	35.7	21.8
-189	Cursed Hag	minions	TOUGH	43	69	5	90	10	1	/static/images/minions/69.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2069.html	37.5	59.7	46
-192	Khamsin Peacekeeper	minions	TOUGH	30	72	5	90	8	1	/static/images/minions/72.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2072.html	78.1	95	89.9
-193	War Bard	minions	WEAK	25	73	3	90	8	1	/static/images/minions/73.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2073.html	55.5	67.6	52.8
-194	War Bard	minions	STANDARD	28	74	4	90	8	1	/static/images/minions/74.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2074.html	56	51.9	29.1
-195	War Bard	minions	TOUGH	35	75	5	90	8	1	/static/images/minions/75.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2075.html	53.9	76	41.8
-196	Ironclad	minions	WEAK	26	76	3	90	0	1	/static/images/minions/76.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2076.html	72.6	49.2	43.5
-727	Liege Knight	alpha	WEAK	21	103	3	90	0	1	/static/images/alpha/103.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/103.html	58.4	95.2	80.8
-729	Liege Knight	alpha	TOUGH	30	105	5	90	0	1	/static/images/alpha/105.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/105.html	82.6	99.4	76.1
-730	Temple Blademaster	alpha	WEAK	27	106	3	90	0	1	/static/images/alpha/106.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/106.html	94.9	50.2	44.8
-731	Temple Blademaster	alpha	STANDARD	30	107	4	90	0	1	/static/images/alpha/107.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/107.html	97	100	90.3
-382	Arcane Draconum	lancers	UNIQUE	202	142	6	90	14	1	/static/images/lancers/142.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/142.html	2.7	32.7	35.7
-377	Champion On Heavy Warhorse	lancers	UNIQUE	90	137	6	180	0	1	/static/images/lancers/137.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/137.html	26.4	23.1	30.4
-378	Martyr On Light Warhorse	lancers	UNIQUE	74	138	6	180	8	1	/static/images/lancers/138.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/138.html	26.1	8	24.7
-381	Lich	lancers	UNIQUE	93	141	6	180	12	1	/static/images/lancers/141.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/141.html	21.1	10.7	21.2
-380	Taskmaster	lancers	UNIQUE	32	140	6	90	0	1	/static/images/lancers/140.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/140.html	46.3	73.1	48.7
-386	Laurell	lancers	PROMO	34	146	0	90	10	1	/static/images/lancers/146.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/146.html	21.3	20.7	12.9
-388	Rendark	lancers	PROMO	32	148	0	90	0	1	/static/images/lancers/148.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/148.html	81.2	90.3	79.6
-391	Squire Thomas	lancers	PROMO	20	151	0	90	0	1	/static/images/lancers/151.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/151.html	20.3	93.3	87.2
-393	Willow Nock	lancers	PROMO	23	153	0	90	14	1	/static/images/lancers/153.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/153.html	27.9	64.2	58.1
-395	Boombock	lancers	PROMO	28	155	0	90	6	1	/static/images/lancers/155.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/155.html	2.5	11.2	5.6
-396	Gishki	lancers	PROMO	14	156	0	90	0	1	/static/images/lancers/156.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/156.html	8.1	66.8	51.9
-397	Mogga Crackshot	lancers	PROMO	19	157	0	90	8	2	/static/images/lancers/157.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/157.html	4.2	9.3	1
-398	Podo	lancers	PROMO	3	158	0	90	0	1	/static/images/lancers/158.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/158.html	2	88.7	88.7
-403	Doomathiak	lancers	PROMO	50	163	0	180	0	1	/static/images/lancers/163.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/163.html	83.8	100	94.4
-406	Hag Hebrodia	lancers	PROMO	58	166	0	180	8	1	/static/images/lancers/166.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/166.html	16.5	52.5	42.3
-137	Mindsifter	minions	STANDARD	29	17	2	90	10	1	/static/images/minions/17.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2017.html	65.9	20.5	21.2
-530	Elven Recruit	siniste	STANDARD	10	26	2	90	0	1	/static/images/siniste/26.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2026.html	13.9	98.3	88.4
-412	Harrowblade Broor	lancers	PROMO	48	172	0	180	0	1	/static/images/lancers/172.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/172.html	66	22	5.9
-197	Ironclad	minions	STANDARD	31	77	4	90	0	1	/static/images/minions/77.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2077.html	74.7	85.9	77.7
-198	Ironclad	minions	TOUGH	35	78	5	90	0	1	/static/images/minions/78.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2078.html	92.5	69.4	62.1
-199	Spine Sucker	minions	WEAK	36	79	3	90	4	1	/static/images/minions/79.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2079.html	89.9	34.1	73.9
-648	Ranger	alpha	Tough	20	24	3	90	8	1	/static/images/alpha/24.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2024.html	75.5	95.7	99.3
-649	Zombie	alpha	Weak	11	25	1	90	0	1	/static/images/alpha/25.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2025.html	27.4	83.9	91.6
-650	Zombie	alpha	Standard	12	26	2	90	0	1	/static/images/alpha/26.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2026.html	42.6	73.8	84.1
-413	Snagu	lancers	PROMO	49	173	0	180	8	1	/static/images/lancers/173.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/173.html	3.7	10.4	0
-414	Nuren The Tooth	lancers	PROMO	38	174	0	180	8	1	/static/images/lancers/174.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/174.html	22.7	16.8	6.4
-726	Royal Pikeman	alpha	TOUGH	19	102	5	90	0	1	/static/images/alpha/102.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/102.html	67.8	13.6	3.4
-728	Liege Knight	alpha	STANDARD	26	104	4	90	0	1	/static/images/alpha/104.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/104.html	59.4	57.2	29.1
-385	Woodroot	lancers	PROMO	26	145	0	90	6	1	\N	http://www.knight-ware.com/cmg/mageknight/lancers/145.html	50.6	57.2	30.4
-735	Slasher	alpha	TOUGH	18	111	5	90	4	1	/static/images/alpha/111.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/111.html	55.8	26	7.4
-734	Slasher	alpha	STANDARD	16	110	4	90	4	1	/static/images/alpha/110.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/110.html	22.6	42.8	27.1
-736	Crusher	alpha	WEAK	16	112	3	90	0	1	/static/images/alpha/112.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/112.html	11	36.6	16.3
-737	Crusher	alpha	STANDARD	18	113	4	90	0	1	/static/images/alpha/113.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/113.html	31	16.4	0
-738	Crusher	alpha	TOUGH	20	114	5	90	0	1	/static/images/alpha/114.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/114.html	48	89.7	68.6
-740	Shaman	alpha	STANDARD	23	116	4	90	8	1	/static/images/alpha/116.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/116.html	9.5	50.8	28.5
-741	Shaman	alpha	TOUGH	28	117	5	90	8	1	/static/images/alpha/117.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/117.html	8.2	20.7	0
-742	Half-Troll Hacker	alpha	WEAK	21	118	3	90	0	1	/static/images/alpha/118.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/118.html	77.3	84.2	73
-743	Half-Troll Hacker	alpha	STANDARD	26	119	4	90	0	1	/static/images/alpha/119.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/119.html	68.2	49.2	40.2
-744	Half-Troll Hacker	alpha	TOUGH	29	120	5	90	0	1	/static/images/alpha/120.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/120.html	84.5	28.5	9.5
-745	Imp	alpha	WEAK	5	121	3	90	0	1	/static/images/alpha/121.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/121.html	0.2	93	78.3
-746	Imp	alpha	STANDARD	7	122	4	90	0	1	/static/images/alpha/122.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/122.html	3.3	86.3	45
-748	Skeleton	alpha	WEAK	10	124	3	90	0	1	/static/images/alpha/124.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/124.html	13.6	100	100
-749	Skeleton	alpha	STANDARD	15	125	4	90	0	1	/static/images/alpha/125.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/125.html	51.2	73.1	76.7
-750	Skeleton	alpha	TOUGH	20	126	5	90	0	1	/static/images/alpha/126.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/126.html	88.1	100	100
-751	Shade	alpha	WEAK	12	127	3	90	0	1	/static/images/alpha/127.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/127.html	28.7	97.5	85.2
-752	Shade	alpha	STANDARD	16	128	4	90	0	1	/static/images/alpha/128.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/128.html	75.6	73.2	47.2
-753	Shade	alpha	TOUGH	20	129	5	90	0	1	/static/images/alpha/129.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/129.html	92.4	100	87.1
-754	Deep Spawn	alpha	WEAK	14	130	3	90	0	1	/static/images/alpha/130.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/130.html	14.3	70.5	43.5
-755	Deep Spawn	alpha	STANDARD	17	131	4	90	0	1	/static/images/alpha/131.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/131.html	45.5	43.6	20.2
-756	Deep Spawn	alpha	TOUGH	19	132	5	90	0	1	/static/images/alpha/132.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/132.html	38.1	35.2	0
-757	Ki Devil	alpha	WEAK	24	133	3	90	10	1	/static/images/alpha/133.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/133.html	39.3	75.7	67.4
-651	Zombie	alpha	Tough	14	27	3	90	0	1	/static/images/alpha/27.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2027.html	59.7	51.2	62.7
-758	Ki Devil	alpha	STANDARD	31	134	4	90	10	1	/static/images/alpha/134.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/134.html	54.3	90.2	83.8
-759	Ki Devil	alpha	TOUGH	40	135	5	90	10	1	/static/images/alpha/135.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/135.html	66.4	86.5	82.8
-760	Werewolf	alpha	WEAK	22	136	3	90	0	1	/static/images/alpha/136.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/136.html	94.3	24.7	78.8
-761	Werewolf	alpha	STANDARD	27	137	4	90	0	1	/static/images/alpha/137.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/137.html	98.3	2.5	50.7
-762	Werewolf	alpha	TOUGH	30	138	5	90	0	1	/static/images/alpha/138.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/138.html	99	14.6	82.6
-531	Elven Recruit	siniste	TOUGH	13	27	3	90	0	1	/static/images/siniste/27.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2027.html	73.4	80.3	68.2
-532	Fodder	siniste	WEAK	10	28	1	90	0	1	/static/images/siniste/28.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2028.html	3.6	88.4	82.8
-533	Fodder	siniste	STANDARD	14	29	2	90	0	1	/static/images/siniste/29.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2029.html	25.8	55.5	65
-534	Fodder	siniste	TOUGH	18	30	3	90	0	1	/static/images/siniste/30.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2030.html	64.9	16.4	32
-535	Impaling Golem	siniste	WEAK	44	31	2	90	8	2	/static/images/siniste/31.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2031.html	75.2	59.4	49.1
-442	Desert Ape	pyramid	Weak	19	28	1	90	0	1	/static/images/pyramid/28.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2028.html	71.6	15.3	19.3
-536	Impaling Golem	siniste	STANDARD	53	32	3	90	10	2	/static/images/siniste/32.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2032.html	77.2	90.3	86.7
-537	Impaling Golem	siniste	TOUGH	59	33	4	90	10	2	/static/images/siniste/33.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2033.html	77.1	74.2	62.2
-538	Magestone Lord	siniste	WEAK	23	34	2	90	10	1	/static/images/siniste/34.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2034.html	42.7	81.7	56.1
-763	Werebear	alpha	WEAK	34	139	3	90	0	1	/static/images/alpha/139.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/139.html	98	0.7	59.7
-766	Crypt Worm	alpha	WEAK	35	142	3	90	4	1	/static/images/alpha/142.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/142.html	93.9	0	30.4
-767	Crypt Worm	alpha	STANDARD	38	143	4	90	4	1	/static/images/alpha/143.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/143.html	97.4	0	11.3
-768	Crypt Worm	alpha	TOUGH	42	144	5	90	4	1	/static/images/alpha/144.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/144.html	98.8	0	52.7
-771	Elemental Priest	alpha	UNIQUE	68	147	6	90	10	1	/static/images/alpha/147.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/147.html	5.7	42.2	13.1
-772	Troll Chieftain	alpha	UNIQUE	73	148	6	90	6	1	/static/images/alpha/148.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/148.html	70.8	23.4	19.3
-773	Necromancer	alpha	UNIQUE	60	149	6	90	0	1	/static/images/alpha/149.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/149.html	9.6	37.6	28.1
-775	Dwarven Jarl	alpha	UNIQUE	77	151	6	90	12	1	/static/images/alpha/151.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/151.html	51.3	74.9	78.7
-733	Slasher	alpha	WEAK	14	109	3	90	4	1	/static/images/alpha/109.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/109.html	8.8	54.4	36.7
-774	Order Of Vladd	alpha	UNIQUE	96	150	6	90	0	1	/static/images/alpha/150.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/150.html	31.8	61.6	50.7
-255	Marsh Zombie	lancers	TOUGH	15	15	3	90	0	1	/static/images/lancers/15.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2015.html	39.8	42.6	56
-247	Centaur Outrider	lancers	WEAK	17	7	1	90	0	1	/static/images/lancers/7.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%20%207.html	55.2	44.6	36.6
-252	Centaur Archer	lancers	TOUGH	32	12	3	90	8	1	/static/images/lancers/12.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2012.html	13.3	36	16
-254	Marsh Zombie	lancers	STANDARD	12	14	2	90	0	1	/static/images/lancers/14.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2014.html	18.9	79.6	87.1
-256	Lurker	lancers	WEAK	14	16	1	90	0	1	/static/images/lancers/16.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2016.html	44.8	69.5	62.3
-258	Lurker	lancers	TOUGH	21	18	3	90	0	1	/static/images/lancers/18.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2018.html	74.1	93.2	86.3
-265	Squire	lancers	WEAK	12	25	1	90	0	1	/static/images/lancers/25.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2025.html	9.4	81.6	77.9
-268	Elf-At-Arms	lancers	WEAK	15	28	1	90	0	1	/static/images/lancers/28.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2028.html	67.9	61.5	52.1
-270	Elf-At-Arms	lancers	TOUGH	19	30	3	90	0	1	/static/images/lancers/30.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2030.html	94	24.3	16.8
-248	Centaur Outrider	lancers	STANDARD	20	8	2	90	0	1	/static/images/lancers/8.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%20%208.html	69.6	100	89.9
-249	Centaur Outrider	lancers	TOUGH	21	9	3	90	0	1	/static/images/lancers/9.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%20%209.html	73.3	99	83.1
-250	Centaur Archer	lancers	WEAK	25	10	1	90	8	1	/static/images/lancers/10.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2010.html	10.7	10.7	15.2
-251	Centaur Archer	lancers	STANDARD	30	11	2	90	8	1	/static/images/lancers/11.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2011.html	12.2	35.6	28
-652	Nightblade	alpha	Weak	12	28	1	90	0	1	/static/images/alpha/28.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2028.html	40.2	86.8	79.1
-653	Nightblade	alpha	Standard	14	29	2	90	0	1	/static/images/alpha/29.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2029.html	70.7	69.5	60.3
-253	Marsh Zombie	lancers	WEAK	10	13	1	90	0	1	/static/images/lancers/13.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2013.html	6	91.1	96.4
-257	Lurker	lancers	STANDARD	18	17	2	90	0	1	/static/images/lancers/17.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2017.html	67	32	21.2
-266	Squire	lancers	STANDARD	15	26	2	90	0	1	/static/images/lancers/26.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2026.html	14.2	52.5	43.8
-267	Squire	lancers	TOUGH	18	27	3	90	0	1	/static/images/lancers/27.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2027.html	12.7	11.2	9.9
-269	Elf-At-Arms	lancers	STANDARD	18	29	2	90	0	1	/static/images/lancers/29.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2029.html	91	37.5	24.9
-776	Amazon Queen	alpha	UNIQUE	77	152	6	180	12	1	/static/images/alpha/152.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/152.html	29.1	100	79.3
-777	Paladin Prince	alpha	UNIQUE	71	153	6	90	0	1	/static/images/alpha/153.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/153.html	49.9	47.9	26
-778	Chaos Mage	alpha	UNIQUE	45	154	6	90	12	1	/static/images/alpha/154.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/154.html	81.7	67.5	61
-780	Neophant	alpha	UNIQUE	32	156	6	90	6	1	/static/images/alpha/156.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/156.html	87.8	95.6	83.1
-781	Magna Draconum	alpha	UNIQUE	68	157	6	90	0	1	/static/images/alpha/157.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/157.html	74.5	56.4	55.7
-783	Mystic Draconum	alpha	UNIQUE	80	159	6	90	10	1	/static/images/alpha/159.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/159.html	14.5	83.7	79.3
-784	Hierophant	alpha	UNIQUE	145	160	6	180	14	2	/static/images/alpha/160.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/160.html	21.8	70.5	70.5
-790	Rowan	alpha	PROMO	33	166	0	90	6	1	/static/images/alpha/166.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/166.html	7.4	48.7	14.7
-792	Oakes	alpha	PROMO	23	168	0	90	8	1	/static/images/alpha/168.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/168.html	86.5	83.8	69.3
-793	Goltusep	alpha	PROMO	15	169	0	90	0	1	/static/images/alpha/169.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/169.html	82.5	49.5	53.1
-794	Kerraii	alpha	PROMO	19	170	0	90	0	1	/static/images/alpha/170.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/170.html	90.8	34.2	8.6
-795	Digger Khep	alpha	PROMO	22	171	0	90	0	1	/static/images/alpha/171.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/171.html	9.7	73.3	32.1
-796	Ravarshi	alpha	PROMO	36	172	0	90	0	1	/static/images/alpha/172.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/172.html	72.8	74.6	51.8
-797	Fickett Townley	alpha	PROMO	13	173	0	90	8	1	/static/images/alpha/173.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/173.html	27.5	76	57.6
-798	Snow	alpha	PROMO	19	174	0	90	10	1	/static/images/alpha/174.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/174.html	68.6	24.3	11
-799	Alessi Ost	alpha	PROMO	17	175	0	90	0	1	/static/images/alpha/175.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/175.html	33.4	38.6	13
-789	Nessa Nettle	alpha	PROMO	18	165	0	90	8	1	\N	http://www.knight-ware.com/cmg/mageknight/rebelli/165.html	7.8	24.4	3.9
-275	Deepwood Sentinel	lancers	STANDARD	17	35	2	90	0	1	/static/images/lancers/35.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2035.html	31.4	32.4	36.6
-274	Deepwood Sentinel	lancers	WEAK	15	34	1	90	0	1	/static/images/lancers/34.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2034.html	31.2	53.5	54.7
-276	Deepwood Sentinel	lancers	TOUGH	19	36	3	90	0	1	/static/images/lancers/36.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2036.html	55.4	14.6	12.8
-278	Goblin Grenadier	lancers	STANDARD	25	38	2	90	6	1	/static/images/lancers/38.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2038.html	1.2	21.4	18.9
-280	Goblin Cannibal	lancers	WEAK	10	40	1	90	0	1	/static/images/lancers/40.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2040.html	6.1	85.5	80
-282	Goblin Cannibal	lancers	TOUGH	13	42	3	90	0	1	/static/images/lancers/42.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2042.html	5.2	68	58.9
-287	Goblin Volunteer	lancers	STANDARD	6	47	2	90	0	1	/static/images/lancers/47.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2047.html	6.6	18.7	52.7
-292	Centaur Lieutenant	lancers	WEAK	33	52	2	90	0	1	/static/images/lancers/52.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2052.html	39.5	40.3	26.6
-296	Flesh Golem	lancers	STANDARD	25	56	3	90	0	1	/static/images/lancers/56.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2056.html	36.2	40.9	5.8
-297	Flesh Golem	lancers	TOUGH	28	57	4	90	0	1	/static/images/lancers/57.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2057.html	69.2	20.8	8.1
-304	Faith Healer	lancers	WEAK	16	64	2	90	0	1	/static/images/lancers/64.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2064.html	28.1	45.6	39.5
-317	Barber-Surgeon	lancers	STANDARD	17	77	3	90	0	1	/static/images/lancers/77.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2077.html	14.7	8.2	1.8
-540	Magestone Lord	siniste	TOUGH	34	36	4	90	10	1	/static/images/siniste/36.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2036.html	68.7	67.9	46.1
-200	Spine Sucker	minions	STANDARD	40	80	4	90	4	1	/static/images/minions/80.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2080.html	83.2	79.2	100
-654	Nightblade	alpha	Tough	16	30	3	90	0	1	/static/images/alpha/30.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2030.html	82.9	54.1	54.1
-655	Grave Robber	alpha	Weak	14	31	1	90	0	1	/static/images/alpha/31.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2031.html	2.2	58.2	24.7
-656	Grave Robber	alpha	Standard	16	32	2	90	0	1	/static/images/alpha/32.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2032.html	4.4	25	6.9
-657	Grave Robber	alpha	Tough	19	33	3	90	0	1	/static/images/alpha/33.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2033.html	7	8	0
-658	Feral Bloodsucker	alpha	Weak	26	34	1	90	0	1	/static/images/alpha/34.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2034.html	51.8	55.2	37.9
-659	Feral Bloodsucker	alpha	Standard	31	35	2	90	0	1	/static/images/alpha/35.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2035.html	61.7	91.9	92.7
-660	Feral Bloodsucker	alpha	Tough	33	36	3	90	0	1	/static/images/alpha/36.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2036.html	72.4	89.2	98
-661	Khamsin Freelancer	alpha	Weak	9	37	1	90	6	1	/static/images/alpha/37.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2037.html	6.9	13.3	0
-541	Warbear	siniste	WEAK	35	37	2	90	0	1	/static/images/siniste/37.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2037.html	92.7	69.4	51.2
-542	Warbear	siniste	STANDARD	42	38	3	90	0	1	/static/images/siniste/38.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2038.html	90.7	89	61.2
-319	Specter	lancers	WEAK	16	79	2	90	4	1	/static/images/lancers/79.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2079.html	88.9	71.2	61
-321	Specter	lancers	TOUGH	23	81	4	90	4	1	/static/images/lancers/81.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2081.html	96.7	97.4	81
-272	Longbow Archer	lancers	STANDARD	19	32	2	90	14	1	/static/images/lancers/32.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2032.html	10.8	2.4	1.9
-273	Longbow Archer	lancers	TOUGH	22	33	3	90	14	1	/static/images/lancers/33.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2033.html	16.8	50.6	58.5
-277	Goblin Grenadier	lancers	WEAK	24	37	1	90	6	1	/static/images/lancers/37.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2037.html	0.6	22.2	14.3
-279	Goblin Grenadier	lancers	TOUGH	26	39	3	90	6	1	/static/images/lancers/39.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2039.html	3.2	15.5	12.8
-283	Goblin Archer	lancers	WEAK	13	43	1	90	8	1	/static/images/lancers/43.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2043.html	1.8	74.4	65
-284	Goblin Archer	lancers	STANDARD	14	44	2	90	8	1	/static/images/lancers/44.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2044.html	6.5	62.4	52.7
-285	Goblin Archer	lancers	TOUGH	16	45	3	90	8	1	/static/images/lancers/45.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2045.html	5.5	44.6	30.8
-286	Goblin Volunteer	lancers	WEAK	5	46	1	90	0	1	/static/images/lancers/46.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2046.html	0.9	45.3	66
-288	Goblin Volunteer	lancers	TOUGH	7	48	3	90	0	1	/static/images/lancers/48.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2048.html	8.3	0	39.3
-293	Centaur Lieutenant	lancers	STANDARD	36	53	3	90	0	1	/static/images/lancers/53.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2053.html	58.2	34.1	7.9
-294	Centaur Lieutenant	lancers	TOUGH	37	54	4	90	0	1	/static/images/lancers/54.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2054.html	62.3	35.9	6.6
-295	Flesh Golem	lancers	WEAK	20	55	2	90	0	1	/static/images/lancers/55.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2055.html	33.7	85.8	50.9
-301	Elven Zealot	lancers	WEAK	27	61	2	90	0	1	/static/images/lancers/61.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2061.html	18.1	6.6	4.1
-302	Elven Zealot	lancers	STANDARD	31	62	3	90	0	1	/static/images/lancers/62.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2062.html	44.1	41.7	62.8
-303	Elven Zealot	lancers	TOUGH	33	63	4	90	0	1	/static/images/lancers/63.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2063.html	53	41.7	52.1
-305	Faith Healer	lancers	STANDARD	20	65	3	90	0	1	/static/images/lancers/65.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2065.html	46.8	94.3	85.6
-539	Magestone Lord	siniste	STANDARD	30	35	3	90	10	1	/static/images/siniste/35.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2035.html	54.4	100	67.4
-306	Faith Healer	lancers	TOUGH	22	66	4	90	0	1	/static/images/lancers/66.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2066.html	54.9	85.4	74
-307	Shieldwall Knight	lancers	WEAK	18	67	2	90	0	1	/static/images/lancers/67.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2067.html	85.7	24.4	31
-308	Shieldwall Knight	lancers	STANDARD	20	68	3	90	0	1	/static/images/lancers/68.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2068.html	91.6	93.3	94.4
-309	Shieldwall Knight	lancers	TOUGH	24	69	4	90	0	1	/static/images/lancers/69.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2069.html	89.1	71.2	66.2
-318	Barber-Surgeon	lancers	TOUGH	19	78	4	90	0	1	/static/images/lancers/78.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2078.html	17.1	1.3	0
-320	Specter	lancers	STANDARD	21	80	3	90	4	1	/static/images/lancers/80.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2080.html	94.7	100	95.1
-688	Troll Brawler	alpha	WEAK	27	64	2	90	0	1	/static/images/alpha/64.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2064.html	52.9	17.5	6.7
-687	Wood Golem	alpha	TOUGH	30	63	4	90	0	1	/static/images/alpha/63.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2063.html	90.9	66.1	65.9
-689	Troll Brawler	alpha	STANDARD	29	65	3	90	0	1	/static/images/alpha/65.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2065.html	64.3	6	0
-690	Troll Brawler	alpha	TOUGH	31	66	4	90	0	1	/static/images/alpha/66.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2066.html	76.7	74.1	52.4
-691	Troll Artillerist	alpha	WEAK	29	67	2	90	12	1	/static/images/alpha/67.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2067.html	26.3	0.9	0
-692	Troll Artillerist	alpha	STANDARD	33	68	3	90	12	1	/static/images/alpha/68.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2068.html	49.5	47	26.7
-693	Troll Artillerist	alpha	TOUGH	38	69	4	90	12	1	/static/images/alpha/69.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2069.html	63.9	15.4	0
-694	Living Elemental	alpha	WEAK	32	70	2	90	0	1	/static/images/alpha/70.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2070.html	91.1	78.3	85.8
-543	Warbear	siniste	TOUGH	46	39	4	90	0	1	/static/images/siniste/39.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2039.html	93.1	70.4	22.3
-695	Living Elemental	alpha	STANDARD	36	71	3	90	0	1	/static/images/alpha/71.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2071.html	94.5	44.3	48
-696	Living Elemental	alpha	TOUGH	40	72	4	90	0	1	/static/images/alpha/72.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2072.html	96	85.5	84.9
-697	Seething Knight	alpha	WEAK	25	73	2	90	0	1	/static/images/alpha/73.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2073.html	86.8	69.2	45.5
-698	Seething Knight	alpha	STANDARD	28	74	3	90	0	1	/static/images/alpha/74.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2074.html	93.4	36.9	12.5
-699	Seething Knight	alpha	TOUGH	31	75	4	90	0	1	/static/images/alpha/75.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2075.html	92.3	93.2	65.8
-701	Bone Golem	alpha	STANDARD	32	77	3	90	0	1	/static/images/alpha/77.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2077.html	93.7	89.3	80.8
-702	Bone Golem	alpha	TOUGH	36	78	4	90	0	1	/static/images/alpha/78.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2078.html	94	61.8	52.3
-703	Nightstalker	alpha	WEAK	22	79	2	90	6	1	/static/images/alpha/79.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2079.html	30.2	96	45.8
-705	Nightstalker	alpha	TOUGH	30	81	4	90	10	1	/static/images/alpha/81.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2081.html	40.1	100	53
-715	Dwarven Fuser	alpha	WEAK	21	91	2	90	10	1	/static/images/alpha/91.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2091.html	29.8	79.8	62.3
-64	Rock Minion	mkd	UNIQUE	85	64	6	90	0	1	/static/images/mkd/64.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2064.html	54.8	42.1	51
-66	Thanatos Reaper	mkd	UNIQUE	99	66	6	180	0	1	/static/images/mkd/66.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2066.html	48.5	68	69.7
-67	Revenant Priest	mkd	UNIQUE	93	67	6	90	12	1	/static/images/mkd/67.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2067.html	31.9	11.6	8.7
-68	Gate Lord	mkd	UNIQUE	130	68	6	180	0	1	/static/images/mkd/68.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2068.html	44	91.5	94.5
-69	Daren Brakensword	mkd	UNIQUE	63	69	6	90	0	1	/static/images/mkd/69.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2069.html	74.3	74.3	24.8
-550	Nightfiend	siniste	WEAK	39	46	2	90	0	1	/static/images/siniste/46.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2046.html	59.2	36.1	8.4
-551	Nightfiend	siniste	STANDARD	50	47	3	90	0	1	/static/images/siniste/47.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2047.html	72.9	94.9	90.9
-552	Nightfiend	siniste	TOUGH	66	48	4	90	0	1	/static/images/siniste/48.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2048.html	85	50.4	47.6
-553	Sentry Golem	siniste	WEAK	26	49	2	90	8	1	/static/images/siniste/49.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2049.html	73.7	35.2	52.8
-554	Sentry Golem	siniste	STANDARD	29	50	3	90	8	1	/static/images/siniste/50.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2050.html	89.2	14	25.2
-555	Sentry Golem	siniste	TOUGH	32	51	4	90	8	1	/static/images/siniste/51.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2051.html	87.8	64.6	81.9
-662	Khamsin Freelancer	alpha	Standard	10	38	2	90	6	1	/static/images/alpha/38.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2038.html	15.1	93.5	80.2
-663	Khamsin Freelancer	alpha	Tough	11	39	3	90	6	1	/static/images/alpha/39.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2039.html	22.7	89.4	72.3
-664	Khamsin Fuser	alpha	Weak	13	40	1	90	10	1	/static/images/alpha/40.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2040.html	10.4	71.4	51.4
-556	Dwarven Axe-Knight	siniste	WEAK	34	52	2	180	0	1	/static/images/siniste/52.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2052.html	75.1	55.3	54.4
-557	Dwarven Axe-Knight	siniste	STANDARD	42	53	3	180	0	1	/static/images/siniste/53.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2053.html	85.5	75.4	69.4
-558	Dwarven Axe-Knight	siniste	TOUGH	47	54	4	180	0	1	/static/images/siniste/54.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2054.html	92.9	39.7	32.1
-559	Infantry Captain	siniste	WEAK	18	55	2	90	0	1	/static/images/siniste/55.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2055.html	80.1	48	36.1
-560	Infantry Captain	siniste	STANDARD	23	56	3	90	0	1	/static/images/siniste/56.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2056.html	95.5	99.4	78.9
-561	Infantry Captain	siniste	TOUGH	28	57	4	90	0	1	/static/images/siniste/57.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2057.html	98.7	72.5	45.2
-564	Digger	siniste	TOUGH	20	60	4	90	6	1	/static/images/siniste/60.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2060.html	16.9	90.7	75.6
-565	Elven Demi-Magus	siniste	WEAK	31	61	3	90	10	1	/static/images/siniste/61.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2061.html	5.6	64.7	29.3
-566	Elven Demi-Magus	siniste	STANDARD	37	62	4	90	10	1	/static/images/siniste/62.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2062.html	10.1	21.3	4.9
-567	Elven Demi-Magus	siniste	TOUGH	39	63	5	90	10	1	/static/images/siniste/63.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2063.html	9.1	18.9	3.1
-568	Troll Gunner	siniste	WEAK	33	64	3	90	12	1	/static/images/siniste/64.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2064.html	14.4	29.3	11.9
-569	Troll Gunner	siniste	STANDARD	39	65	4	90	12	1	/static/images/siniste/65.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2065.html	33.3	6.9	0
-570	Troll Gunner	siniste	TOUGH	52	66	5	90	12	1	/static/images/siniste/66.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2066.html	42.5	77	61.1
-387	Slurshem The Zombie	lancers	PROMO	21	147	0	90	0	1	\N	http://www.knight-ware.com/cmg/mageknight/lancers/147.html	59.2	71.6	72.8
-948	Skoth Plaguebringer	ww	PROMO	37	148	0	180	0	1	/static/images/ww/148.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/148.html	40	30.3	0
-955	Dargrum	ww	PROMO	34	155	0	90	0	1	/static/images/ww/155.jpg	http://www.knight-ware.com/cmg/mageknight/whirlwi/155.html	97.8	67.9	58.6
-665	Khamsin Fuser	alpha	Standard	15	41	2	90	10	1	/static/images/alpha/41.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2041.html	29.7	54.6	30.2
-666	Khamsin Fuser	alpha	Tough	16	42	3	90	10	1	/static/images/alpha/42.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2042.html	41.3	53.1	24.9
-667	Leech Medic	alpha	Weak	11	43	1	90	0	1	/static/images/alpha/43.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2043.html	3.5	86.9	73.8
-610	Sir Mishler	siniste	PROMO	77	106	0	90	0	1	/static/images/siniste/106.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/106.html	83.6	100	89.4
-668	Leech Medic	alpha	Standard	12	44	2	90	0	1	/static/images/alpha/44.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2044.html	9.2	81.6	67.4
-669	Leech Medic	alpha	Tough	14	45	3	90	0	1	/static/images/alpha/45.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2045.html	11.4	62.4	46.7
-670	Dwarven Berserker	alpha	Weak	19	46	1	90	0	1	/static/images/alpha/46.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2046.html	40.7	7.3	0
-671	Dwarven Berserker	alpha	Standard	22	47	2	90	0	1	/static/images/alpha/47.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2047.html	66.7	67.3	71.7
-672	Dwarven Berserker	alpha	Tough	27	48	3	90	0	1	/static/images/alpha/48.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2048.html	53.1	23.5	30.8
-445	Temple Cat	pyramid	Weak	17	31	1	90	0	1	/static/images/pyramid/31.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2031.html	32.3	39.2	39.1
-455	Gorgon	pyramid	Standard	25	41	4	180	4	1	/static/images/pyramid/41.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2041.html	12.9	35.7	22.4
-467	Vine Golem	pyramid	Tough	35	54	5	270	0	1	/static/images/pyramid/54.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2054.html	83.9	53.4	46.7
-497	Shaman Og	pyramid	Unique	67	85	6	90	0	1	/static/images/pyramid/85.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2085.html	73.2	12.4	12.8
-739	Shaman	alpha	WEAK	21	115	3	90	8	1	/static/images/alpha/115.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/115.html	4.7	74.6	54.6
-782	Magus Draconum	alpha	UNIQUE	93	158	6	90	12	2	/static/images/alpha/158.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/158.html	22.9	40.4	24.2
-368	Cave Archer On Cave Runner	lancers	STANDARD	29	128	4	180	8	1	\N	http://www.knight-ware.com/cmg/mageknight/lancers/128.html	8.4	9.4	7.7
-392	Grim Ivydown	lancers	PROMO	25	152	0	90	0	1	\N	http://www.knight-ware.com/cmg/mageknight/lancers/152.html	90.6	71.2	58.8
-394	Taska Lakelore	lancers	PROMO	22	154	0	90	0	1	\N	http://www.knight-ware.com/cmg/mageknight/lancers/154.html	46.5	77.4	69.6
-404	Scythapox	lancers	PROMO	59	164	0	180	0	1	\N	http://www.knight-ware.com/cmg/mageknight/lancers/164.html	19.5	57	37.4
-408	Rathgad Thunderhoof	lancers	PROMO	61	168	0	180	0	1	\N	http://www.knight-ware.com/cmg/mageknight/lancers/168.html	41.9	64.2	40
-409	Yanna Fairhame	lancers	PROMO	43	169	0	180	0	1	\N	http://www.knight-ware.com/cmg/mageknight/lancers/169.html	48.1	49.7	32
-791	Byrch	alpha	PROMO	19	167	0	90	0	1	\N	http://www.knight-ware.com/cmg/mageknight/rebelli/167.html	67.6	30.3	14.8
-800	Torengor	alpha	PROMO	31	176	0	90	0	1	\N	http://www.knight-ware.com/cmg/mageknight/rebelli/176.html	83.3	69.4	77.7
-785	Khujeret	alpha	PROMO	17	161	0	90	10	2	/static/images/alpha/161.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/161.html	13	28.4	1.4
-786	Djakmaukar	alpha	PROMO	17	162	0	90	0	1	/static/images/alpha/162.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/162.html	62.7	52.2	16
-201	Spine Sucker	minions	TOUGH	47	81	5	90	4	1	/static/images/minions/81.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2081.html	83.3	37.2	73.3
-202	Krugg Headhunter	minions	WEAK	28	82	3	180	0	1	/static/images/minions/82.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2082.html	91.5	25.7	33.7
-203	Krugg Headhunter	minions	STANDARD	31	83	4	180	0	1	/static/images/minions/83.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2083.html	84.5	79.7	85.7
-204	Krugg Headhunter	minions	TOUGH	37	84	5	180	0	1	/static/images/minions/84.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2084.html	91.4	35.9	35.2
-205	Flayed Lord	minions	WEAK	41	85	3	90	6	1	/static/images/minions/85.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2085.html	95.3	53.8	87.8
-206	Flayed Lord	minions	STANDARD	43	86	4	90	6	1	/static/images/minions/86.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2086.html	96.2	57	79
-207	Flayed Lord	minions	TOUGH	48	87	5	90	6	1	/static/images/minions/87.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2087.html	98.5	30	48.9
-208	Solonavi Channeler	minions	WEAK	33	88	3	180	12	1	/static/images/minions/88.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2088.html	40.5	71.7	88.4
-209	Solonavi Channeler	minions	STANDARD	41	89	4	180	12	1	/static/images/minions/89.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2089.html	54.1	80.3	88.4
-210	Solonavi Channeler	minions	TOUGH	53	90	5	180	12	1	/static/images/minions/90.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2090.html	57.7	91.5	89
-211	Xandressan Boarder	minions	UNIQUE	57	91	6	180	0	1	/static/images/minions/91.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2091.html	80.9	88.2	75.8
-212	Amethyst Knight	minions	UNIQUE	71	92	6	90	0	1	/static/images/minions/92.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2092.html	75.4	20.3	59.2
-213	Sect Executioner	minions	UNIQUE	71	93	6	90	4	1	/static/images/minions/93.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2093.html	60.8	46.4	45.4
-215	Paladin Priest	minions	UNIQUE	83	95	6	90	8	1	/static/images/minions/95.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2095.html	15.5	38.6	30.7
-216	Orc Slaver	minions	UNIQUE	55	96	6	180	0	1	/static/images/minions/96.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2096.html	52.6	84.4	67.2
-217	Draconum Guardian	minions	UNIQUE	109	97	6	90	0	1	/static/images/minions/97.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2097.html	29.8	57.1	63.4
-221	Tezlacore	minions	PROMO	31	101	0	90	0	1	/static/images/minions/101.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/101.html	2	4.2	7.2
-222	Splinter	minions	PROMO	38	102	0	180	4	1	/static/images/minions/102.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/102.html	35.7	53.8	58
-223	Stiletto	minions	PROMO	21	103	0	90	0	1	/static/images/minions/103.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/103.html	28.5	100	90.8
-224	Bombardo	minions	PROMO	30	104	0	90	8	1	/static/images/minions/104.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/104.html	55	88	76.9
-969	Zechkin The Molog	ww	PROMO	65	169	0	180	10	1	/static/images/ww/169.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/169.html	37.9	25.1	24.3
-52	Deadwood Golem	mkd	WEAK	26	52	3	90	0	1	/static/images/mkd/52.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2052.html	98.6	55.2	65.2
-410	Cormelian The Savior	lancers	PROMO	58	170	0	180	0	1	/static/images/lancers/170.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/170.html	57.6	82.7	62.2
-411	Gulthak Gaddar	lancers	PROMO	54	171	0	180	0	1	/static/images/lancers/171.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/171.html	10.6	72.6	40.8
-70	Mage-King Alment Lan	mkd	UNIQUE	65	70	6	180	10	1	/static/images/mkd/70.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2070.html	22.3	46.7	7.1
-1083	Demiphant	alpha	UNIQUE	89	159	6	90	14	2	/static/images/alpha/159.jpeg	http://www.knight-ware.com/cmg/mageknight/unlimit/159.html	31.1	60.2	49.3
-544	Centaur Medic	siniste	WEAK	23	40	2	90	0	1	/static/images/siniste/40.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2040.html	21.4	30.4	40.6
-545	Centaur Medic	siniste	STANDARD	29	41	3	90	0	1	/static/images/siniste/41.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2041.html	27.1	11.5	3.1
-546	Centaur Medic	siniste	TOUGH	33	42	4	90	0	1	/static/images/siniste/42.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2042.html	35.4	31.9	33.2
-547	Death Merchant	siniste	WEAK	32	43	2	90	0	1	/static/images/siniste/43.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2043.html	61.6	73.1	48.6
-548	Death Merchant	siniste	STANDARD	41	44	3	90	0	1	/static/images/siniste/44.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2044.html	60.2	86.5	67.7
-549	Death Merchant	siniste	TOUGH	50	45	4	90	0	1	/static/images/siniste/45.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2045.html	73.5	95.3	92.3
-169	Stalking Skeleton	minions	WEAK	21	49	2	90	0	1	/static/images/minions/49.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2049.html	21.9	100	100
-170	Stalking Skeleton	minions	STANDARD	23	50	3	90	0	1	/static/images/minions/50.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2050.html	57.1	95.9	92
-171	Stalking Skeleton	minions	TOUGH	27	51	4	90	0	1	/static/images/minions/51.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2051.html	70	60.3	54.8
-172	Chimeric Worm	minions	WEAK	52	52	2	180	8	1	/static/images/minions/52.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2052.html	96.6	91.2	88.5
-173	Chimeric Worm	minions	STANDARD	55	53	3	180	8	1	/static/images/minions/53.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2053.html	97.6	83.4	86
-174	Chimeric Worm	minions	TOUGH	60	54	4	180	8	1	/static/images/minions/54.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2054.html	99.4	80.8	87.9
-175	Shadow	minions	WEAK	32	55	2	90	0	1	/static/images/minions/55.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2055.html	70.2	54.7	100
-176	Shadow	minions	STANDARD	36	56	3	90	0	1	/static/images/minions/56.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2056.html	67.7	29.1	75.8
-177	Shadow	minions	TOUGH	41	57	4	90	0	1	/static/images/minions/57.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2057.html	87	64.8	100
-178	Solonavi Drone	minions	WEAK	24	58	2	180	0	1	/static/images/minions/58.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2058.html	65	78.9	89.1
-179	Solonavi Drone	minions	STANDARD	34	59	3	180	0	1	/static/images/minions/59.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2059.html	84	79.6	93.3
-180	Solonavi Drone	minions	TOUGH	44	60	4	180	0	1	/static/images/minions/60.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2060.html	88.2	86.1	90.5
-181	Xandressan Captain	minions	WEAK	23	61	3	90	8	1	/static/images/minions/61.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2061.html	58.6	76.7	69.6
-65	Wyvern	mkd	UNIQUE	44	65	6	90	0	1	/static/images/mkd/65.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2065.html	99.8	97.1	100
-706	Screeching Terror	alpha	WEAK	25	82	2	90	8	1	/static/images/alpha/82.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2082.html	24.9	53.6	23.8
-707	Screeching Terror	alpha	STANDARD	32	83	3	90	8	1	/static/images/alpha/83.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2083.html	45.3	85.6	49
-708	Screeching Terror	alpha	TOUGH	35	84	4	90	8	1	/static/images/alpha/84.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2084.html	58.3	70.4	44.6
-709	Amazon Blademistress	alpha	WEAK	20	85	2	90	6	1	/static/images/alpha/85.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2085.html	25.3	100	66
-710	Amazon Blademistress	alpha	STANDARD	26	86	3	90	6	1	/static/images/alpha/86.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2086.html	28.9	50.9	8
-711	Amazon Blademistress	alpha	TOUGH	30	87	4	90	6	1	/static/images/alpha/87.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2087.html	36.3	100	64.4
-712	Black Powder Boomer	alpha	WEAK	18	88	2	90	10	1	/static/images/alpha/88.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2088.html	35.1	7.3	0
-713	Black Powder Boomer	alpha	STANDARD	19	89	3	90	10	1	/static/images/alpha/89.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2089.html	49.8	9.3	0
-714	Black Powder Boomer	alpha	TOUGH	22	90	4	90	10	1	/static/images/alpha/90.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2090.html	76.2	79.3	42.5
-716	Dwarven Fuser	alpha	STANDARD	24	92	3	90	10	1	/static/images/alpha/92.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2092.html	41.7	44.2	25.3
-322	Whelp	lancers	WEAK	19	82	2	90	0	1	/static/images/lancers/82.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2082.html	41.2	5.6	18.5
-323	Whelp	lancers	STANDARD	23	83	3	90	0	1	/static/images/lancers/83.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2083.html	71.8	67.7	66.3
-324	Whelp	lancers	TOUGH	28	84	4	90	0	1	/static/images/lancers/84.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2084.html	84.3	24.7	28.1
-337	Fell Reaper On Skeletal Fell Beast	lancers	WEAK	36	97	3	180	0	1	/static/images/lancers/97.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2097.html	81.6	78.9	54.7
-338	Fell Reaper On Skeletal Fell Beast	lancers	STANDARD	38	98	4	180	0	1	/static/images/lancers/98.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2098.html	80.8	71.1	36.9
-339	Fell Reaper On Skeletal Fell Beast	lancers	TOUGH	43	99	5	180	0	1	/static/images/lancers/99.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2099.html	90	95.2	73.7
-686	Wood Golem	alpha	STANDARD	26	62	3	90	0	1	/static/images/alpha/62.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2062.html	89.3	28	29.3
-700	Bone Golem	alpha	WEAK	27	76	2	90	0	1	/static/images/alpha/76.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2076.html	88.8	45	39.1
+COPY public.miniatures (id, name, set_name, rank, point_cost, collector_number, frq, arc, range, range_targets, image_url, source_url, overall_score, peak_score, sustained_score, mounted, image_status, image_source) FROM stdin;
+636	Demi-Magus	alpha	Tough	27	12	3	90	10	1	/static/images/alpha/12.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2012.html	20.1	27	13.1	f	confirmed	nobleknight
+712	Black Powder Boomer	alpha	WEAK	18	88	2	90	10	1	/static/images/alpha/88.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2088.html	24.9	37.3	12.5	f	confirmed	nobleknight
+713	Black Powder Boomer	alpha	STANDARD	19	89	3	90	10	1	/static/images/alpha/89.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2089.html	28.7	42.8	14.6	f	confirmed	nobleknight
+340	Nightmare Reaper On Nightmare	lancers	WEAK	40	100	3	180	0	1	/static/images/lancers/100.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/100.html	33.2	41.1	25.2	t	confirmed	nobleknight
+341	Nightmare Reaper On Nightmare	lancers	STANDARD	41	101	4	180	0	1	/static/images/lancers/101.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/101.html	34.3	42.3	26.3	t	confirmed	nobleknight
+342	Nightmare Reaper On Nightmare	lancers	TOUGH	42	102	5	180	0	1	/static/images/lancers/102.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/102.html	36.8	45.3	28.4	t	confirmed	nobleknight
+345	Fell Banshee On Skeletal Fell Beast	lancers	TOUGH	46	105	5	180	8	1	/static/images/lancers/105.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/105.html	48	58.3	37.6	t	confirmed	nobleknight
+346	Nightmare Banshee On Nightmare	lancers	WEAK	40	106	3	180	8	1	/static/images/lancers/106.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/106.html	27.8	33.9	21.7	t	confirmed	nobleknight
+347	Nightmare Banshee On Nightmare	lancers	STANDARD	42	107	4	180	8	1	/static/images/lancers/107.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/107.html	29.5	35.5	23.4	t	confirmed	nobleknight
+348	Nightmare Banshee On Nightmare	lancers	TOUGH	45	108	5	180	8	1	/static/images/lancers/108.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/108.html	31.9	37.8	26.1	t	confirmed	nobleknight
+350	Light Lancer On Light Warhorse	lancers	STANDARD	33	110	4	180	0	1	/static/images/lancers/110.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/110.html	35.2	46.6	23.8	t	confirmed	nobleknight
+351	Light Lancer On Light Warhorse	lancers	TOUGH	36	111	5	180	0	1	/static/images/lancers/111.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/111.html	39.9	52	27.9	t	confirmed	nobleknight
+352	Heavy Lancer On Heavy Warhorse	lancers	WEAK	35	112	3	180	0	1	/static/images/lancers/112.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/112.html	36.1	47	25.1	t	confirmed	nobleknight
+706	Screeching Terror	alpha	WEAK	25	82	2	90	8	1	/static/images/alpha/82.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2082.html	28.7	40.4	17	f	confirmed	nobleknight
+707	Screeching Terror	alpha	STANDARD	32	83	3	90	8	1	/static/images/alpha/83.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2083.html	37	49.5	24.4	f	confirmed	nobleknight
+709	Amazon Blademistress	alpha	WEAK	20	85	2	90	6	1	/static/images/alpha/85.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2085.html	27.1	40	14.3	f	confirmed	nobleknight
+710	Amazon Blademistress	alpha	STANDARD	26	86	3	90	6	1	/static/images/alpha/86.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2086.html	31.5	44.1	18.9	f	confirmed	nobleknight
+327	Scorpem Gunner On Scorpion Mount	lancers	TOUGH	47	87	5	180	10	1	/static/images/lancers/87.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2087.html	41.5	49.5	33.4	t	confirmed	nobleknight
+354	Heavy Lancer On Heavy Warhorse	lancers	TOUGH	51	114	5	180	0	1	/static/images/lancers/114.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/114.html	46.7	54.6	38.8	t	confirmed	nobleknight
+355	Light Cavalier On Light Warhorse	lancers	WEAK	28	115	3	180	0	1	/static/images/lancers/115.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/115.html	36.6	50.7	22.5	t	confirmed	nobleknight
+356	Light Cavalier On Light Warhorse	lancers	STANDARD	32	116	4	180	0	1	/static/images/lancers/116.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/116.html	37.6	50.5	24.8	t	confirmed	nobleknight
+358	Heavy Cavalier On Heavy Warhorse	lancers	WEAK	35	118	3	180	0	1	/static/images/lancers/118.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/118.html	38.5	50.3	26.6	t	confirmed	nobleknight
+359	Heavy Cavalier On Heavy Warhorse	lancers	STANDARD	42	119	4	180	0	1	/static/images/lancers/119.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/119.html	44.5	55.5	33.4	t	confirmed	nobleknight
+363	Cave Butcher On Cave Runner	lancers	TOUGH	44	123	5	180	0	1	/static/images/lancers/123.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/123.html	32.1	38.3	25.8	t	confirmed	nobleknight
+364	Ankhar Butcher On Ankhar	lancers	WEAK	36	124	3	180	0	1	/static/images/lancers/124.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/124.html	40.6	52.8	28.3	t	confirmed	nobleknight
+365	Ankhar Butcher On Ankhar	lancers	STANDARD	37	125	4	180	0	1	/static/images/lancers/125.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/125.html	42.7	55.3	30.1	t	confirmed	nobleknight
+366	Ankhar Butcher On Ankhar	lancers	TOUGH	45	126	5	180	0	1	/static/images/lancers/126.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/126.html	47.1	57.7	36.5	t	confirmed	nobleknight
+367	Cave Archer On Cave Runner	lancers	WEAK	25	127	3	180	8	1	/static/images/lancers/127.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/127.html	23.4	32.6	14.3	t	confirmed	nobleknight
+369	Cave Archer On Cave Runner	lancers	TOUGH	31	129	5	180	8	1	/static/images/lancers/129.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/129.html	26.5	35	18	t	confirmed	nobleknight
+371	Ankhar Archer On Ankhar	lancers	STANDARD	33	131	4	180	8	1	/static/images/lancers/131.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/131.html	22.4	28.6	16.2	t	confirmed	nobleknight
+377	Champion On Heavy Warhorse	lancers	UNIQUE	90	137	6	180	0	1	/static/images/lancers/137.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/137.html	46.3	41	51.5	t	confirmed	nobleknight
+888	Sislith Bladesman On Sislith	ww	WEAK	38	88	3	180	0	1	/static/images/ww/88.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2088.html	41.8	53.7	30	t	confirmed	knightware
+668	Leech Medic	alpha	Standard	12	44	2	90	0	1	/static/images/alpha/44.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2044.html	18.4	29.2	7.6	f	confirmed	nobleknight
+716	Dwarven Fuser	alpha	STANDARD	24	92	3	90	10	1	/static/images/alpha/92.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2092.html	32.7	46.7	18.7	f	confirmed	nobleknight
+717	Dwarven Fuser	alpha	TOUGH	26	93	4	90	10	1	/static/images/alpha/93.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2093.html	34.5	48.5	20.4	f	confirmed	nobleknight
+718	Steam Golem	alpha	WEAK	56	94	2	90	10	1	/static/images/alpha/94.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2094.html	47	53	41	f	confirmed	nobleknight
+729	Liege Knight	alpha	TOUGH	30	105	5	90	0	1	/static/images/alpha/105.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/105.html	43.7	60.1	27.4	f	confirmed	nobleknight
+730	Temple Blademaster	alpha	WEAK	27	106	3	90	0	1	/static/images/alpha/106.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/106.html	49.7	70.3	29.1	f	confirmed	nobleknight
+334	Soaring Crossbowman On Dragonfly Mount	lancers	WEAK	30	94	3	180	8	1	/static/images/lancers/94.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2094.html	57.5	79.8	35.2	t	confirmed	nobleknight
+336	Soaring Crossbowman On Dragonfly Mount	lancers	TOUGH	37	96	5	180	10	1	/static/images/lancers/96.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2096.html	60.8	80.2	41.4	t	confirmed	nobleknight
+326	Scorpem Gunner On Scorpion Mount	lancers	STANDARD	46	86	4	180	10	1	/static/images/lancers/86.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2086.html	39.7	47.6	31.8	t	confirmed	nobleknight
+728	Liege Knight	alpha	STANDARD	26	104	4	90	0	1	/static/images/alpha/104.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/104.html	35.7	50.2	21.1	f	confirmed	nobleknight
+731	Temple Blademaster	alpha	STANDARD	30	107	4	90	0	1	/static/images/alpha/107.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/107.html	55.6	77	34.1	f	confirmed	nobleknight
+734	Slasher	alpha	STANDARD	16	110	4	90	4	1	/static/images/alpha/110.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/110.html	28.3	43.5	13.2	f	confirmed	nobleknight
+736	Crusher	alpha	WEAK	16	112	3	90	0	1	/static/images/alpha/112.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/112.html	24.3	37.2	11.4	f	confirmed	nobleknight
+738	Crusher	alpha	TOUGH	20	114	5	90	0	1	/static/images/alpha/114.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/114.html	35.4	52.7	18.2	f	confirmed	nobleknight
+740	Shaman	alpha	STANDARD	23	116	4	90	8	1	/static/images/alpha/116.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/116.html	22.6	32	13.2	f	confirmed	nobleknight
+741	Shaman	alpha	TOUGH	28	117	5	90	8	1	/static/images/alpha/117.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/117.html	23.1	31.2	15.1	f	confirmed	nobleknight
+742	Half-Troll Hacker	alpha	WEAK	21	118	3	90	0	1	/static/images/alpha/118.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/118.html	43.8	65	22.7	f	confirmed	nobleknight
+743	Half-Troll Hacker	alpha	STANDARD	26	119	4	90	0	1	/static/images/alpha/119.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/119.html	41.3	58.5	24.1	f	confirmed	nobleknight
+744	Half-Troll Hacker	alpha	TOUGH	29	120	5	90	0	1	/static/images/alpha/120.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/120.html	47.4	65.9	28.9	f	confirmed	nobleknight
+748	Skeleton	alpha	WEAK	10	124	3	90	0	1	/static/images/alpha/124.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/124.html	15.6	25.3	5.9	f	confirmed	nobleknight
+330	Soaring Gunner On Dragonfly Mount	lancers	TOUGH	45	90	5	180	10	1	/static/images/lancers/90.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2090.html	64.5	80.4	48.5	t	confirmed	nobleknight
+353	Heavy Lancer On Heavy Warhorse	lancers	STANDARD	46	113	4	180	0	1	/static/images/lancers/113.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/113.html	39.9	47.9	32	t	confirmed	nobleknight
+357	Light Cavalier On Light Warhorse	lancers	TOUGH	37	117	5	180	0	1	/static/images/lancers/117.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/117.html	43.1	55.8	30.3	t	confirmed	nobleknight
+360	Heavy Cavalier On Heavy Warhorse	lancers	TOUGH	47	120	5	180	0	1	/static/images/lancers/120.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/120.html	51.4	62.3	40.4	t	confirmed	nobleknight
+370	Ankhar Archer On Ankhar	lancers	WEAK	28	130	3	180	8	1	/static/images/lancers/130.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/130.html	20.9	27.9	13.8	t	confirmed	nobleknight
+372	Ankhar Archer On Ankhar	lancers	TOUGH	35	132	5	180	8	1	/static/images/lancers/132.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/132.html	27	34.4	19.6	t	confirmed	nobleknight
+373	High Battle Mage On Scorpion Mount	lancers	UNIQUE	143	133	6	270	12	2	/static/images/lancers/133.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/133.html	32.4	17.7	47.1	t	confirmed	nobleknight
+375	King Of The Dead On Skeletal Fell Beast	lancers	UNIQUE	124	135	6	180	0	1	/static/images/lancers/135.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/135.html	58.8	44.2	73.3	t	confirmed	nobleknight
+376	Uhlrik Charger On Nightmare	lancers	UNIQUE	118	136	6	180	0	1	/static/images/lancers/136.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/136.html	48.1	35.9	60.3	t	confirmed	nobleknight
+374	Techun On Dragonfly Mount	lancers	UNIQUE	96	134	6	180	12	1	/static/images/lancers/134.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/134.html	75.8	69.3	82.2	t	confirmed	nobleknight
+361	Cave Butcher On Cave Runner	lancers	WEAK	33	121	3	180	0	1	/static/images/lancers/121.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/121.html	30.9	40.5	21.2	t	confirmed	knightware
+45	Hydra Serpent	mkd	TOUGH	40	45	5	180	0	1	/static/images/mkd/45.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2045.html	47	59.8	34.2	f	confirmed	knightware
+525	Dwarven Pikeman	siniste	TOUGH	26	21	3	90	0	1	/static/images/siniste/21.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2021.html	44.7	63.5	25.9	f	confirmed	knightware
+544	Centaur Medic	siniste	WEAK	23	40	2	90	0	1	/static/images/siniste/40.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2040.html	23.2	33	13.5	f	confirmed	knightware
+711	Amazon Blademistress	alpha	TOUGH	30	87	4	90	6	1	/static/images/alpha/87.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2087.html	36.3	49.5	23.2	f	confirmed	nobleknight
+714	Black Powder Boomer	alpha	TOUGH	22	90	4	90	10	1	/static/images/alpha/90.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2090.html	35.4	51.7	19.1	f	confirmed	nobleknight
+1001	Goblin Runner	up	Tough	18	27	3	90	0	1	/static/images/up/27.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2027.html	34.4	52.1	16.8	f	confirmed	knightware
+916	Horned Impaler On Horned Drake	ww	STANDARD	47	116	4	180	10	1	/static/images/ww/116.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/116.html	51.3	62.2	40.4	t	confirmed	knightware
+920	War Impaler On War Yak	ww	TOUGH	44	120	5	180	10	1	/static/images/ww/120.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/120.html	57.3	71.6	43.1	t	confirmed	knightware
+923	Serpent Sniper On Land Serpent	ww	TOUGH	67	123	5	180	6	1	/static/images/ww/123.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/123.html	39.3	39.9	38.6	t	confirmed	knightware
+349	Light Lancer On Light Warhorse	lancers	WEAK	28	109	3	180	0	1	/static/images/lancers/109.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/109.html	34.1	47.1	21.1	t	confirmed	nobleknight
+687	Wood Golem	alpha	TOUGH	30	63	4	90	0	1	/static/images/alpha/63.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2063.html	44.8	61.5	28	f	confirmed	nobleknight
+886	Unicorn Bladesman On Unicorn	ww	STANDARD	46	86	4	180	0	1	/static/images/ww/86.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2086.html	43.7	52.8	34.6	t	confirmed	knightware
+875	Tormented Soul	ww	TOUGH	30	75	4	90	0	1	/static/images/ww/75.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2075.html	5	4.5	5.4	f	confirmed	knightware
+885	Unicorn Bladesman On Unicorn	ww	WEAK	37	85	3	180	0	1	/static/images/ww/85.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2085.html	41.7	54	29.5	t	confirmed	knightware
+887	Unicorn Bladesman On Unicorn	ww	TOUGH	53	87	5	180	0	1	/static/images/ww/87.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2087.html	42.2	48.2	36.3	t	confirmed	knightware
+127	Elven Acolyte	minions	WEAK	18	7	1	90	8	1	/static/images/minions/7.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%20%207.html	22.9	34.2	11.5	f	confirmed	knightware
+130	Crystal Protector	minions	WEAK	13	10	1	90	0	1	/static/images/minions/10.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2010.html	2.9	4.1	1.8	f	confirmed	knightware
+140	Dwarven Thunder Gunner	minions	STANDARD	29	20	2	90	8	4	/static/images/minions/20.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2020.html	20.7	27.4	14.1	f	confirmed	knightware
+144	Khamsin Sniper	minions	TOUGH	22	24	3	90	14	1	/static/images/minions/24.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2024.html	24.7	35.5	13.8	f	confirmed	knightware
+148	Phooka	minions	WEAK	18	28	1	90	8	1	/static/images/minions/28.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2028.html	12.4	17.9	6.8	f	confirmed	knightware
+150	Phooka	minions	TOUGH	26	30	3	90	10	1	/static/images/minions/30.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2030.html	22.1	30.4	13.9	f	confirmed	knightware
+151	Brass Commander	minions	WEAK	27	31	2	90	0	1	/static/images/minions/31.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2031.html	27.4	37.7	17.1	f	confirmed	knightware
+152	Brass Commander	minions	STANDARD	36	32	3	90	0	1	/static/images/minions/32.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2032.html	26.3	33.2	19.5	f	confirmed	knightware
+153	Brass Commander	minions	TOUGH	43	33	4	90	0	1	/static/images/minions/33.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2033.html	31.3	37.7	25	f	confirmed	knightware
+154	Thorn Maiden	minions	WEAK	26	34	2	180	4	1	/static/images/minions/34.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2034.html	28.3	39.4	17.2	f	confirmed	knightware
+155	Thorn Maiden	minions	STANDARD	30	35	3	180	4	1	/static/images/minions/35.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2035.html	29	39	19.1	f	confirmed	knightware
+156	Thorn Maiden	minions	TOUGH	32	36	4	180	4	1	/static/images/minions/36.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2036.html	34.3	45.7	22.8	f	confirmed	knightware
+182	Xandressan Captain	minions	STANDARD	28	62	4	90	8	1	/static/images/minions/62.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2062.html	43.2	60.3	26.1	f	confirmed	knightware
+183	Xandressan Captain	minions	TOUGH	31	63	5	90	8	1	/static/images/minions/63.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2063.html	46.9	64.1	29.7	f	confirmed	knightware
+184	Medicine Troll	minions	WEAK	36	64	3	180	0	1	/static/images/minions/64.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2064.html	32.2	41.2	23.1	f	confirmed	knightware
+192	Khamsin Peacekeeper	minions	TOUGH	30	72	5	90	8	1	/static/images/minions/72.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2072.html	43.7	60	27.4	f	confirmed	knightware
+193	War Bard	minions	WEAK	25	73	3	90	8	1	/static/images/minions/73.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2073.html	32.2	45.5	18.8	f	confirmed	knightware
+194	War Bard	minions	STANDARD	28	74	4	90	8	1	/static/images/minions/74.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2074.html	34.8	48.1	21.5	f	confirmed	knightware
+195	War Bard	minions	TOUGH	35	75	5	90	8	1	/static/images/minions/75.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2075.html	39.7	52	27.3	f	confirmed	knightware
+196	Ironclad	minions	WEAK	26	76	3	90	0	1	/static/images/minions/76.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2076.html	42.8	60.8	24.9	f	confirmed	knightware
+201	Spine Sucker	minions	TOUGH	47	81	5	90	4	1	/static/images/minions/81.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2081.html	57.5	70.2	44.7	f	confirmed	knightware
+202	Krugg Headhunter	minions	WEAK	28	82	3	180	0	1	/static/images/minions/82.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2082.html	46.8	65.5	28.1	f	confirmed	knightware
+213	Sect Executioner	minions	UNIQUE	71	93	6	90	4	1	/static/images/minions/93.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2093.html	55.3	57	53.6	f	confirmed	knightware
+215	Paladin Priest	minions	UNIQUE	83	95	6	90	8	1	/static/images/minions/95.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2095.html	41.4	37.8	45	f	confirmed	knightware
+216	Orc Slaver	minions	UNIQUE	55	96	6	180	0	1	/static/images/minions/96.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2096.html	44.2	49.9	38.5	f	confirmed	knightware
+690	Troll Brawler	alpha	TOUGH	31	66	4	90	0	1	/static/images/alpha/66.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2066.html	40.5	55	26	f	confirmed	nobleknight
+691	Troll Artillerist	alpha	WEAK	29	67	2	90	12	1	/static/images/alpha/67.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2067.html	26.4	35.6	17.2	f	confirmed	nobleknight
+322	Whelp	lancers	WEAK	19	82	2	90	0	1	/static/images/lancers/82.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2082.html	31.3	46.8	15.8	f	confirmed	nobleknight
+787	Ramkare	alpha	PROMO	25	163	0	90	0	1	/static/images/alpha/163.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/163.html	45.7	65.5	25.8	f	confirmed	knightware
+795	Digger Khep	alpha	PROMO	22	171	0	90	0	1	/static/images/alpha/171.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/171.html	18.6	26.4	10.9	f	confirmed	knightware
+689	Troll Brawler	alpha	STANDARD	29	65	3	90	0	1	/static/images/alpha/65.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2065.html	36.3	49.9	22.8	f	confirmed	nobleknight
+796	Ravarshi	alpha	PROMO	36	172	0	90	0	1	/static/images/alpha/172.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/172.html	48.5	63.8	33.2	f	confirmed	knightware
+834	Launcher	ww	WEAK	21	34	1	90	10	1	/static/images/ww/34.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2034.html	23.3	33.8	12.8	f	confirmed	knightware
+217	Draconum Guardian	minions	UNIQUE	109	97	6	90	0	1	/static/images/minions/97.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2097.html	54.4	44	64.8	f	confirmed	knightware
+12	Skeleton Archer	mkd	TOUGH	12	12	3	90	8	1	/static/images/mkd/12.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2012.html	31.2	49.9	12.5	f	confirmed	knightware
+13	Lizard Man	mkd	WEAK	10	13	1	90	0	1	/static/images/mkd/13.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2013.html	32.1	52.5	11.8	f	confirmed	knightware
+14	Lizard Man	mkd	STANDARD	13	14	2	90	0	1	/static/images/mkd/14.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2014.html	37.3	59.3	15.4	f	confirmed	knightware
+17	Gargoyle	mkd	STANDARD	17	17	2	90	0	1	/static/images/mkd/17.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2017.html	47.5	73	22	f	confirmed	knightware
+19	Magma Guardian	mkd	WEAK	12	19	2	90	0	1	/static/images/mkd/19.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2019.html	34.8	55.8	13.9	f	confirmed	knightware
+20	Magma Guardian	mkd	STANDARD	14	20	3	90	0	1	/static/images/mkd/20.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2020.html	42.6	67.1	18.1	f	confirmed	knightware
+21	Magma Guardian	mkd	TOUGH	17	21	4	90	0	1	/static/images/mkd/21.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2021.html	47.8	73.5	22.1	f	confirmed	knightware
+22	Satyr	mkd	WEAK	15	22	2	90	0	1	/static/images/mkd/22.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2022.html	14	21.2	6.7	f	confirmed	knightware
+23	Satyr	mkd	STANDARD	18	23	3	90	0	1	/static/images/mkd/23.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2023.html	22.3	33.3	11.3	f	confirmed	knightware
+24	Satyr	mkd	TOUGH	21	24	4	90	0	1	/static/images/mkd/24.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2024.html	28.9	42.4	15.5	f	confirmed	knightware
+25	Potbellied Gremlin	mkd	WEAK	14	25	2	90	0	1	/static/images/mkd/25.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2025.html	10.5	15.9	5	f	confirmed	knightware
+27	Potbellied Gremlin	mkd	TOUGH	25	27	4	90	0	1	/static/images/mkd/27.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2027.html	20.5	28.3	12.8	f	confirmed	knightware
+29	Demolishing Ape	mkd	STANDARD	26	29	3	90	4	1	/static/images/mkd/29.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2029.html	39.3	55.6	23	f	confirmed	knightware
+30	Demolishing Ape	mkd	TOUGH	29	30	4	90	4	1	/static/images/mkd/30.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2030.html	42.6	59	26.3	f	confirmed	knightware
+31	Werecat	mkd	WEAK	19	31	2	90	0	1	/static/images/mkd/31.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2031.html	32.2	48.2	16.2	f	confirmed	knightware
+32	Werecat	mkd	STANDARD	22	32	3	90	0	1	/static/images/mkd/32.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2032.html	39.4	57.7	21.1	f	confirmed	knightware
+33	Werecat	mkd	TOUGH	25	33	4	90	0	1	/static/images/mkd/33.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2033.html	39.5	56.4	22.6	f	confirmed	knightware
+34	Minotaur Warrior	mkd	WEAK	39	34	2	90	0	1	/static/images/mkd/34.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2034.html	43.1	55	31.2	f	confirmed	knightware
+35	Minotaur Warrior	mkd	STANDARD	42	35	3	90	0	1	/static/images/mkd/35.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2035.html	44.5	55.5	33.5	f	confirmed	knightware
+37	Minotaur Mage	mkd	WEAK	32	37	3	90	8	1	/static/images/mkd/37.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2037.html	37	49.6	24.5	f	confirmed	knightware
+38	Minotaur Mage	mkd	STANDARD	44	38	4	90	8	1	/static/images/mkd/38.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2038.html	38.6	46.9	30.3	f	confirmed	knightware
+85	Hitash Levat	mkd	UNIQUE	82	85	6	90	6	1	/static/images/mkd/85.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2085.html	60.8	59	62.6	f	confirmed	knightware
+86	Avante Reaver	mkd	UNIQUE	65	86	6	90	10	1	/static/images/mkd/86.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2086.html	42.2	44	40.4	f	confirmed	knightware
+799	Alessi Ost	alpha	PROMO	17	175	0	90	0	1	/static/images/alpha/175.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/175.html	28.2	42.9	13.5	f	confirmed	knightware
+383	Shazardek	lancers	PROMO	25	143	0	180	0	1	/static/images/lancers/143.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/143.html	38.2	54.5	22	f	confirmed	knightware
+332	Scorpem Crossbowman On Scorpion Mount	lancers	STANDARD	37	92	4	180	8	1	/static/images/lancers/92.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2092.html	33.2	42.3	24.2	t	confirmed	nobleknight
+391	Squire Thomas	lancers	PROMO	20	151	0	90	0	1	/static/images/lancers/151.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/151.html	25.9	38.1	13.7	f	confirmed	knightware
+393	Willow Nock	lancers	PROMO	23	153	0	90	14	1	/static/images/lancers/153.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/153.html	27.9	40	15.8	f	confirmed	knightware
+396	Gishki	lancers	PROMO	14	156	0	90	0	1	/static/images/lancers/156.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/156.html	20.3	31.6	9	f	confirmed	knightware
+397	Mogga Crackshot	lancers	PROMO	19	157	0	90	8	2	/static/images/lancers/157.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/157.html	15.4	22.3	8.5	f	confirmed	knightware
+398	Podo	lancers	PROMO	3	158	0	90	0	1	/static/images/lancers/158.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/158.html	2.7	5.4	0	f	confirmed	knightware
+403	Doomathiak	lancers	PROMO	50	163	0	180	0	1	/static/images/lancers/163.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/163.html	59.1	70.9	47.4	t	confirmed	knightware
+404	Scythapox	lancers	PROMO	59	164	0	180	0	1	/static/images/lancers/164.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/164.html	35.7	38.2	33.3	t	confirmed	knightware
+406	Hag Hebrodia	lancers	PROMO	58	166	0	180	8	1	/static/images/lancers/166.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/166.html	34	36.4	31.7	t	confirmed	knightware
+410	Cormelian The Savior	lancers	PROMO	58	170	0	180	0	1	/static/images/lancers/170.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/170.html	47.3	52.5	42	t	confirmed	knightware
+411	Gulthak Gaddar	lancers	PROMO	54	171	0	180	0	1	/static/images/lancers/171.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/171.html	30.3	32.9	27.6	t	confirmed	knightware
+166	Galeshi Emissary	minions	WEAK	22	46	2	90	0	1	/static/images/minions/46.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2046.html	34.4	50.2	18.6	f	confirmed	knightware
+168	Galeshi Emissary	minions	TOUGH	28	48	4	90	0	1	/static/images/minions/48.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2048.html	43.4	60.5	26.2	f	confirmed	knightware
+125	Submersible Golem	minions	STANDARD	31	5	2	90	8	1	/static/images/minions/5.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%20%205.html	35.9	48.4	23.4	f	confirmed	knightware
+126	Submersible Golem	minions	TOUGH	34	6	3	90	8	1	/static/images/minions/6.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%20%206.html	41.6	55.2	28.1	f	confirmed	knightware
+669	Leech Medic	alpha	Tough	14	45	3	90	0	1	/static/images/alpha/45.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2045.html	21.3	33.2	9.4	f	confirmed	nobleknight
+785	Khujeret	alpha	PROMO	17	161	0	90	10	2	/static/images/alpha/161.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/161.html	20.1	30.2	10	f	confirmed	knightware
+786	Djakmaukar	alpha	PROMO	17	162	0	90	0	1	/static/images/alpha/162.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/162.html	30.9	47.1	14.7	f	confirmed	knightware
+791	Byrch	alpha	PROMO	19	167	0	90	0	1	/static/images/alpha/167.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/167.html	36.5	54.9	18.2	f	confirmed	knightware
+800	Torengor	alpha	PROMO	31	176	0	90	0	1	/static/images/alpha/176.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/176.html	42.6	58	27.2	f	confirmed	knightware
+394	Taska Lakelore	lancers	PROMO	22	154	0	90	0	1	/static/images/lancers/154.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/154.html	37.3	54.6	20.1	f	confirmed	knightware
+408	Rathgad Thunderhoof	lancers	PROMO	61	168	0	180	0	1	/static/images/lancers/168.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/168.html	43.2	46.5	39.9	t	confirmed	knightware
+409	Yanna Fairhame	lancers	PROMO	43	169	0	180	0	1	/static/images/lancers/169.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/169.html	39.1	47.9	30.2	t	confirmed	knightware
+185	Medicine Troll	minions	STANDARD	41	65	4	180	0	1	/static/images/minions/65.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2065.html	36.3	45	27.6	f	confirmed	knightware
+187	Cursed Hag	minions	WEAK	32	67	3	90	10	1	/static/images/minions/67.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2067.html	26	33.9	18	f	confirmed	knightware
+188	Cursed Hag	minions	STANDARD	36	68	4	90	10	1	/static/images/minions/68.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2068.html	28.5	36.1	20.8	f	confirmed	knightware
+189	Cursed Hag	minions	TOUGH	43	69	5	90	10	1	/static/images/minions/69.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2069.html	35.4	43	27.7	f	confirmed	knightware
+782	Magus Draconum	alpha	UNIQUE	93	158	6	90	12	2	/static/images/alpha/158.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/158.html	45.7	39.7	51.8	f	confirmed	nobleknight
+497	Shaman Og	pyramid	Unique	67	85	6	90	0	1	/static/images/pyramid/85.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2085.html	56.9	60.4	53.3	f	confirmed	nobleknight
+271	Longbow Archer	lancers	WEAK	16	31	1	90	14	1	/static/images/lancers/31.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2031.html	14.1	21.2	7.1	f	confirmed	nobleknight
+362	Cave Butcher On Cave Runner	lancers	STANDARD	35	122	4	180	0	1	/static/images/lancers/122.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/122.html	33.7	43.8	23.7	t	confirmed	nobleknight
+739	Shaman	alpha	WEAK	21	115	3	90	8	1	/static/images/alpha/115.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/115.html	19.3	27.7	10.9	f	confirmed	knightware
+368	Cave Archer On Cave Runner	lancers	STANDARD	29	128	4	180	8	1	/static/images/lancers/128.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/128.html	20.6	27.2	14	t	confirmed	knightware
+219	Vampiric Draconum	minions	UNIQUE	87	99	6	90	0	1	/static/images/minions/99.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2099.html	56.6	52.7	60.4	f	confirmed	knightware
+220	Amazon Draconum	minions	UNIQUE	108	100	6	180	12	1	/static/images/minions/100.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/100.html	48.5	38.6	58.4	f	confirmed	knightware
+221	Tezlacore	minions	PROMO	31	101	0	90	0	1	/static/images/minions/101.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/101.html	12.6	15.2	10	f	confirmed	knightware
+222	Splinter	minions	PROMO	38	102	0	180	4	1	/static/images/minions/102.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/102.html	30.6	38.4	22.8	f	confirmed	knightware
+223	Stiletto	minions	PROMO	21	103	0	90	0	1	/static/images/minions/103.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/103.html	23.5	34	12.9	f	confirmed	knightware
+224	Bombardo	minions	PROMO	30	104	0	90	8	1	/static/images/minions/104.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/104.html	35.3	47.9	22.6	f	confirmed	knightware
+231	Captain Sarjhet	minions	PROMO	29	111	0	90	8	1	/static/images/minions/111.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/111.html	29.1	39.5	18.8	f	confirmed	knightware
+232	Torg Boneknitter	minions	PROMO	48	112	0	180	8	1	/static/images/minions/112.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/112.html	33.4	38.7	28.1	f	confirmed	knightware
+203	Krugg Headhunter	minions	STANDARD	31	83	4	180	0	1	/static/images/minions/83.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2083.html	46.7	63.8	29.6	f	confirmed	knightware
+204	Krugg Headhunter	minions	TOUGH	37	84	5	180	0	1	/static/images/minions/84.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2084.html	52.7	69.1	36.4	f	confirmed	knightware
+205	Flayed Lord	minions	WEAK	41	85	3	90	6	1	/static/images/minions/85.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2085.html	57.2	73	41.4	f	confirmed	knightware
+719	Steam Golem	alpha	STANDARD	61	95	3	90	10	1	/static/images/alpha/95.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2095.html	57.2	63.4	51.1	f	confirmed	nobleknight
+206	Flayed Lord	minions	STANDARD	43	86	4	90	6	1	/static/images/minions/86.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2086.html	60.2	75.9	44.5	f	confirmed	knightware
+207	Flayed Lord	minions	TOUGH	48	87	5	90	6	1	/static/images/minions/87.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2087.html	68.6	84	53.1	f	confirmed	knightware
+208	Solonavi Channeler	minions	WEAK	33	88	3	180	12	1	/static/images/minions/88.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2088.html	37.5	49.8	25.1	f	confirmed	knightware
+209	Solonavi Channeler	minions	STANDARD	41	89	4	180	12	1	/static/images/minions/89.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2089.html	43.1	54.1	32.1	f	confirmed	knightware
+210	Solonavi Channeler	minions	TOUGH	53	90	5	180	12	1	/static/images/minions/90.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2090.html	48.3	55.7	40.8	f	confirmed	knightware
+211	Xandressan Boarder	minions	UNIQUE	57	91	6	180	0	1	/static/images/minions/91.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2091.html	57.8	65.9	49.8	f	confirmed	knightware
+212	Amethyst Knight	minions	UNIQUE	71	92	6	90	0	1	/static/images/minions/92.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2092.html	59.5	61.8	57.2	f	confirmed	knightware
+788	Anunub	alpha	PROMO	32	164	0	90	12	1	/static/images/alpha/164.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/164.html	17.6	22.1	13.1	f	confirmed	knightware
+233	Wolfwitch	minions	PROMO	48	113	0	90	10	1	/static/images/minions/113.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/113.html	33.5	38.8	28.1	f	confirmed	knightware
+234	Duke Skala	minions	PROMO	32	114	0	90	8	3	/static/images/minions/114.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/114.html	16.1	20	12.3	f	confirmed	knightware
+235	Shadowbane	minions	PROMO	35	115	0	90	8	1	/static/images/minions/115.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/115.html	30.5	39.3	21.7	f	confirmed	knightware
+236	Boronx	minions	PROMO	54	116	0	90	0	1	/static/images/minions/116.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/116.html	45.5	51.9	39.1	f	confirmed	knightware
+237	Anopheles	minions	PROMO	43	117	0	90	4	1	/static/images/minions/117.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/117.html	46.1	57.2	35	f	confirmed	knightware
+238	Bloodaxe	minions	PROMO	36	118	0	180	0	1	/static/images/minions/118.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/118.html	50	65.8	34.1	f	confirmed	knightware
+8	Armored Skeleton	mkd	STANDARD	14	8	2	90	0	1	/static/images/mkd/8.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%20%208.html	29.6	46.5	12.8	f	confirmed	knightware
+9	Armored Skeleton	mkd	TOUGH	20	9	3	90	0	1	/static/images/mkd/9.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%20%209.html	40.7	60.7	20.6	f	confirmed	knightware
+10	Skeleton Archer	mkd	WEAK	7	10	1	90	8	1	/static/images/mkd/10.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2010.html	13	22	4.1	f	confirmed	knightware
+239	Lord Chaos	minions	PROMO	58	119	0	90	8	1	/static/images/minions/119.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/119.html	70.3	80.6	60	f	confirmed	knightware
+240	Mondravalis	minions	PROMO	37	120	0	180	12	2	/static/images/minions/120.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/120.html	34.8	44.5	25.1	f	confirmed	knightware
+1	Gnoll Hunter	mkd	WEAK	8	1	1	90	0	1	/static/images/mkd/1.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%20%201.html	17.1	28.5	5.7	f	confirmed	knightware
+6	Gnoll Fletcher	mkd	TOUGH	11	6	3	90	8	1	/static/images/mkd/6.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%20%206.html	25.7	41.5	10	f	confirmed	knightware
+7	Armored Skeleton	mkd	WEAK	9	7	1	90	0	1	/static/images/mkd/7.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%20%207.html	21.1	34.8	7.5	f	confirmed	knightware
+11	Skeleton Archer	mkd	STANDARD	10	11	2	90	8	1	/static/images/mkd/11.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2011.html	20.1	32.6	7.5	f	confirmed	knightware
+39	Minotaur Mage	mkd	TOUGH	47	39	5	90	8	1	/static/images/mkd/39.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2039.html	41.5	49.5	33.4	f	confirmed	knightware
+40	Medusa	mkd	WEAK	19	40	3	180	0	1	/static/images/mkd/40.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2040.html	28.4	42.3	14.5	f	confirmed	knightware
+42	Medusa	mkd	TOUGH	29	42	5	180	0	1	/static/images/mkd/42.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2042.html	30.8	41.9	19.7	f	confirmed	knightware
+43	Hydra Serpent	mkd	WEAK	30	43	3	180	0	1	/static/images/mkd/43.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2043.html	35.8	48.7	22.9	f	confirmed	knightware
+44	Hydra Serpent	mkd	STANDARD	34	44	4	180	0	1	/static/images/mkd/44.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2044.html	39.7	52.4	26.9	f	confirmed	knightware
+46	Animated Mud	mkd	WEAK	20	46	3	90	0	1	/static/images/mkd/46.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2046.html	45.3	67.8	22.8	f	confirmed	knightware
+47	Animated Mud	mkd	STANDARD	25	47	4	90	0	1	/static/images/mkd/47.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2047.html	49.8	71.6	28	f	confirmed	knightware
+48	Animated Mud	mkd	TOUGH	27	48	5	90	0	1	/static/images/mkd/48.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2048.html	51.9	73.5	30.3	f	confirmed	knightware
+49	Manticore	mkd	WEAK	30	49	3	180	8	1	/static/images/mkd/49.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2049.html	41.4	56.7	26.1	f	confirmed	knightware
+50	Manticore	mkd	STANDARD	35	50	4	180	8	1	/static/images/mkd/50.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2050.html	46.2	61.1	31.3	f	confirmed	knightware
+51	Manticore	mkd	TOUGH	40	51	5	180	8	1	/static/images/mkd/51.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2051.html	52.6	67.3	37.8	f	confirmed	knightware
+52	Deadwood Golem	mkd	WEAK	26	52	3	90	0	1	/static/images/mkd/52.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2052.html	57	81.6	32.3	f	confirmed	knightware
+53	Deadwood Golem	mkd	STANDARD	32	53	4	90	0	1	/static/images/mkd/53.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2053.html	58	79.3	36.7	f	confirmed	knightware
+54	Deadwood Golem	mkd	TOUGH	36	54	5	90	0	1	/static/images/mkd/54.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2054.html	58.3	77.3	39.3	f	confirmed	knightware
+55	Wereboar	mkd	WEAK	40	55	3	90	0	1	/static/images/mkd/55.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2055.html	45.6	57.9	33.3	f	confirmed	knightware
+15	Lizard Man	mkd	TOUGH	15	15	3	90	0	1	/static/images/mkd/15.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2015.html	44.9	70.1	19.6	f	confirmed	knightware
+56	Wereboar	mkd	STANDARD	44	56	4	90	0	1	/static/images/mkd/56.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2056.html	49.6	61.4	37.8	f	confirmed	knightware
+57	Wereboar	mkd	TOUGH	52	57	5	90	0	1	/static/images/mkd/57.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2057.html	51.8	60.6	43	f	confirmed	knightware
+58	Weresabertooth	mkd	WEAK	44	58	3	90	0	1	/static/images/mkd/58.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2058.html	49.6	61.5	37.8	f	confirmed	knightware
+70	Mage-King Alment Lan	mkd	UNIQUE	65	70	6	180	10	1	/static/images/mkd/70.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2070.html	38.4	39.5	37.3	f	confirmed	knightware
+73	Serillia Silverblade	mkd	UNIQUE	51	73	6	90	0	1	/static/images/mkd/73.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2073.html	61.1	72.8	49.4	f	confirmed	knightware
+74	Scholar-Magus Bessa	mkd	UNIQUE	67	74	6	90	10	2	/static/images/mkd/74.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2074.html	36.4	36.6	36.2	f	confirmed	knightware
+75	Treesianna	mkd	UNIQUE	63	75	6	90	0	1	/static/images/mkd/75.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2075.html	46.3	49.5	43.1	f	confirmed	knightware
+76	Zenephret	mkd	UNIQUE	62	76	6	90	0	1	/static/images/mkd/76.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2076.html	55.4	60.7	50	f	confirmed	knightware
+77	Lord Oren	mkd	UNIQUE	74	77	6	90	0	1	/static/images/mkd/77.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2077.html	65.9	67.9	64	f	confirmed	knightware
+78	Joram Hawklord	mkd	UNIQUE	62	78	6	180	10	1	/static/images/mkd/78.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2078.html	51.9	56.6	47.3	f	confirmed	knightware
+79	Priest Wyndfenner	mkd	UNIQUE	72	79	6	90	6	1	/static/images/mkd/79.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2079.html	44	43.8	44.2	f	confirmed	knightware
+80	Secris Of Caero	mkd	UNIQUE	67	80	6	90	0	1	/static/images/mkd/80.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2080.html	51	53.6	48.4	f	confirmed	knightware
+81	Alsyn Vale	mkd	UNIQUE	63	81	6	180	0	1	/static/images/mkd/81.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2081.html	54.2	58.9	49.5	f	confirmed	knightware
+82	Erithia Starsdawn	mkd	UNIQUE	66	82	6	90	8	2	/static/images/mkd/82.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2082.html	48.4	51	45.9	f	confirmed	knightware
+83	Priestess Wylune	mkd	UNIQUE	90	83	6	90	10	1	/static/images/mkd/83.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2083.html	46.3	41	51.5	f	confirmed	knightware
+84	Shayle	mkd	UNIQUE	90	84	6	90	12	1	/static/images/mkd/84.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2084.html	46.7	41.5	52	f	confirmed	knightware
+313	Bone Grinder	lancers	WEAK	17	73	2	90	0	1	/static/images/lancers/73.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2073.html	23.3	35.3	11.4	f	confirmed	nobleknight
+99	Morg Bloodspiller	mkd	UNIQUE	89	99	6	90	8	1	/static/images/mkd/99.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2099.html	51.6	46.8	56.3	f	confirmed	knightware
+100	Locksmith Karg	mkd	UNIQUE	82	100	6	90	0	1	/static/images/mkd/100.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/100.html	55	52.7	57.2	f	confirmed	knightware
+101	Tracker	mkd	PROMO	13	101	0	90	0	1	/static/images/mkd/101.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/101.html	41.5	66	17	f	confirmed	knightware
+91	Tor Thundercloud	mkd	UNIQUE	68	91	6	90	6	1	/static/images/mkd/91.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2091.html	58.1	61.5	54.8	f	confirmed	knightware
+92	Kimble Garn	mkd	UNIQUE	68	92	6	90	8	1	/static/images/mkd/92.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2092.html	37.5	37.6	37.4	f	confirmed	knightware
+93	Maboc The Bully	mkd	UNIQUE	59	93	6	90	0	1	/static/images/mkd/93.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2093.html	69.9	79.6	60.2	f	confirmed	knightware
+94	Chaotic Grimm	mkd	UNIQUE	62	94	6	90	6	1	/static/images/mkd/94.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2094.html	62	68.6	55.4	f	confirmed	knightware
+95	Barber Hurgg	mkd	UNIQUE	52	95	6	90	8	1	/static/images/mkd/95.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2095.html	49	57.1	40.9	f	confirmed	knightware
+2	Gnoll Hunter	mkd	STANDARD	10	2	2	90	0	1	/static/images/mkd/2.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%20%202.html	23.5	38.3	8.7	f	confirmed	knightware
+3	Gnoll Hunter	mkd	TOUGH	11	3	3	90	0	1	/static/images/mkd/3.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%20%203.html	30.9	49.9	11.9	f	confirmed	knightware
+4	Gnoll Fletcher	mkd	WEAK	9	4	1	90	8	1	/static/images/mkd/4.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%20%204.html	16.5	27.1	5.9	f	confirmed	knightware
+5	Gnoll Fletcher	mkd	STANDARD	10	5	2	90	8	1	/static/images/mkd/5.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%20%205.html	21.5	34.9	8	f	confirmed	knightware
+637	Woodland Scout	alpha	Weak	7	13	1	90	6	1	/static/images/alpha/13.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2013.html	8.6	14.6	2.6	f	confirmed	nobleknight
+639	Woodland Scout	alpha	Tough	14	15	3	90	6	1	/static/images/alpha/15.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2015.html	14	21.5	6.5	f	confirmed	nobleknight
+893	Unicorn Tracker On Unicorn	ww	TOUGH	52	93	5	180	8	1	/static/images/ww/93.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2093.html	39.6	45.3	34	t	confirmed	nobleknight
+896	Sislith Tracker On Sislith	ww	TOUGH	49	96	5	180	0	1	/static/images/ww/96.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2096.html	40.6	47.6	33.6	t	confirmed	nobleknight
+102	Dead-Eye	mkd	PROMO	13	102	0	90	12	1	/static/images/mkd/102.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/102.html	24	37.8	10.1	f	confirmed	knightware
+103	Jawless Jenkins	mkd	PROMO	24	103	0	90	0	1	/static/images/mkd/103.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/103.html	47.8	69.3	26.4	f	confirmed	knightware
+104	Young Rich	mkd	PROMO	18	104	0	90	8	2	/static/images/mkd/104.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/104.html	16.6	24.4	8.7	f	confirmed	knightware
+105	Murrk	mkd	PROMO	21	105	0	90	0	1	/static/images/mkd/105.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/105.html	39.1	57.7	20.4	f	confirmed	knightware
+106	Headstone	mkd	PROMO	25	106	0	90	0	1	/static/images/mkd/106.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/106.html	44.5	63.8	25.2	f	confirmed	knightware
+107	Volcorga	mkd	PROMO	21	107	0	90	0	1	/static/images/mkd/107.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/107.html	43.9	65.1	22.7	f	confirmed	knightware
+87	Daketh Zhagrim	mkd	UNIQUE	62	87	6	90	6	1	/static/images/mkd/87.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2087.html	44.6	47.8	41.3	f	confirmed	knightware
+88	Vermin Plinker	mkd	UNIQUE	68	88	6	90	6	2	/static/images/mkd/88.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2088.html	45	46.3	43.7	f	confirmed	knightware
+89	Jarl Frostriven	mkd	UNIQUE	87	89	6	90	6	1	/static/images/mkd/89.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2089.html	60.5	56.9	64.2	f	confirmed	knightware
+90	Tinker Geely	mkd	UNIQUE	65	90	6	90	10	1	/static/images/mkd/90.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2090.html	40.3	41.8	38.8	f	confirmed	knightware
+96	Sneaky Grook	mkd	UNIQUE	68	96	6	90	8	1	/static/images/mkd/96.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2096.html	45.9	47.4	44.5	f	confirmed	knightware
+640	Mending Priestess	alpha	Weak	21	16	1	90	6	1	/static/images/alpha/16.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2016.html	9.7	13.2	6.3	f	confirmed	nobleknight
+641	Mending Priestess	alpha	Standard	26	17	2	90	6	1	/static/images/alpha/17.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2017.html	14.7	19.5	10	f	confirmed	nobleknight
+108	Mirajon	mkd	PROMO	17	108	0	90	8	1	/static/images/mkd/108.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/108.html	5	6.7	3.4	f	confirmed	knightware
+109	Trick	mkd	PROMO	28	109	0	90	0	1	/static/images/mkd/109.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/109.html	29.9	41	18.8	f	confirmed	knightware
+110	Sneenox	mkd	PROMO	32	110	0	90	4	1	/static/images/mkd/110.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/110.html	49.7	67.6	31.9	f	confirmed	knightware
+111	Ankhet	mkd	PROMO	32	111	0	90	0	1	/static/images/mkd/111.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/111.html	43.1	58.2	28	f	confirmed	knightware
+112	Brimbidus Grimm	mkd	PROMO	56	112	0	90	0	1	/static/images/mkd/112.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/112.html	44.5	49.9	39.1	f	confirmed	knightware
+113	Morgarius Stamp	mkd	PROMO	54	113	0	90	8	1	/static/images/mkd/113.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/113.html	45.1	51.4	38.8	f	confirmed	knightware
+642	Mending Priestess	alpha	Tough	29	18	3	90	6	1	/static/images/alpha/18.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2018.html	15.4	19.7	11.1	f	confirmed	nobleknight
+97	Kamune The Mighty	mkd	UNIQUE	93	97	6	90	0	1	/static/images/mkd/97.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2097.html	57.3	51.5	63	f	confirmed	knightware
+98	Norfur Thott	mkd	UNIQUE	73	98	6	90	10	1	/static/images/mkd/98.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2098.html	51.8	52.3	51.3	f	confirmed	knightware
+114	Silver	mkd	PROMO	32	114	0	180	0	1	/static/images/mkd/114.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/114.html	41.7	56.2	27.2	f	confirmed	knightware
+115	Susservus	mkd	PROMO	41	115	0	180	0	1	/static/images/mkd/115.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/115.html	50.5	64.1	37	f	confirmed	knightware
+116	Yumus	mkd	PROMO	35	116	0	90	0	1	/static/images/mkd/116.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/116.html	43.9	57.9	29.9	f	confirmed	knightware
+117	Draxx	mkd	PROMO	50	117	0	180	8	2	/static/images/mkd/117.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/117.html	49.5	58.6	40.4	f	confirmed	knightware
+118	Deathroot	mkd	PROMO	37	118	0	90	0	1	/static/images/mkd/118.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/118.html	46.8	61	32.7	f	confirmed	knightware
+119	Tusk	mkd	PROMO	57	119	0	90	0	1	/static/images/mkd/119.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/119.html	54	61.1	46.8	f	confirmed	knightware
+120	Atayet	mkd	PROMO	73	120	0	90	0	1	/static/images/mkd/120.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/120.html	57.3	58.5	56.1	f	confirmed	knightware
+416	Gnoll Robber	pyramid	Standard	10	2	2	90	0	1	/static/images/pyramid/2.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%20%202.html	33.4	54.5	12.3	f	confirmed	knightware
+770	Storm Golem	alpha	UNIQUE	115	146	6	180	14	3	/static/images/alpha/146.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/146.html	56.7	44.6	68.8	f	confirmed	nobleknight
+417	Gnoll Robber	pyramid	Tough	11	3	3	90	0	1	/static/images/pyramid/3.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%20%203.html	30.1	48.6	11.6	f	confirmed	knightware
+418	Gnoll Poacher	pyramid	Weak	10	4	1	90	10	1	/static/images/pyramid/4.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%20%204.html	23.5	38.3	8.7	f	confirmed	knightware
+435	Stone Golem	pyramid	Tough	20	21	3	90	0	1	/static/images/pyramid/21.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2021.html	36.4	54.2	18.7	f	confirmed	knightware
+437	Ram Warrior	pyramid	Standard	15	23	2	90	0	1	/static/images/pyramid/23.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2023.html	19.9	30.6	9.2	f	confirmed	knightware
+438	Ram Warrior	pyramid	Tough	19	24	3	90	0	1	/static/images/pyramid/24.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2024.html	26.5	39.4	13.6	f	confirmed	knightware
+419	Gnoll Poacher	pyramid	Standard	12	5	2	90	10	1	/static/images/pyramid/5.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%20%205.html	20.8	33.1	8.5	f	confirmed	knightware
+226	Hadim	minions	PROMO	27	106	0	90	0	1	/static/images/minions/106.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/106.html	39.3	55.1	23.5	f	confirmed	knightware
+420	Gnoll Poacher	pyramid	Tough	13	6	3	90	10	1	/static/images/pyramid/6.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%20%206.html	26.1	41.3	11	f	confirmed	knightware
+421	Tomb Skeleton	pyramid	Weak	10	7	1	90	0	1	/static/images/pyramid/7.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%20%207.html	18.8	30.6	7	f	confirmed	knightware
+422	Tomb Skeleton	pyramid	Standard	14	8	2	90	0	1	/static/images/pyramid/8.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%20%208.html	26.1	40.9	11.4	f	confirmed	knightware
+423	Tomb Skeleton	pyramid	Tough	18	9	3	90	0	1	/static/images/pyramid/9.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%20%209.html	37.4	56.8	18.1	f	confirmed	knightware
+424	Stinging Skeleton	pyramid	Weak	13	10	1	90	10	1	/static/images/pyramid/10.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2010.html	9.4	14.5	4.4	f	confirmed	knightware
+425	Stinging Skeleton	pyramid	Standard	16	11	2	90	10	1	/static/images/pyramid/11.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2011.html	14.6	22	7.3	f	confirmed	knightware
+428	Fire Salamander	pyramid	Standard	14	14	2	90	4	1	/static/images/pyramid/14.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2014.html	35.2	55.3	15.1	f	confirmed	knightware
+429	Fire Salamander	pyramid	Tough	17	15	3	90	4	1	/static/images/pyramid/15.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2015.html	44.9	69	20.9	f	confirmed	knightware
+430	Skulk	pyramid	Weak	20	16	1	90	0	1	/static/images/pyramid/16.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2016.html	29.2	43.1	15.2	f	confirmed	knightware
+432	Skulk	pyramid	Tough	28	18	3	90	0	1	/static/images/pyramid/18.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2018.html	44.5	62.2	26.8	f	confirmed	knightware
+433	Stone Golem	pyramid	Weak	14	19	1	90	0	1	/static/images/pyramid/19.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2019.html	22.5	35	9.9	f	confirmed	knightware
+434	Stone Golem	pyramid	Standard	17	20	2	90	0	1	/static/images/pyramid/20.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2020.html	31.1	47.3	14.8	f	confirmed	knightware
+457	Tridrax	pyramid	Weak	24	43	3	180	0	1	/static/images/pyramid/43.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2043.html	38.2	54.9	21.5	f	confirmed	knightware
+1038	Magestone Knight	up	Weak	46	64	3	180	10	1	/static/images/up/64.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2064.html	25.7	29.3	22	f	confirmed	knightware
+778	Chaos Mage	alpha	UNIQUE	45	154	6	90	12	1	/static/images/alpha/154.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/154.html	45.3	55.4	35.3	f	confirmed	nobleknight
+780	Neophant	alpha	UNIQUE	32	156	6	90	6	1	/static/images/alpha/156.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/156.html	48.6	66	31.2	f	confirmed	nobleknight
+458	Tridrax	pyramid	Standard	28	44	4	180	0	1	/static/images/pyramid/44.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2044.html	41.9	58.5	25.4	f	confirmed	knightware
+474	Possessing Spirit	pyramid	Unique	60	62	6	90	0	1	/static/images/pyramid/62.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2062.html	40.8	44	37.6	f	confirmed	knightware
+475	Desert Bladestalker	pyramid	Unique	111	63	6	90	8	1	/static/images/pyramid/63.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2063.html	57.7	46.7	68.8	f	confirmed	knightware
+476	Hooded Assassin	pyramid	Unique	58	64	6	180	0	1	/static/images/pyramid/64.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2064.html	50.7	56.7	44.7	f	confirmed	knightware
+477	Jackal Guardian	pyramid	Unique	50	65	6	270	0	1	/static/images/pyramid/65.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2065.html	49.6	58.7	40.5	f	confirmed	knightware
+478	Hawk Guardian	pyramid	Unique	90	66	6	180	8	1	/static/images/pyramid/66.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2066.html	39.9	34.4	45.4	f	confirmed	knightware
+479	Draconum Mummy	pyramid	Unique	116	67	6	90	0	1	/static/images/pyramid/67.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2067.html	48.4	36.6	60.1	f	confirmed	knightware
+480	Revenant Draconum	pyramid	Unique	108	68	6	180	10	1	/static/images/pyramid/68.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2068.html	62.8	52.4	73.2	f	confirmed	knightware
+481	Carlana	pyramid	Unique	74	69	6	180	0	1	/static/images/pyramid/69.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2069.html	57.3	58.2	56.5	f	confirmed	knightware
+487	Seeker Elydia	pyramid	Unique	77	75	6	180	8	1	/static/images/pyramid/75.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2075.html	39	36.8	41.2	f	confirmed	knightware
+488	Seeker Mock	pyramid	Unique	83	76	6	90	0	1	/static/images/pyramid/76.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2076.html	47.1	43.9	50.3	f	confirmed	knightware
+489	Dagon	pyramid	Unique	69	77	6	180	0	1	/static/images/pyramid/77.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2077.html	56.4	59.1	53.8	f	confirmed	knightware
+490	Fathom	pyramid	Unique	70	78	6	90	10	1	/static/images/pyramid/78.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2078.html	46.8	47.7	45.9	f	confirmed	knightware
+491	Pearl	pyramid	Unique	82	79	6	90	8	1	/static/images/pyramid/79.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2079.html	47.4	44.6	50.3	f	confirmed	knightware
+492	Coral	pyramid	Unique	75	80	6	90	4	1	/static/images/pyramid/80.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2080.html	55	55.2	54.8	f	confirmed	knightware
+509	Fighting Automaton	siniste	STANDARD	22	5	2	90	0	1	/static/images/siniste/5.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%20%205.html	51	75.2	26.7	f	confirmed	knightware
+510	Fighting Automaton	siniste	TOUGH	24	6	3	90	0	1	/static/images/siniste/6.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%20%206.html	57	83	31.1	f	confirmed	knightware
+511	Warrior Sprite	siniste	WEAK	19	7	1	90	4	1	/static/images/siniste/7.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%20%207.html	19.5	28.6	10.4	f	confirmed	knightware
+512	Warrior Sprite	siniste	STANDARD	22	8	2	90	4	1	/static/images/siniste/8.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%20%208.html	29.2	42.3	16	f	confirmed	knightware
+522	Throttle Worms	siniste	TOUGH	35	18	3	270	0	1	/static/images/siniste/18.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2018.html	16.9	20.4	13.4	f	confirmed	knightware
+523	Dwarven Pikeman	siniste	WEAK	18	19	1	90	0	1	/static/images/siniste/19.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2019.html	31.9	48.1	15.6	f	confirmed	knightware
+526	Dwarven Miner	siniste	WEAK	23	22	1	90	6	1	/static/images/siniste/22.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2022.html	24.2	34.4	14	f	confirmed	knightware
+528	Dwarven Miner	siniste	TOUGH	29	24	3	90	6	1	/static/images/siniste/24.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2024.html	32.3	44.1	20.5	f	confirmed	knightware
+529	Elven Recruit	siniste	WEAK	7	25	1	90	0	1	/static/images/siniste/25.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2025.html	9.2	15.6	2.8	f	confirmed	knightware
+531	Elven Recruit	siniste	TOUGH	13	27	3	90	0	1	/static/images/siniste/27.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2027.html	35.9	56.9	14.8	f	confirmed	knightware
+534	Fodder	siniste	TOUGH	18	30	3	90	0	1	/static/images/siniste/30.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2030.html	33.8	51.2	16.5	f	confirmed	knightware
+535	Impaling Golem	siniste	WEAK	44	31	2	90	8	2	/static/images/siniste/31.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2031.html	44.8	55	34.5	f	confirmed	knightware
+541	Warbear	siniste	WEAK	35	37	2	90	0	1	/static/images/siniste/37.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2037.html	52.9	70.4	35.4	f	confirmed	knightware
+542	Warbear	siniste	STANDARD	42	38	3	90	0	1	/static/images/siniste/38.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2038.html	54.5	68.9	40.2	f	confirmed	knightware
+545	Centaur Medic	siniste	STANDARD	29	41	3	90	0	1	/static/images/siniste/41.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2041.html	26.3	35.4	17.2	f	confirmed	knightware
+546	Centaur Medic	siniste	TOUGH	33	42	4	90	0	1	/static/images/siniste/42.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2042.html	31.7	41.7	21.7	f	confirmed	knightware
+684	Altem Guardsman	alpha	TOUGH	37	60	4	90	6	1	/static/images/alpha/60.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2060.html	59.2	78	40.4	f	confirmed	nobleknight
+501	Geddion Longblade	pyramid	Unique	74	89	6	180	0	1	/static/images/pyramid/89.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2089.html	55.8	56.4	55.1	f	confirmed	nobleknight
+389	Gale Bronzeboss	lancers	PROMO	24	149	0	90	0	1	/static/images/lancers/149.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/149.html	22.7	31.9	13.6	f	confirmed	knightware
+547	Death Merchant	siniste	WEAK	32	43	2	90	0	1	/static/images/siniste/43.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2043.html	36.5	48.8	24.1	f	confirmed	knightware
+158	Spirit Taker	minions	STANDARD	23	38	3	90	0	1	/static/images/minions/38.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2038.html	28.1	40.3	15.9	f	confirmed	knightware
+970	Oombafoo	ww	PROMO	53	170	0	180	10	1	/static/images/ww/170.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/170.html	52.2	60.7	43.7	t	confirmed	knightware
+971	Vancharlaikia	ww	PROMO	75	171	0	180	6	1	/static/images/ww/171.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/171.html	29.2	26.4	32.1	t	confirmed	knightware
+972	Flying Tarnapii	ww	PROMO	51	172	0	180	8	1	/static/images/ww/172.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/172.html	53.1	62.6	43.5	t	confirmed	knightware
+973	Slithering Moi	ww	PROMO	72	173	0	180	0	1	/static/images/ww/173.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/173.html	41.8	41.4	42.3	t	confirmed	knightware
+681	Blade Golem	alpha	TOUGH	36	57	4	90	0	1	/static/images/alpha/57.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2057.html	72.5	96.9	48.1	f	confirmed	nobleknight
+549	Death Merchant	siniste	TOUGH	50	45	4	90	0	1	/static/images/siniste/45.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2045.html	50.1	59.3	40.8	f	confirmed	knightware
+552	Nightfiend	siniste	TOUGH	66	48	4	90	0	1	/static/images/siniste/48.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2048.html	62.6	67.5	57.7	f	confirmed	knightware
+553	Sentry Golem	siniste	WEAK	26	49	2	90	8	1	/static/images/siniste/49.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2049.html	36.5	51.4	21.5	f	confirmed	knightware
+554	Sentry Golem	siniste	STANDARD	29	50	3	90	8	1	/static/images/siniste/50.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2050.html	42.9	59.4	26.4	f	confirmed	knightware
+555	Sentry Golem	siniste	TOUGH	32	51	4	90	8	1	/static/images/siniste/51.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2051.html	44.4	60.1	28.8	f	confirmed	knightware
+556	Dwarven Axe-Knight	siniste	WEAK	34	52	2	180	0	1	/static/images/siniste/52.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2052.html	41	54.3	27.7	f	confirmed	knightware
+557	Dwarven Axe-Knight	siniste	STANDARD	42	53	3	180	0	1	/static/images/siniste/53.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2053.html	48.7	61.1	36.2	f	confirmed	knightware
+558	Dwarven Axe-Knight	siniste	TOUGH	47	54	4	180	0	1	/static/images/siniste/54.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2054.html	55.1	67.1	43	f	confirmed	knightware
+559	Infantry Captain	siniste	WEAK	18	55	2	90	0	1	/static/images/siniste/55.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2055.html	42.9	65.2	20.5	f	confirmed	knightware
+560	Infantry Captain	siniste	STANDARD	23	56	3	90	0	1	/static/images/siniste/56.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2056.html	53.5	78.3	28.6	f	confirmed	knightware
+561	Infantry Captain	siniste	TOUGH	28	57	4	90	0	1	/static/images/siniste/57.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2057.html	63	89.1	36.9	f	confirmed	knightware
+562	Digger	siniste	WEAK	14	58	2	90	6	1	/static/images/siniste/58.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2058.html	10.5	16	5.1	f	confirmed	knightware
+563	Digger	siniste	STANDARD	18	59	3	90	6	1	/static/images/siniste/59.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2059.html	23.1	34.6	11.7	f	confirmed	knightware
+564	Digger	siniste	TOUGH	20	60	4	90	6	1	/static/images/siniste/60.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2060.html	26.6	39.2	14	f	confirmed	knightware
+566	Elven Demi-Magus	siniste	STANDARD	37	62	4	90	10	1	/static/images/siniste/62.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2062.html	23	28.2	17.7	f	confirmed	knightware
+567	Elven Demi-Magus	siniste	TOUGH	39	63	5	90	10	1	/static/images/siniste/63.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2063.html	23.3	28.2	18.5	f	confirmed	knightware
+974	Pexapatia Mar	ww	PROMO	56	174	0	180	0	1	/static/images/ww/174.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/174.html	53.2	60.6	45.8	t	confirmed	knightware
+682	Altem Guardsman	alpha	WEAK	31	58	2	90	6	1	/static/images/alpha/58.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2058.html	54.6	75.1	34.2	f	confirmed	nobleknight
+683	Altem Guardsman	alpha	STANDARD	33	59	3	90	6	1	/static/images/alpha/59.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2059.html	54.6	73.8	35.3	f	confirmed	nobleknight
+789	Nessa Nettle	alpha	PROMO	18	165	0	90	8	1	/static/images/alpha/165.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/165.html	18.4	27.3	9.6	f	confirmed	knightware
+160	Dwarven Bombard	minions	WEAK	24	40	2	90	12	1	/static/images/minions/40.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2040.html	29.9	42.5	17.2	f	confirmed	knightware
+161	Dwarven Bombard	minions	STANDARD	27	41	3	90	12	1	/static/images/minions/41.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2041.html	33.1	46	20.1	f	confirmed	knightware
+162	Dwarven Bombard	minions	TOUGH	32	42	4	90	12	1	/static/images/minions/42.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2042.html	37.5	50.3	24.7	f	confirmed	knightware
+163	Glade Guardian	minions	WEAK	22	43	2	90	0	1	/static/images/minions/43.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2043.html	21.9	31.3	12.5	f	confirmed	knightware
+227	Marrow	minions	PROMO	28	107	0	90	0	1	/static/images/minions/107.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/107.html	31.8	43.8	19.9	f	confirmed	knightware
+568	Troll Gunner	siniste	WEAK	33	64	3	90	12	1	/static/images/siniste/64.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2064.html	24.1	31	17.2	f	confirmed	knightware
+569	Troll Gunner	siniste	STANDARD	39	65	4	90	12	1	/static/images/siniste/65.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2065.html	32.4	40.4	24.3	f	confirmed	knightware
+570	Troll Gunner	siniste	TOUGH	52	66	5	90	12	1	/static/images/siniste/66.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2066.html	40	45.7	34.2	f	confirmed	knightware
+571	Troll Zombie	siniste	WEAK	27	67	3	90	0	1	/static/images/siniste/67.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2067.html	32.5	45.2	19.8	f	confirmed	knightware
+572	Troll Zombie	siniste	STANDARD	29	68	4	90	0	1	/static/images/siniste/68.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2068.html	39.7	54.7	24.6	f	confirmed	knightware
+573	Troll Zombie	siniste	TOUGH	34	69	5	90	0	1	/static/images/siniste/69.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2069.html	45.2	60.1	30.2	f	confirmed	knightware
+574	Corrupted Priest	siniste	WEAK	48	70	3	90	10	1	/static/images/siniste/70.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2070.html	36.2	42.3	30.1	f	confirmed	knightware
+128	Elven Acolyte	minions	STANDARD	23	8	2	90	8	1	/static/images/minions/8.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%20%208.html	32	46.2	17.9	f	confirmed	knightware
+281	Goblin Cannibal	lancers	STANDARD	11	41	2	90	0	1	/static/images/lancers/41.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2041.html	18.8	30.2	7.4	f	confirmed	nobleknight
+310	Tribal Brute	lancers	WEAK	26	70	2	90	0	1	/static/images/lancers/70.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2070.html	41.8	59.3	24.3	f	confirmed	nobleknight
+159	Spirit Taker	minions	TOUGH	26	39	4	90	0	1	/static/images/minions/39.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2039.html	36.6	51.6	21.6	f	confirmed	knightware
+524	Dwarven Pikeman	siniste	STANDARD	22	20	2	90	0	1	/static/images/siniste/20.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2020.html	39.1	57.3	21	f	confirmed	knightware
+1050	Steppe Ranger	up	Weak	29	76	3	270	0	1	/static/images/up/76.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2076.html	32	43.6	20.3	f	confirmed	knightware
+1052	Steppe Ranger	up	Tough	37	78	5	270	0	1	/static/images/up/78.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2078.html	40.5	52.4	28.7	f	confirmed	knightware
+925	Swooping Sniper On Flying Horse	ww	STANDARD	41	125	4	180	6	1	/static/images/ww/125.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/125.html	48.5	61.3	35.6	t	confirmed	knightware
+311	Tribal Brute	lancers	STANDARD	30	71	3	90	0	1	/static/images/lancers/71.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2071.html	42.4	58.2	26.7	f	confirmed	nobleknight
+575	Corrupted Priest	siniste	STANDARD	55	71	4	90	10	1	/static/images/siniste/71.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2071.html	42.4	47.7	37.1	f	confirmed	knightware
+576	Corrupted Priest	siniste	TOUGH	61	72	5	90	10	1	/static/images/siniste/72.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2072.html	42.8	46.1	39.6	f	confirmed	knightware
+577	Fanged Gunslinger	siniste	WEAK	33	73	3	90	6	2	/static/images/siniste/73.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2073.html	35.1	46.4	23.7	f	confirmed	knightware
+578	Fanged Gunslinger	siniste	STANDARD	44	74	4	90	6	3	/static/images/siniste/74.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2074.html	38.3	46.5	30.1	f	confirmed	knightware
+579	Fanged Gunslinger	siniste	TOUGH	56	75	5	90	6	4	/static/images/siniste/75.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2075.html	36.1	39.6	32.7	f	confirmed	knightware
+580	Detonating Zombie	siniste	WEAK	12	76	3	90	6	1	/static/images/siniste/76.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2076.html	2.8	4	1.6	f	confirmed	knightware
+405	Keening Daemona	lancers	PROMO	53	165	0	180	10	1	/static/images/lancers/165.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/165.html	50.9	59.1	42.8	t	confirmed	knightware
+407	Elroodon Lightfoot	lancers	PROMO	38	167	0	180	0	1	/static/images/lancers/167.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/167.html	42.4	54.4	30.3	t	confirmed	knightware
+164	Glade Guardian	minions	STANDARD	26	44	3	90	0	1	/static/images/minions/44.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2044.html	27.8	38.7	16.9	f	confirmed	knightware
+165	Glade Guardian	minions	TOUGH	29	45	4	90	0	1	/static/images/minions/45.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2045.html	29	39.4	18.7	f	confirmed	knightware
+225	Warpath	minions	PROMO	36	105	0	90	0	1	/static/images/minions/105.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/105.html	27.4	34.6	20.1	f	confirmed	knightware
+582	Detonating Zombie	siniste	TOUGH	25	78	5	90	6	1	/static/images/siniste/78.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2078.html	14.1	18.7	9.4	f	confirmed	knightware
+583	Golem Mechanic	siniste	WEAK	24	79	3	90	0	1	/static/images/siniste/79.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2079.html	16.2	22.2	10.3	f	confirmed	knightware
+585	Golem Mechanic	siniste	TOUGH	32	81	5	90	0	1	/static/images/siniste/81.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2081.html	25.1	32.7	17.5	f	confirmed	knightware
+586	Wrath Golem	siniste	WEAK	59	82	3	90	10	1	/static/images/siniste/82.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2082.html	43.8	48	39.7	f	confirmed	knightware
+587	Wrath Golem	siniste	STANDARD	64	83	4	90	10	1	/static/images/siniste/83.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2083.html	50	53.6	46.5	f	confirmed	knightware
+129	Elven Acolyte	minions	TOUGH	26	9	3	90	8	1	/static/images/minions/9.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%20%209.html	38.1	53.8	22.4	f	confirmed	knightware
+214	Galeshi Sun Prophet	minions	UNIQUE	67	94	6	90	0	1	/static/images/minions/94.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2094.html	55	58.3	51.8	f	confirmed	knightware
+673	Amotep Gunner	alpha	WEAK	19	49	2	90	8	1	/static/images/alpha/49.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2049.html	30.2	45.1	15.3	f	confirmed	nobleknight
+674	Amotep Gunner	alpha	STANDARD	22	50	3	90	10	1	/static/images/alpha/50.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2050.html	34.4	50.1	18.6	f	confirmed	nobleknight
+675	Amotep Gunner	alpha	TOUGH	24	51	4	90	12	1	/static/images/alpha/51.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2051.html	37.8	54.3	21.3	f	confirmed	nobleknight
+676	Amotep Incinerator	alpha	WEAK	20	52	2	90	8	1	/static/images/alpha/52.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2052.html	24	35.1	12.8	f	confirmed	nobleknight
+677	Amotep Incinerator	alpha	STANDARD	24	53	3	90	8	1	/static/images/alpha/53.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2053.html	30.2	42.9	17.4	f	confirmed	nobleknight
+679	Blade Golem	alpha	WEAK	29	55	2	90	0	1	/static/images/alpha/55.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2055.html	64.4	90.3	38.4	f	confirmed	nobleknight
+680	Blade Golem	alpha	STANDARD	33	56	3	90	0	1	/static/images/alpha/56.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2056.html	68.5	93.4	43.5	f	confirmed	nobleknight
+765	Werebear	alpha	TOUGH	45	141	5	90	0	1	/static/images/alpha/141.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/141.html	70.6	88.4	52.7	f	confirmed	nobleknight
+678	Amotep Incinerator	alpha	TOUGH	27	54	4	90	8	1	/static/images/alpha/54.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2054.html	33.5	46.7	20.4	f	confirmed	knightware
+588	Wrath Golem	siniste	TOUGH	71	84	5	90	10	1	/static/images/siniste/84.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2084.html	49.2	50.1	48.3	f	confirmed	knightware
+614	Crupo The Lucky	siniste	PROMO	24	110	0	90	8	1	/static/images/siniste/110.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/110.html	33.5	48	19.1	f	confirmed	knightware
+615	Enderek Os Fena	siniste	PROMO	29	111	0	90	10	1	/static/images/siniste/111.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/111.html	15.8	20.3	11.3	f	confirmed	knightware
+616	Amotep Norda	siniste	PROMO	55	112	0	90	6	2	/static/images/siniste/112.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/112.html	25.8	27.1	24.5	f	confirmed	knightware
+617	Midden (Zombie)	siniste	PROMO	40	113	0	90	0	1	/static/images/siniste/113.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/113.html	40.3	50.8	29.8	f	confirmed	knightware
+621	Rigger Turga	siniste	PROMO	33	117	0	90	0	1	/static/images/siniste/117.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/117.html	21.7	27.5	15.8	f	confirmed	knightware
+622	Anunub'S Shield	siniste	PROMO	84	118	0	90	12	1	/static/images/siniste/118.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/118.html	42.9	39.1	46.7	f	confirmed	knightware
+623	Zopheratu	siniste	PROMO	34	119	0	90	0	1	/static/images/siniste/119.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/119.html	30.2	39.2	21.2	f	confirmed	knightware
+624	Bek	siniste	PROMO	45	120	0	90	6	2	/static/images/siniste/120.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/120.html	40.8	49.4	32.2	f	confirmed	knightware
+975	Xandressan Diver	up	Weak	13	1	1	90	0	1	/static/images/up/1.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%20%201.html	28.1	44.5	11.8	f	confirmed	knightware
+976	Xandressan Diver	up	Standard	16	2	2	90	0	1	/static/images/up/2.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%20%202.html	35.3	54.5	16.1	f	confirmed	knightware
+977	Xandressan Diver	up	Tough	17	3	3	90	0	1	/static/images/up/3.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%20%203.html	38	58.2	17.8	f	confirmed	knightware
+978	Forest Nymph	up	Weak	32	4	1	90	0	1	/static/images/up/4.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%20%204.html	34.4	45.9	22.9	f	confirmed	knightware
+979	Forest Nymph	up	Standard	38	5	2	90	0	1	/static/images/up/5.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%20%205.html	39.4	50.4	28.4	f	confirmed	knightware
+980	Forest Nymph	up	Tough	44	6	3	90	0	1	/static/images/up/6.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%20%206.html	39.8	48.5	31.1	f	confirmed	knightware
+981	Steam Gunner	up	Weak	16	7	1	90	8	1	/static/images/up/7.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%20%207.html	27	41.4	12.6	f	confirmed	knightware
+982	Steam Gunner	up	Standard	18	8	2	90	8	1	/static/images/up/8.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%20%208.html	30	45.2	14.8	f	confirmed	knightware
+983	Steam Gunner	up	Tough	21	9	3	90	8	1	/static/images/up/9.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%20%209.html	37.8	55.8	19.8	f	confirmed	knightware
+984	Whelp Alchemist	up	Weak	25	10	1	90	10	1	/static/images/up/10.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2010.html	23.8	33.2	14.5	f	confirmed	knightware
+985	Whelp Alchemist	up	Standard	27	11	2	90	10	1	/static/images/up/11.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2011.html	23.4	31.9	14.9	f	confirmed	knightware
+986	Whelp Alchemist	up	Tough	29	12	3	90	10	1	/static/images/up/12.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2012.html	30.4	41.4	19.5	f	confirmed	knightware
+988	Whelp Monk	up	Standard	27	14	2	90	0	1	/static/images/up/14.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2014.html	29.3	40.4	18.1	f	confirmed	knightware
+989	Whelp Monk	up	Tough	30	15	3	90	0	1	/static/images/up/15.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2015.html	36.5	49.6	23.3	f	confirmed	knightware
+990	Quarterstaff Warrior	up	Weak	24	16	1	270	0	1	/static/images/up/16.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2016.html	41.4	59.7	23.1	f	confirmed	knightware
+991	Quarterstaff Warrior	up	Standard	26	17	2	270	0	1	/static/images/up/17.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2017.html	41.3	58.5	24.1	f	confirmed	knightware
+726	Royal Pikeman	alpha	TOUGH	19	102	5	90	0	1	/static/images/alpha/102.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/102.html	36.3	54.5	18.1	f	confirmed	nobleknight
+992	Quarterstaff Warrior	up	Tough	30	18	3	270	0	1	/static/images/up/18.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2018.html	50.8	70.3	31.4	f	confirmed	knightware
+993	Impaler	up	Weak	30	19	1	90	0	1	/static/images/up/19.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2019.html	39.5	54.1	25	f	confirmed	knightware
+994	Impaler	up	Standard	33	20	2	90	0	1	/static/images/up/20.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2020.html	38.5	51.2	25.8	f	confirmed	knightware
+121	Xandressan Sailor	minions	WEAK	16	1	1	90	0	1	/static/images/minions/1.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%20%201.html	21.6	32.9	10.3	f	confirmed	knightware
+261	Shield Maiden	lancers	TOUGH	22	21	3	90	0	1	/static/images/lancers/21.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2021.html	21.1	30	12.1	f	confirmed	nobleknight
+995	Impaler	up	Tough	38	21	3	90	0	1	/static/images/up/21.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2021.html	42.5	54.5	30.4	f	confirmed	knightware
+996	Succubus	up	Weak	33	22	1	90	6	1	/static/images/up/22.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2022.html	58.1	78.8	37.4	f	confirmed	knightware
+997	Succubus	up	Standard	36	23	2	90	6	1	/static/images/up/23.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2023.html	58	77	39.1	f	confirmed	knightware
+998	Succubus	up	Tough	41	24	3	90	6	1	/static/images/up/24.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2024.html	53.9	68.5	39.2	f	confirmed	knightware
+999	Goblin Runner	up	Weak	15	25	1	90	0	1	/static/images/up/25.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2025.html	26.4	40.8	11.9	f	confirmed	knightware
+1000	Goblin Runner	up	Standard	17	26	2	90	0	1	/static/images/up/26.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2026.html	34.1	52	16.1	f	confirmed	knightware
+1015	Amazon Priestess	up	Standard	33	41	3	90	0	1	/static/images/up/41.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2041.html	39.3	52.3	26.2	f	confirmed	knightware
+1016	Amazon Priestess	up	Tough	39	42	4	90	0	1	/static/images/up/42.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2042.html	39	49.4	28.6	f	confirmed	knightware
+1017	Elven Falconer	up	Weak	37	43	2	90	10	2	/static/images/up/43.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2043.html	17.2	20.4	14.1	f	confirmed	knightware
+1019	Elven Falconer	up	Tough	48	45	4	90	10	2	/static/images/up/45.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2045.html	24.2	26.9	21.5	f	confirmed	knightware
+1021	Gyre Falcon	up	Standard	34	47	3	180	0	1	/static/images/up/47.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2047.html	50.7	67.8	33.5	f	confirmed	knightware
+1022	Gyre Falcon	up	Tough	39	48	4	180	0	1	/static/images/up/48.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2048.html	53.3	68.9	37.8	f	confirmed	knightware
+1023	Vampiric Thrall	up	Weak	33	49	2	90	0	1	/static/images/up/49.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2049.html	44.8	60.2	29.5	f	confirmed	knightware
+1024	Vampiric Thrall	up	Standard	38	50	3	90	0	1	/static/images/up/50.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2050.html	52.1	67.6	36.5	f	confirmed	knightware
+1025	Vampiric Thrall	up	Tough	43	51	4	90	0	1	/static/images/up/51.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2051.html	59.3	74.7	43.9	f	confirmed	knightware
+1026	Half-Troll Gorger	up	Weak	44	52	2	90	0	1	/static/images/up/52.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2052.html	53.3	66.2	40.3	f	confirmed	knightware
+1028	Half-Troll Gorger	up	Tough	65	54	4	90	0	1	/static/images/up/54.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2054.html	57.7	62.2	53.2	f	confirmed	knightware
+1029	Half-Orc Hatcheteer	up	Weak	35	55	2	180	6	2	/static/images/up/55.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2055.html	33.1	42.9	23.3	f	confirmed	knightware
+1030	Half-Orc Hatcheteer	up	Standard	43	56	3	180	6	2	/static/images/up/56.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2056.html	39.5	48.5	30.6	f	confirmed	knightware
+1031	Half-Orc Hatcheteer	up	Tough	51	57	4	180	6	2	/static/images/up/57.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2057.html	45.7	53.3	38.1	f	confirmed	knightware
+1032	Solonavi Siren	up	Weak	29	58	2	90	8	1	/static/images/up/58.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2058.html	40.1	55.4	24.9	f	confirmed	knightware
+1033	Solonavi Siren	up	Standard	33	59	3	90	8	1	/static/images/up/59.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2059.html	40.2	53.7	26.8	f	confirmed	knightware
+1034	Solonavi Siren	up	Tough	40	60	4	90	8	1	/static/images/up/60.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2060.html	45	57.2	32.9	f	confirmed	knightware
+1035	Shield Golem	up	Weak	60	61	3	90	0	1	/static/images/up/61.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2061.html	19.1	17.8	20.4	f	confirmed	knightware
+1036	Shield Golem	up	Standard	63	62	4	90	0	1	/static/images/up/62.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2062.html	23.5	22.5	24.6	f	confirmed	knightware
+1037	Shield Golem	up	Tough	74	63	5	90	0	1	/static/images/up/63.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2063.html	27.2	24.4	30.1	f	confirmed	knightware
+1039	Magestone Knight	up	Standard	52	65	4	180	10	1	/static/images/up/65.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2065.html	33.4	37.4	29.4	f	confirmed	knightware
+1040	Magestone Knight	up	Tough	56	66	5	180	10	1	/static/images/up/66.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2066.html	35.2	38.4	31.9	f	confirmed	knightware
+724	Royal Pikeman	alpha	WEAK	14	100	3	90	0	1	/static/images/alpha/100.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/100.html	28.2	44.2	12.2	f	confirmed	nobleknight
+262	Khamsin Gunslinger	lancers	WEAK	12	22	1	90	6	1	/static/images/lancers/22.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2022.html	12.3	19.4	5.3	f	confirmed	nobleknight
+263	Khamsin Gunslinger	lancers	STANDARD	15	23	2	90	6	1	/static/images/lancers/23.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2023.html	20.1	30.8	9.3	f	confirmed	nobleknight
+264	Khamsin Gunslinger	lancers	TOUGH	17	24	3	90	6	1	/static/images/lancers/24.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2024.html	21.2	32	10.5	f	confirmed	nobleknight
+289	Technomancer	lancers	WEAK	25	49	2	180	8	1	/static/images/lancers/49.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2049.html	18.4	25.2	11.7	f	confirmed	nobleknight
+1049	Fuser Orc	up	Tough	63	75	5	90	12	1	/static/images/up/75.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2075.html	38.7	40.5	36.9	f	confirmed	knightware
+1051	Steppe Ranger	up	Standard	33	77	4	270	0	1	/static/images/up/77.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2077.html	32.1	42.2	22	f	confirmed	knightware
+1053	Galeshi Knife Dancer	up	Weak	29	79	3	90	0	1	/static/images/up/79.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2079.html	18	23.4	12.5	f	confirmed	knightware
+1054	Galeshi Knife Dancer	up	Standard	34	80	4	90	0	1	/static/images/up/80.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2080.html	22.1	27.9	16.4	f	confirmed	knightware
+1055	Galeshi Knife Dancer	up	Tough	41	81	5	90	0	1	/static/images/up/81.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2081.html	29.6	36.1	23.2	f	confirmed	knightware
+1056	Orc Blaster	up	Weak	38	82	3	180	6	4	/static/images/up/82.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2082.html	28.2	35.1	21.3	f	confirmed	knightware
+1057	Orc Blaster	up	Standard	48	83	4	180	6	4	/static/images/up/83.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2083.html	34.2	39.7	28.6	f	confirmed	knightware
+1058	Orc Blaster	up	Tough	57	84	5	180	6	4	/static/images/up/84.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2084.html	38.3	41.9	34.6	f	confirmed	knightware
+1059	General Russo	up	Unique	75	85	6	180	0	1	/static/images/up/85.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2085.html	59.3	59.9	58.6	f	confirmed	knightware
+1060	Magus Anendu	up	Unique	87	86	6	90	12	1	/static/images/up/86.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2086.html	44.1	39.5	48.6	f	confirmed	knightware
+1061	Red Duchess Of Khamsin	up	Unique	86	87	6	90	12	1	/static/images/up/87.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2087.html	47.4	43.4	51.5	f	confirmed	knightware
+1062	Queen Corella	up	Unique	74	88	6	180	0	1	/static/images/up/88.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2088.html	67.4	69.5	65.3	f	confirmed	knightware
+1063	Warrior Huhn	up	Unique	87	89	6	90	12	1	/static/images/up/89.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2089.html	55.6	51.7	59.5	f	confirmed	knightware
+1064	Council Lord Jamus	up	Unique	87	90	6	90	0	1	/static/images/up/90.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2090.html	57.5	53.8	61.3	f	confirmed	knightware
+1065	Rivvenguard Jaysa	up	Unique	76	91	6	180	0	1	/static/images/up/91.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2091.html	59.6	60	59.3	f	confirmed	knightware
+1066	Darq The Corrupt	up	Unique	105	92	6	90	0	1	/static/images/up/92.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2092.html	70.5	60.8	80.2	f	confirmed	knightware
+1067	Kzar Nabar	up	Unique	104	93	6	90	0	1	/static/images/up/93.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2093.html	66	56.7	75.3	f	confirmed	knightware
+1068	Patchwork	up	Unique	76	94	6	90	8	1	/static/images/up/94.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2094.html	65	66	64.1	f	confirmed	knightware
+801	Incendiary Golem	ww	WEAK	27	1	1	90	8	1	/static/images/ww/1.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%20%201.html	42.7	60.1	25.3	f	confirmed	knightware
+802	Incendiary Golem	ww	STANDARD	33	2	2	90	10	1	/static/images/ww/2.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%20%202.html	45.1	60.5	29.6	f	confirmed	knightware
+803	Incendiary Golem	ww	TOUGH	37	3	3	90	10	1	/static/images/ww/3.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%20%203.html	46.2	60.1	32.2	f	confirmed	knightware
+804	Elite Surok Apprentice	ww	WEAK	18	4	1	90	0	1	/static/images/ww/4.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%20%204.html	24.9	37.3	12.5	f	confirmed	knightware
+805	Elite Surok Apprentice	ww	STANDARD	20	5	2	90	0	1	/static/images/ww/5.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%20%205.html	32.9	48.8	17	f	confirmed	knightware
+806	Elite Surok Apprentice	ww	TOUGH	22	6	3	90	0	1	/static/images/ww/6.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%20%206.html	35.1	51.3	19	f	confirmed	knightware
+808	Tanglewood Spirit	ww	STANDARD	18	8	2	180	0	1	/static/images/ww/8.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%20%208.html	26.2	39.4	13.1	f	confirmed	knightware
+809	Tanglewood Spirit	ww	TOUGH	20	9	3	180	0	1	/static/images/ww/9.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%20%209.html	30.8	45.7	16	f	confirmed	knightware
+810	Crystal Sprite	ww	WEAK	14	10	1	90	6	1	/static/images/ww/10.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2010.html	0.5	0	1	f	confirmed	knightware
+811	Crystal Sprite	ww	STANDARD	16	11	2	90	6	1	/static/images/ww/11.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2011.html	9.3	13.5	5	f	confirmed	knightware
+812	Crystal Sprite	ww	TOUGH	19	12	3	90	6	1	/static/images/ww/12.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2012.html	9.8	13.6	5.9	f	confirmed	knightware
+813	Zombie Hound	ww	WEAK	19	13	1	90	0	1	/static/images/ww/13.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2013.html	15.9	23.1	8.7	f	confirmed	knightware
+290	Technomancer	lancers	STANDARD	27	50	3	180	8	1	/static/images/lancers/50.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2050.html	25.2	34.5	15.9	f	confirmed	nobleknight
+499	Trollkiller	pyramid	Unique	86	87	6	180	0	1	/static/images/pyramid/87.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2087.html	60.9	57.6	64.1	f	confirmed	nobleknight
+746	Imp	alpha	STANDARD	7	122	4	90	0	1	/static/images/alpha/122.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/122.html	11	18.6	3.4	f	confirmed	nobleknight
+441	Squalid Gremlin	pyramid	Tough	21	27	3	90	0	1	/static/images/pyramid/27.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2027.html	21.7	31.3	12.1	f	confirmed	nobleknight
+244	Iron Lung	lancers	WEAK	11	4	1	90	0	1	/static/images/lancers/4.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%20%204.html	16.9	27.1	6.7	f	confirmed	nobleknight
+314	Bone Grinder	lancers	STANDARD	19	74	3	90	0	1	/static/images/lancers/74.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2074.html	28.9	43.2	14.7	f	confirmed	nobleknight
+469	Stone Boar	pyramid	Tough	40	57	5	90	0	1	/static/images/pyramid/57.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2057.html	45.6	57.9	33.3	f	confirmed	nobleknight
+331	Scorpem Crossbowman On Scorpion Mount	lancers	WEAK	35	91	3	180	8	1	/static/images/lancers/91.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2091.html	28.4	36.4	20.5	t	confirmed	nobleknight
+167	Galeshi Emissary	minions	STANDARD	25	47	3	90	0	1	/static/images/minions/47.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2047.html	36.1	51.4	20.9	f	confirmed	knightware
+814	Zombie Hound	ww	STANDARD	20	14	2	90	0	1	/static/images/ww/14.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2014.html	19.6	28.4	10.7	f	confirmed	knightware
+815	Zombie Hound	ww	TOUGH	22	15	3	90	0	1	/static/images/ww/15.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2015.html	27.2	39.3	15.1	f	confirmed	knightware
+816	Rancid Bloodsucker	ww	WEAK	28	16	1	180	0	1	/static/images/ww/16.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2016.html	30.9	42.4	19.3	f	confirmed	knightware
+817	Rancid Bloodsucker	ww	STANDARD	33	17	2	180	0	1	/static/images/ww/17.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2017.html	36.4	48.4	24.5	f	confirmed	knightware
+820	Galeshi Dervish	ww	STANDARD	26	20	2	90	6	1	/static/images/ww/20.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2020.html	34	47.9	20.2	f	confirmed	knightware
+821	Galeshi Dervish	ww	TOUGH	32	21	3	90	6	1	/static/images/ww/21.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2021.html	39	52.4	25.6	f	confirmed	knightware
+137	Mindsifter	minions	STANDARD	29	17	2	90	10	1	/static/images/minions/17.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2017.html	40	55.2	24.8	f	confirmed	knightware
+530	Elven Recruit	siniste	STANDARD	10	26	2	90	0	1	/static/images/siniste/26.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2026.html	22.5	36.7	8.4	f	confirmed	knightware
+565	Elven Demi-Magus	siniste	WEAK	31	61	3	90	10	1	/static/images/siniste/61.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2061.html	15.8	19.7	11.8	f	confirmed	knightware
+611	Cerberus	siniste	PROMO	75	107	0	90	10	2	/static/images/siniste/107.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/107.html	50.8	50.5	51.1	f	confirmed	knightware
+626	Utem Crossbowman	alpha	Standard	11	2	2	90	8	1	/static/images/alpha/2.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%20%202.html	21.4	34.5	8.4	f	confirmed	\N
+1020	Gyre Falcon	up	Weak	30	46	2	180	0	1	/static/images/up/46.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2046.html	45.4	62.4	28.3	f	confirmed	knightware
+723	Noble Archer	alpha	TOUGH	22	99	5	90	12	2	/static/images/alpha/99.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2099.html	26.8	38.7	14.9	f	confirmed	nobleknight
+274	Deepwood Sentinel	lancers	WEAK	15	34	1	90	0	1	/static/images/lancers/34.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2034.html	27.8	43	12.5	f	confirmed	nobleknight
+685	Wood Golem	alpha	WEAK	23	61	2	90	0	1	/static/images/alpha/61.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2061.html	35.5	51.3	19.6	f	confirmed	nobleknight
+275	Deepwood Sentinel	lancers	STANDARD	17	35	2	90	0	1	/static/images/lancers/35.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2035.html	29.6	45.1	14.2	f	confirmed	nobleknight
+704	Nightstalker	alpha	STANDARD	27	80	3	90	8	1	/static/images/alpha/80.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2080.html	30.3	42	18.7	f	confirmed	nobleknight
+822	Amazon Mancatcher	ww	WEAK	16	22	1	90	0	1	/static/images/ww/22.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2022.html	33.1	51.1	15.2	f	confirmed	knightware
+325	Scorpem Gunner On Scorpion Mount	lancers	WEAK	43	85	3	180	8	1	/static/images/lancers/85.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2085.html	34	41.2	26.8	t	confirmed	nobleknight
+737	Crusher	alpha	STANDARD	18	113	4	90	0	1	/static/images/alpha/113.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/113.html	30.9	46.6	15.2	f	confirmed	nobleknight
+300	Huntsman	lancers	TOUGH	27	60	4	90	10	1	/static/images/lancers/60.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2060.html	19.8	26.7	13	f	confirmed	nobleknight
+259	Shield Maiden	lancers	WEAK	16	19	1	90	0	1	/static/images/lancers/19.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2019.html	13.6	20.3	6.8	f	confirmed	nobleknight
+260	Shield Maiden	lancers	STANDARD	18	20	2	90	0	1	/static/images/lancers/20.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2020.html	21.3	31.8	10.9	f	confirmed	nobleknight
+755	Deep Spawn	alpha	STANDARD	17	131	4	90	0	1	/static/images/alpha/131.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/131.html	23.5	35.5	11.5	f	confirmed	nobleknight
+756	Deep Spawn	alpha	TOUGH	19	132	5	90	0	1	/static/images/alpha/132.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/132.html	27.4	40.8	14	f	confirmed	nobleknight
+757	Ki Devil	alpha	WEAK	24	133	3	90	10	1	/static/images/alpha/133.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/133.html	29.4	41.8	17	f	confirmed	nobleknight
+758	Ki Devil	alpha	STANDARD	31	134	4	90	10	1	/static/images/alpha/134.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/134.html	36.9	49.8	23.9	f	confirmed	nobleknight
+759	Ki Devil	alpha	TOUGH	40	135	5	90	10	1	/static/images/alpha/135.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/135.html	44.1	55.9	32.3	f	confirmed	nobleknight
+760	Werewolf	alpha	WEAK	22	136	3	90	0	1	/static/images/alpha/136.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/136.html	52.8	77.9	27.6	f	confirmed	nobleknight
+412	Harrowblade Broor	lancers	PROMO	48	172	0	180	0	1	/static/images/lancers/172.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/172.html	46.5	55.6	37.4	t	confirmed	knightware
+228	Grizaphus	minions	PROMO	66	108	0	180	8	1	/static/images/minions/108.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/108.html	84.1	92.7	75.6	f	confirmed	knightware
+229	Black Dirge	minions	PROMO	35	109	0	90	0	1	/static/images/minions/109.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/109.html	36.4	47.5	25.3	f	confirmed	knightware
+823	Amazon Mancatcher	ww	STANDARD	19	23	2	90	0	1	/static/images/ww/23.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2023.html	36.7	55.1	18.3	f	confirmed	knightware
+824	Amazon Mancatcher	ww	TOUGH	24	24	3	90	0	1	/static/images/ww/24.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2024.html	38	54.6	21.4	f	confirmed	knightware
+826	Standard Bearer	ww	STANDARD	13	26	2	90	0	1	/static/images/ww/26.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2026.html	33.2	52.7	13.8	f	confirmed	knightware
+827	Standard Bearer	ww	TOUGH	15	27	3	90	0	1	/static/images/ww/27.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2027.html	39.3	61.3	17.3	f	confirmed	knightware
+197	Ironclad	minions	STANDARD	31	77	4	90	0	1	/static/images/minions/77.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2077.html	45.6	62.2	29	f	confirmed	knightware
+198	Ironclad	minions	TOUGH	35	78	5	90	0	1	/static/images/minions/78.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2078.html	56.3	75.1	37.5	f	confirmed	knightware
+218	Magestone Draconum	minions	UNIQUE	88	98	6	180	12	3	/static/images/minions/98.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2098.html	48.4	43.8	53	f	confirmed	knightware
+1002	Orc Tracker	up	Weak	22	28	1	90	6	1	/static/images/up/28.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2028.html	46	67.7	24.3	f	confirmed	knightware
+749	Skeleton	alpha	STANDARD	15	125	4	90	0	1	/static/images/alpha/125.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/125.html	27.5	42.5	12.4	f	confirmed	nobleknight
+750	Skeleton	alpha	TOUGH	20	126	5	90	0	1	/static/images/alpha/126.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/126.html	38.8	57.8	19.8	f	confirmed	nobleknight
+751	Shade	alpha	WEAK	12	127	3	90	0	1	/static/images/alpha/127.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/127.html	20	31.8	8.2	f	confirmed	nobleknight
+752	Shade	alpha	STANDARD	16	128	4	90	0	1	/static/images/alpha/128.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/128.html	33.4	51.5	15.3	f	confirmed	nobleknight
+753	Shade	alpha	TOUGH	20	129	5	90	0	1	/static/images/alpha/129.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/129.html	42	62.7	21.3	f	confirmed	nobleknight
+754	Deep Spawn	alpha	WEAK	14	130	3	90	0	1	/static/images/alpha/130.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/130.html	19.4	30.1	8.6	f	confirmed	nobleknight
+761	Werewolf	alpha	STANDARD	27	137	4	90	0	1	/static/images/alpha/137.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/137.html	61	86.8	35.2	f	confirmed	nobleknight
+828	Rivvenguard	ww	WEAK	16	28	1	90	0	1	/static/images/ww/28.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2028.html	29.4	45.1	13.6	f	confirmed	knightware
+829	Rivvenguard	ww	STANDARD	18	29	2	90	0	1	/static/images/ww/29.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2029.html	29.6	44.6	14.6	f	confirmed	knightware
+830	Rivvenguard	ww	TOUGH	19	30	3	90	0	1	/static/images/ww/30.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2030.html	32.9	49.3	16.5	f	confirmed	knightware
+763	Werebear	alpha	WEAK	34	139	3	90	0	1	/static/images/alpha/139.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/139.html	60.7	81.9	39.6	f	confirmed	nobleknight
+230	Sovalis	minions	PROMO	41	110	0	180	0	1	/static/images/minions/110.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/110.html	48.4	61.2	35.6	f	confirmed	knightware
+41	Medusa	mkd	STANDARD	24	41	4	180	0	1	/static/images/mkd/41.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2041.html	31.5	45	18.1	f	confirmed	knightware
+831	Berserker	ww	WEAK	28	31	1	90	0	1	/static/images/ww/31.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2031.html	31.3	43	19.6	f	confirmed	knightware
+832	Berserker	ww	STANDARD	34	32	2	90	0	1	/static/images/ww/32.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2032.html	32.3	42.2	22.5	f	confirmed	knightware
+835	Launcher	ww	STANDARD	25	35	2	90	12	1	/static/images/ww/35.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2035.html	26.9	37.7	16.1	f	confirmed	knightware
+836	Launcher	ww	TOUGH	31	36	3	90	12	1	/static/images/ww/36.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2036.html	33	44.3	21.7	f	confirmed	knightware
+837	Krugg Thug	ww	WEAK	23	37	1	90	0	1	/static/images/ww/37.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2037.html	50.3	73.5	27	f	confirmed	knightware
+838	Krugg Thug	ww	STANDARD	26	38	2	90	0	1	/static/images/ww/38.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2038.html	57.6	82.5	32.7	f	confirmed	knightware
+839	Krugg Thug	ww	TOUGH	28	39	3	90	0	1	/static/images/ww/39.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2039.html	60	84.6	35.3	f	confirmed	knightware
+199	Spine Sucker	minions	WEAK	36	79	3	90	4	1	/static/images/minions/79.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2079.html	49.1	64.6	33.6	f	confirmed	knightware
+648	Ranger	alpha	Tough	20	24	3	90	8	1	/static/images/alpha/24.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2024.html	37.7	56.2	19.3	f	confirmed	nobleknight
+36	Minotaur Warrior	mkd	TOUGH	49	36	4	90	0	1	/static/images/mkd/36.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2036.html	46	54.5	37.5	f	confirmed	knightware
+771	Elemental Priest	alpha	UNIQUE	68	147	6	90	10	1	/static/images/alpha/147.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/147.html	25.9	24.2	27.7	f	confirmed	nobleknight
+532	Fodder	siniste	WEAK	10	28	1	90	0	1	/static/images/siniste/28.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2028.html	15.3	24.8	5.8	f	confirmed	knightware
+772	Troll Chieftain	alpha	UNIQUE	73	148	6	90	6	1	/static/images/alpha/148.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/148.html	50.9	51.3	50.5	f	confirmed	nobleknight
+773	Necromancer	alpha	UNIQUE	60	149	6	90	0	1	/static/images/alpha/149.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/149.html	32.2	33.6	30.8	f	confirmed	nobleknight
+774	Order Of Vladd	alpha	UNIQUE	96	150	6	90	0	1	/static/images/alpha/150.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/150.html	55.2	48.5	61.9	f	confirmed	nobleknight
+775	Dwarven Jarl	alpha	UNIQUE	77	151	6	90	12	1	/static/images/alpha/151.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/151.html	49.5	48.4	50.6	f	confirmed	nobleknight
+442	Desert Ape	pyramid	Weak	19	28	1	90	0	1	/static/images/pyramid/28.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2028.html	31.8	47.6	16	f	confirmed	nobleknight
+840	Krugg Heaver	ww	WEAK	23	40	1	90	8	1	/static/images/ww/40.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2040.html	41.1	59.7	22.4	f	confirmed	knightware
+841	Krugg Heaver	ww	STANDARD	26	41	2	90	8	1	/static/images/ww/41.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2041.html	46	65.4	26.5	f	confirmed	knightware
+426	Stinging Skeleton	pyramid	Tough	18	12	3	90	10	1	/static/images/pyramid/12.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2012.html	26.2	39.4	13.1	f	confirmed	knightware
+427	Fire Salamander	pyramid	Weak	12	13	1	90	4	1	/static/images/pyramid/13.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2013.html	27	43.1	10.9	f	confirmed	knightware
+842	Krugg Heaver	ww	TOUGH	27	42	3	90	8	1	/static/images/ww/42.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2042.html	49.8	70.5	29.2	f	confirmed	knightware
+733	Slasher	alpha	WEAK	14	109	3	90	4	1	/static/images/alpha/109.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/109.html	21.7	33.9	9.6	f	confirmed	nobleknight
+766	Crypt Worm	alpha	WEAK	35	142	3	90	4	1	/static/images/alpha/142.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/142.html	53.4	71	35.7	f	confirmed	nobleknight
+767	Crypt Worm	alpha	STANDARD	38	143	4	90	4	1	/static/images/alpha/143.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/143.html	60.5	79.2	41.8	f	confirmed	nobleknight
+768	Crypt Worm	alpha	TOUGH	42	144	5	90	4	1	/static/images/alpha/144.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/144.html	65.9	84.1	47.8	f	confirmed	nobleknight
+254	Marsh Zombie	lancers	STANDARD	12	14	2	90	0	1	/static/images/lancers/14.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2014.html	19.6	31.2	8	f	confirmed	nobleknight
+843	Heart Seeker	ww	WEAK	25	43	1	90	6	1	/static/images/ww/43.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2043.html	24.8	34.6	15	f	confirmed	knightware
+844	Heart Seeker	ww	STANDARD	29	44	2	90	6	1	/static/images/ww/44.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2044.html	29.9	40.7	19.2	f	confirmed	knightware
+845	Heart Seeker	ww	TOUGH	33	45	3	90	6	1	/static/images/ww/45.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2045.html	28.3	36.8	19.7	f	confirmed	knightware
+846	Bond Maker	ww	WEAK	31	46	1	90	0	1	/static/images/ww/46.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2046.html	26.1	34.4	17.7	f	confirmed	knightware
+847	Bond Maker	ww	STANDARD	34	47	2	90	0	1	/static/images/ww/47.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2047.html	33.2	43.5	23	f	confirmed	knightware
+451	Ironblood Ettin	pyramid	Weak	30	37	3	180	0	1	/static/images/pyramid/37.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2037.html	38.5	52.6	24.4	f	confirmed	nobleknight
+452	Ironblood Ettin	pyramid	Standard	39	38	4	180	0	1	/static/images/pyramid/38.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2038.html	43.1	55	31.2	f	confirmed	nobleknight
+453	Ironblood Ettin	pyramid	Tough	45	39	5	180	0	1	/static/images/pyramid/39.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2039.html	47.7	58.5	37	f	confirmed	nobleknight
+460	Acid Ooze	pyramid	Weak	18	46	3	90	4	1	/static/images/pyramid/46.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2046.html	32.4	48.9	15.8	f	confirmed	nobleknight
+471	Sun Leopard	pyramid	Standard	43	59	4	90	4	1	/static/images/pyramid/59.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2059.html	44.8	55.5	34.1	f	confirmed	nobleknight
+849	Battle Queen	ww	WEAK	28	49	2	90	10	1	/static/images/ww/49.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2049.html	48.6	68.1	29	f	confirmed	knightware
+850	Battle Queen	ww	STANDARD	43	50	3	90	10	1	/static/images/ww/50.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2050.html	49.7	61.9	37.4	f	confirmed	knightware
+851	Battle Queen	ww	TOUGH	47	51	4	90	10	1	/static/images/ww/51.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2051.html	53	64.4	41.6	f	confirmed	knightware
+852	Wild Mountain Troll	ww	WEAK	33	52	2	90	10	1	/static/images/ww/52.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2052.html	36.2	48	24.4	f	confirmed	knightware
+853	Wild Mountain Troll	ww	STANDARD	38	53	3	90	12	1	/static/images/ww/53.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2053.html	38.4	49	27.8	f	confirmed	knightware
+854	Wild Mountain Troll	ww	TOUGH	53	54	4	90	12	2	/static/images/ww/54.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2054.html	38.7	43.8	33.7	f	confirmed	knightware
+855	Nightwitch	ww	WEAK	32	55	2	90	8	1	/static/images/ww/55.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2055.html	26	33.9	18	f	confirmed	knightware
+649	Zombie	alpha	Weak	11	25	1	90	0	1	/static/images/alpha/25.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2025.html	21.8	35.1	8.5	f	confirmed	nobleknight
+446	Temple Cat	pyramid	Standard	24	32	2	90	0	1	/static/images/pyramid/32.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2032.html	40.2	57.9	22.5	f	confirmed	nobleknight
+447	Temple Cat	pyramid	Tough	29	33	3	90	0	1	/static/images/pyramid/33.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2033.html	38.9	53.6	24.2	f	confirmed	nobleknight
+448	Skull Warder	pyramid	Weak	30	34	1	90	0	1	/static/images/pyramid/34.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2034.html	47.1	64.9	29.3	f	confirmed	nobleknight
+449	Skull Warder	pyramid	Standard	35	35	2	90	0	1	/static/images/pyramid/35.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2035.html	47.7	63.2	32.2	f	confirmed	nobleknight
+856	Nightwitch	ww	STANDARD	41	56	3	90	10	1	/static/images/ww/56.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2056.html	32.2	39.5	24.9	f	confirmed	knightware
+857	Nightwitch	ww	TOUGH	43	57	4	90	10	1	/static/images/ww/57.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2057.html	33.1	40	26.2	f	confirmed	knightware
+860	Dwarven Rotary Fuser	ww	TOUGH	38	60	4	90	10	2	/static/images/ww/60.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2060.html	35.3	44.8	25.9	f	confirmed	knightware
+865	Clurch Piper	ww	STANDARD	18	65	3	90	0	1	/static/images/ww/65.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2065.html	34.7	52.6	16.9	f	confirmed	knightware
+329	Soaring Gunner On Dragonfly Mount	lancers	STANDARD	44	89	4	180	10	1	/static/images/lancers/89.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2089.html	62.9	79	46.9	t	confirmed	nobleknight
+255	Marsh Zombie	lancers	TOUGH	15	15	3	90	0	1	/static/images/lancers/15.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2015.html	25.9	40.1	11.7	f	confirmed	nobleknight
+252	Centaur Archer	lancers	TOUGH	32	12	3	90	8	1	/static/images/lancers/12.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2012.html	21.1	27.1	15.2	f	confirmed	nobleknight
+247	Centaur Outrider	lancers	WEAK	17	7	1	90	0	1	/static/images/lancers/7.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%20%207.html	33	50.3	15.6	f	confirmed	\N
+390	Lightning Tallman	lancers	PROMO	25	150	0	90	6	3	/static/images/lancers/150.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/150.html	26	36.4	15.6	f	confirmed	knightware
+399	Scarabet	lancers	PROMO	53	159	0	180	10	1	/static/images/lancers/159.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/159.html	38.2	43.1	33.3	t	confirmed	knightware
+400	Abydor	lancers	PROMO	49	160	0	180	10	1	/static/images/lancers/160.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/160.html	66.2	80.4	52	t	confirmed	knightware
+401	Karnardria	lancers	PROMO	57	161	0	180	10	1	/static/images/lancers/161.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/161.html	31	33	29	t	confirmed	knightware
+402	Hierajet	lancers	PROMO	41	162	0	180	10	1	/static/images/lancers/162.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/162.html	58	74.1	41.9	t	confirmed	knightware
+866	Clurch Piper	ww	TOUGH	20	66	4	90	0	1	/static/images/ww/66.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2066.html	44.3	66.3	22.4	f	confirmed	knightware
+867	Shelled One	ww	WEAK	17	67	2	90	0	1	/static/images/ww/67.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2067.html	37.9	58	17.8	f	confirmed	knightware
+869	Shelled One	ww	TOUGH	25	69	4	90	0	1	/static/images/ww/69.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2069.html	50.8	73.1	28.5	f	confirmed	knightware
+870	Thorn Crawler	ww	WEAK	33	70	2	90	8	1	/static/images/ww/70.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2070.html	37.7	50.2	25.3	f	confirmed	knightware
+871	Thorn Crawler	ww	STANDARD	37	71	3	90	8	1	/static/images/ww/71.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2071.html	45.2	58.8	31.7	f	confirmed	knightware
+872	Thorn Crawler	ww	TOUGH	38	72	4	90	8	1	/static/images/ww/72.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2072.html	46.3	59.8	32.8	f	confirmed	knightware
+873	Tormented Soul	ww	WEAK	28	73	2	90	0	1	/static/images/ww/73.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2073.html	4.9	4.6	5.1	f	confirmed	knightware
+874	Tormented Soul	ww	STANDARD	29	74	3	90	0	1	/static/images/ww/74.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2074.html	5.2	5	5.4	f	confirmed	knightware
+876	Mind Thief	ww	WEAK	30	76	2	90	8	1	/static/images/ww/76.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2076.html	23.8	31.5	16.1	f	confirmed	knightware
+64	Rock Minion	mkd	UNIQUE	85	64	6	90	0	1	/static/images/mkd/64.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2064.html	50.1	46.5	53.7	f	confirmed	knightware
+415	Gnoll Robber	pyramid	Weak	9	1	1	90	0	1	/static/images/pyramid/1.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%20%201.html	22.2	36.6	7.9	f	confirmed	knightware
+1008	Shyft Piper	up	Weak	27	34	1	90	6	1	/static/images/up/34.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2034.html	26.5	36.4	16.6	f	confirmed	knightware
+1009	Shyft Piper	up	Standard	34	35	2	90	6	1	/static/images/up/35.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2035.html	32.6	42.6	22.6	f	confirmed	knightware
+1010	Shyft Piper	up	Tough	38	36	3	90	6	1	/static/images/up/36.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2036.html	31	38.8	23.1	f	confirmed	knightware
+1011	Prieskan Barbarian	up	Weak	31	37	2	270	0	1	/static/images/up/37.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2037.html	40.1	54.4	25.8	f	confirmed	knightware
+715	Dwarven Fuser	alpha	WEAK	21	91	2	90	10	1	/static/images/alpha/91.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2091.html	29.4	43	15.7	f	confirmed	nobleknight
+776	Amazon Queen	alpha	UNIQUE	77	152	6	180	12	1	/static/images/alpha/152.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/152.html	43.9	42.2	45.6	f	confirmed	nobleknight
+494	En-Zar	pyramid	Unique	79	82	6	180	8	1	/static/images/pyramid/82.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2082.html	33.1	29.8	36.5	f	confirmed	nobleknight
+502	Rurik The Blessed	pyramid	Unique	91	90	6	90	8	1	/static/images/pyramid/90.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2090.html	45.7	40.2	51.3	f	confirmed	nobleknight
+503	Morvana Stormbringer	pyramid	Unique	66	91	6	90	10	1	/static/images/pyramid/91.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2091.html	40.7	41.9	39.5	f	confirmed	nobleknight
+504	Lyra Fairhame	pyramid	Unique	71	92	6	90	0	1	/static/images/pyramid/92.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2092.html	53	54.4	51.6	f	confirmed	nobleknight
+344	Fell Banshee On Skeletal Fell Beast	lancers	STANDARD	42	104	4	180	8	1	/static/images/lancers/104.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/104.html	43.7	54.5	32.9	t	confirmed	nobleknight
+732	Temple Blademaster	alpha	TOUGH	36	108	5	90	0	1	/static/images/alpha/108.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/108.html	54	71.3	36.6	f	confirmed	nobleknight
+877	Mind Thief	ww	STANDARD	36	77	3	90	8	1	/static/images/ww/77.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2077.html	29.4	37.3	21.4	f	confirmed	knightware
+878	Mind Thief	ww	TOUGH	38	78	4	90	8	1	/static/images/ww/78.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2078.html	30.1	37.6	22.5	f	confirmed	knightware
+879	Soul Stealer	ww	WEAK	35	79	2	90	0	1	/static/images/ww/79.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2079.html	31.4	40.5	22.3	f	confirmed	knightware
+880	Soul Stealer	ww	STANDARD	44	80	3	90	0	1	/static/images/ww/80.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2080.html	38.6	47	30.3	f	confirmed	knightware
+881	Soul Stealer	ww	TOUGH	49	81	4	90	0	1	/static/images/ww/81.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2081.html	38	44.2	31.7	f	confirmed	knightware
+392	Grim Ivydown	lancers	PROMO	25	152	0	90	0	1	/static/images/lancers/152.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/152.html	46.3	66.5	26.2	f	confirmed	knightware
+157	Spirit Taker	minions	WEAK	18	37	2	90	0	1	/static/images/minions/37.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2037.html	19.4	28.8	10	f	confirmed	knightware
+190	Khamsin Peacekeeper	minions	WEAK	24	70	3	90	8	1	/static/images/minions/70.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2070.html	35.1	50.3	19.9	f	confirmed	knightware
+191	Khamsin Peacekeeper	minions	STANDARD	27	71	4	90	8	1	/static/images/minions/71.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2071.html	44	62	26	f	confirmed	knightware
+1041	Amotep Maiden	up	Weak	41	67	3	90	10	2	/static/images/up/67.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2067.html	28	33.8	22.1	f	confirmed	knightware
+1042	Amotep Maiden	up	Standard	53	68	4	90	10	2	/static/images/up/68.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2068.html	31.7	35	28.4	f	confirmed	knightware
+1043	Amotep Maiden	up	Tough	62	69	5	90	10	2	/static/images/up/69.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2069.html	31.9	32.6	31.1	f	confirmed	knightware
+1044	Tribow	up	Weak	50	70	3	90	12	3	/static/images/up/70.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2070.html	26.7	29.5	23.8	f	confirmed	knightware
+1045	Tribow	up	Standard	57	71	4	90	12	3	/static/images/up/71.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2071.html	30	31.8	28.3	f	confirmed	knightware
+1046	Tribow	up	Tough	65	72	5	90	12	3	/static/images/up/72.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2072.html	34.8	35.4	34.3	f	confirmed	knightware
+818	Rancid Bloodsucker	ww	TOUGH	37	18	3	180	0	1	/static/images/ww/18.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2018.html	40.7	52.5	28.8	f	confirmed	knightware
+819	Galeshi Dervish	ww	WEAK	23	19	1	90	6	1	/static/images/ww/19.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2019.html	27.4	39.3	15.6	f	confirmed	knightware
+882	Scalesworn Thrall	ww	WEAK	12	82	2	90	4	1	/static/images/ww/82.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2082.html	20.6	32.8	8.4	f	confirmed	knightware
+883	Scalesworn Thrall	ww	STANDARD	22	83	3	90	4	1	/static/images/ww/83.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2083.html	38.4	56.2	20.6	f	confirmed	knightware
+884	Scalesworn Thrall	ww	TOUGH	32	84	4	90	6	1	/static/images/ww/84.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2084.html	53.7	73.2	34.2	f	confirmed	knightware
+889	Sislith Bladesman On Sislith	ww	STANDARD	43	89	4	180	0	1	/static/images/ww/89.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2089.html	43	53.1	32.9	t	confirmed	knightware
+890	Sislith Bladesman On Sislith	ww	TOUGH	51	90	5	180	0	1	/static/images/ww/90.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2090.html	40.8	47.1	34.5	t	confirmed	knightware
+513	Warrior Sprite	siniste	TOUGH	27	9	3	90	6	1	/static/images/siniste/9.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%20%209.html	36.1	50.4	21.8	f	confirmed	knightware
+1047	Fuser Orc	up	Weak	46	73	3	90	8	1	/static/images/up/73.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2073.html	27.3	31.5	23.2	f	confirmed	knightware
+1048	Fuser Orc	up	Standard	55	74	4	90	10	1	/static/images/up/74.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2074.html	31.8	34.5	29.1	f	confirmed	knightware
+891	Unicorn Tracker On Unicorn	ww	WEAK	37	91	3	180	8	1	/static/images/ww/91.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2091.html	39.9	51.5	28.4	t	confirmed	knightware
+343	Fell Banshee On Skeletal Fell Beast	lancers	WEAK	40	103	3	180	8	1	/static/images/lancers/103.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/103.html	42.8	54.1	31.5	t	confirmed	nobleknight
+892	Unicorn Tracker On Unicorn	ww	STANDARD	45	92	4	180	8	1	/static/images/ww/92.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2092.html	37.6	45.2	30	t	confirmed	knightware
+413	Snagu	lancers	PROMO	49	173	0	180	8	1	/static/images/lancers/173.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/173.html	19.2	20.2	18.2	t	confirmed	knightware
+312	Tribal Brute	lancers	TOUGH	31	72	4	90	0	1	/static/images/lancers/72.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2072.html	42.7	58	27.3	f	confirmed	nobleknight
+894	Sislith Tracker On Sislith	ww	WEAK	43	94	3	180	8	1	/static/images/ww/94.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2094.html	41.2	50.7	31.6	t	confirmed	knightware
+895	Sislith Tracker On Sislith	ww	STANDARD	47	95	4	180	8	1	/static/images/ww/95.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2095.html	38.4	45.5	31.3	t	confirmed	knightware
+897	Galeshi Cavalryman On Steam Horse	ww	WEAK	44	97	3	180	6	1	/static/images/ww/97.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2097.html	39.9	48.6	31.2	t	confirmed	knightware
+898	Galeshi Cavalryman On Steam Horse	ww	STANDARD	49	98	4	180	6	1	/static/images/ww/98.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2098.html	39	45.5	32.4	t	confirmed	knightware
+899	Galeshi Cavalryman On Steam Horse	ww	TOUGH	57	99	5	180	6	1	/static/images/ww/99.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2099.html	42.2	46.7	37.7	t	confirmed	knightware
+900	Galeshi Ram Charger On Steam Ram	ww	WEAK	42	100	3	180	6	1	/static/images/ww/100.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/100.html	42.8	53.3	32.3	t	confirmed	knightware
+901	Galeshi Ram Charger On Steam Ram	ww	STANDARD	47	101	4	180	6	1	/static/images/ww/101.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/101.html	42.4	50.7	34.1	t	confirmed	knightware
+902	Galeshi Ram Charger On Steam Ram	ww	TOUGH	48	102	5	180	6	1	/static/images/ww/102.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/102.html	45	53.7	36.4	t	confirmed	knightware
+903	Dwarven Mounted Fuser On Steam Horse	ww	WEAK	41	103	3	180	10	1	/static/images/ww/103.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/103.html	39	48.6	29.4	t	confirmed	knightware
+904	Dwarven Mounted Fuser On Steam Horse	ww	STANDARD	47	104	4	180	10	1	/static/images/ww/104.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/104.html	36.7	43.3	30.1	t	confirmed	knightware
+905	Dwarven Mounted Fuser On Steam Horse	ww	TOUGH	50	105	5	180	10	1	/static/images/ww/105.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/105.html	41	47.8	34.3	t	confirmed	knightware
+906	Dwarven Ram On Steam Ram	ww	WEAK	39	106	3	180	10	1	/static/images/ww/106.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/106.html	42.9	54.7	31.1	t	confirmed	knightware
+907	Dwarven Ram On Steam Ram	ww	STANDARD	45	107	4	180	10	1	/static/images/ww/107.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/107.html	40.6	49.2	32.1	t	confirmed	knightware
+908	Dwarven Ram On Steam Ram	ww	TOUGH	53	108	5	180	10	1	/static/images/ww/108.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/108.html	42.8	48.9	36.7	t	confirmed	knightware
+909	Horned Hatchetkrugg On Horned Drake	ww	WEAK	35	109	3	180	0	1	/static/images/ww/109.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/109.html	57.7	77.1	38.3	t	confirmed	knightware
+910	Horned Hatchetkrugg On Horned Drake	ww	STANDARD	42	110	4	180	0	1	/static/images/ww/110.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/110.html	61.8	78.6	45	t	confirmed	knightware
+911	Horned Hatchetkrugg On Horned Drake	ww	TOUGH	44	111	5	180	0	1	/static/images/ww/111.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/111.html	60.9	76.2	45.5	t	confirmed	knightware
+912	War Hatchetkrugg On War Yak	ww	WEAK	36	112	3	180	0	1	/static/images/ww/112.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/112.html	60.6	80.5	40.7	t	confirmed	knightware
+913	War Hatchetkrugg On War Yak	ww	STANDARD	39	113	4	180	0	1	/static/images/ww/113.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/113.html	69.2	90.3	48	t	confirmed	knightware
+914	War Hatchetkrugg On War Yak	ww	TOUGH	40	114	5	180	0	1	/static/images/ww/114.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/114.html	68.9	89.4	48.5	t	confirmed	knightware
+915	Horned Impaler On Horned Drake	ww	WEAK	41	115	3	180	10	1	/static/images/ww/115.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/115.html	48.5	61.3	35.7	t	confirmed	knightware
+917	Horned Impaler On Horned Drake	ww	TOUGH	49	117	5	180	10	1	/static/images/ww/117.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/117.html	52	62.3	41.8	t	confirmed	knightware
+918	War Impaler On War Yak	ww	WEAK	40	118	3	180	10	1	/static/images/ww/118.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/118.html	49.9	63.7	36.1	t	confirmed	knightware
+919	War Impaler On War Yak	ww	STANDARD	43	119	4	180	10	1	/static/images/ww/119.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/119.html	56	70.3	41.6	t	confirmed	knightware
+921	Serpent Sniper On Land Serpent	ww	WEAK	52	121	3	180	6	1	/static/images/ww/121.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/121.html	36.4	41.3	31.6	t	confirmed	knightware
+942	Mortis Draconum	ww	UNIQUE	78	142	6	90	0	1	/static/images/ww/142.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/142.html	64.8	64.9	64.6	f	confirmed	knightware
+514	Woodland Sniper	siniste	WEAK	13	10	1	90	10	1	/static/images/siniste/10.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2010.html	24.2	38.2	10.2	f	confirmed	knightware
+515	Woodland Sniper	siniste	STANDARD	20	11	2	90	12	1	/static/images/siniste/11.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2011.html	30.3	44.8	15.7	f	confirmed	knightware
+647	Ranger	alpha	Standard	18	23	2	90	8	1	/static/images/alpha/23.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2023.html	34.8	52.7	16.9	f	confirmed	nobleknight
+727	Liege Knight	alpha	WEAK	21	103	3	90	0	1	/static/images/alpha/103.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/103.html	33.6	49.5	17.8	f	confirmed	nobleknight
+382	Arcane Draconum	lancers	UNIQUE	202	142	6	90	14	1	/static/images/lancers/142.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/142.html	44.3	19.3	69.3	f	confirmed	nobleknight
+516	Woodland Sniper	siniste	TOUGH	24	12	3	90	12	1	/static/images/siniste/12.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2012.html	35.3	50.6	20	f	confirmed	knightware
+1018	Elven Falconer	up	Standard	42	44	3	90	10	2	/static/images/up/44.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2044.html	25.3	30	20.7	f	confirmed	knightware
+922	Serpent Sniper On Land Serpent	ww	STANDARD	63	122	4	180	6	1	/static/images/ww/122.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/122.html	39.7	41.7	37.8	t	confirmed	knightware
+924	Swooping Sniper On Flying Horse	ww	WEAK	33	124	3	180	6	1	/static/images/ww/124.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/124.html	43.6	58.4	28.8	t	confirmed	knightware
+926	Swooping Sniper On Flying Horse	ww	TOUGH	43	126	5	180	6	1	/static/images/ww/126.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/126.html	49.5	61.7	37.3	t	confirmed	knightware
+927	Serpent Invader On Land Serpent	ww	WEAK	49	127	3	180	0	1	/static/images/ww/127.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/127.html	40	46.8	33.2	t	confirmed	knightware
+928	Serpent Invader On Land Serpent	ww	STANDARD	57	128	4	180	0	1	/static/images/ww/128.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/128.html	44.4	49.4	39.4	t	confirmed	knightware
+929	Serpent Invader On Land Serpent	ww	TOUGH	62	129	5	180	0	1	/static/images/ww/129.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/129.html	44.6	47.9	41.4	t	confirmed	knightware
+930	Swooping Invader On Flying Horse	ww	WEAK	36	130	3	180	0	1	/static/images/ww/130.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/130.html	43.6	57	30.2	t	confirmed	knightware
+931	Swooping Invader On Flying Horse	ww	STANDARD	46	131	4	180	0	1	/static/images/ww/131.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/131.html	49.5	60.4	38.7	t	confirmed	knightware
+932	Swooping Invader On Flying Horse	ww	TOUGH	55	132	5	180	0	1	/static/images/ww/132.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/132.html	51.7	59.2	44.2	t	confirmed	knightware
+933	Emerald Glade Mystery On Unicorn	ww	UNIQUE	68	133	6	180	8	1	/static/images/ww/133.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/133.html	29.7	28.6	30.9	t	confirmed	knightware
+934	Thunderdoom Troll On Sislith	ww	UNIQUE	90	134	6	180	0	1	/static/images/ww/134.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/134.html	57.3	52.5	62.1	t	confirmed	knightware
+935	Golden Orb Myrmidon On Steam Horse	ww	UNIQUE	86	135	6	180	0	1	/static/images/ww/135.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/135.html	47.6	43.5	51.6	t	confirmed	knightware
+936	Mountain King On Steam Ram	ww	UNIQUE	108	136	6	180	12	1	/static/images/ww/136.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/136.html	55.2	45.1	65.4	t	confirmed	knightware
+937	Orc Captain On Cave Runner	ww	UNIQUE	148	137	6	180	0	1	/static/images/ww/137.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/137.html	48.9	30.6	67.2	t	confirmed	knightware
+938	Half-Troll Behemoth On Ankhar	ww	UNIQUE	120	138	6	180	8	1	/static/images/ww/138.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/138.html	56.4	43	69.7	t	confirmed	knightware
+939	Krugg Seer	ww	UNIQUE	45	139	6	90	8	1	/static/images/ww/139.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/139.html	47.9	58.7	37.1	f	confirmed	knightware
+940	Shyft Fiend	ww	UNIQUE	73	140	6	90	10	2	/static/images/ww/140.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/140.html	53.3	54	52.6	f	confirmed	knightware
+941	Shyft Matriarch	ww	UNIQUE	119	141	6	90	12	1	/static/images/ww/141.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/141.html	44.7	32.5	56.8	f	confirmed	knightware
+943	Construct Of Koranub	ww	PROMO	50	143	0	90	12	1	/static/images/ww/143.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/143.html	55	65.6	44.4	f	confirmed	knightware
+944	Koranub	ww	PROMO	41	144	0	90	8	1	/static/images/ww/144.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/144.html	42.6	53.4	31.8	f	confirmed	knightware
+945	Thornhusk	ww	PROMO	44	145	0	180	4	1	/static/images/ww/145.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/145.html	36.4	44	28.8	f	confirmed	knightware
+946	Arial Frostfall	ww	PROMO	37	146	0	90	12	1	/static/images/ww/146.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/146.html	29.3	36.9	21.7	f	confirmed	knightware
+947	Rottooth (Zombie)	ww	PROMO	27	147	0	90	0	1	/static/images/ww/147.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/147.html	38	53.2	22.8	f	confirmed	knightware
+948	Skoth Plaguebringer	ww	PROMO	37	148	0	180	0	1	/static/images/ww/148.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/148.html	35.6	45.5	25.6	f	confirmed	knightware
+517	Gibbering Ghoul	siniste	WEAK	16	13	1	90	0	1	/static/images/siniste/13.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2013.html	23.8	36.4	11.2	f	confirmed	knightware
+518	Gibbering Ghoul	siniste	STANDARD	20	14	2	90	0	1	/static/images/siniste/14.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2014.html	25.6	37.7	13.6	f	confirmed	knightware
+278	Goblin Grenadier	lancers	STANDARD	25	38	2	90	6	1	/static/images/lancers/38.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2038.html	6.3	7.2	5.4	f	confirmed	nobleknight
+315	Bone Grinder	lancers	TOUGH	21	75	4	90	0	1	/static/images/lancers/75.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2075.html	32.7	48.1	17.4	f	confirmed	nobleknight
+316	Barber-Surgeon	lancers	WEAK	14	76	2	90	0	1	/static/images/lancers/76.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2076.html	18.8	29.2	8.4	f	confirmed	nobleknight
+747	Imp	alpha	TOUGH	8	123	5	90	0	1	/static/images/alpha/123.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/123.html	18.6	31	6.2	f	confirmed	nobleknight
+299	Huntsman	lancers	STANDARD	26	59	3	90	10	1	/static/images/lancers/59.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2059.html	18.4	24.9	12	f	confirmed	nobleknight
+1083	Demiphant	alpha	UNIQUE	89	159	6	90	14	2	/static/images/alpha/159.jpeg	http://www.knight-ware.com/cmg/mageknight/unlimit/159.html	50.1	45.3	54.9	f	confirmed	nobleknight
+519	Gibbering Ghoul	siniste	TOUGH	24	15	3	90	0	1	/static/images/siniste/15.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2015.html	34.6	49.5	19.6	f	confirmed	knightware
+520	Throttle Worms	siniste	WEAK	22	16	1	270	0	1	/static/images/siniste/16.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2016.html	5.8	7	4.6	f	confirmed	knightware
+521	Throttle Worms	siniste	STANDARD	27	17	2	270	0	1	/static/images/siniste/17.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2017.html	11.9	15.1	8.7	f	confirmed	knightware
+595	Thunder Golem	siniste	UNIQUE	94	91	6	90	14	1	/static/images/siniste/91.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2091.html	65.2	59.3	71.1	f	confirmed	knightware
+596	Centaur Champion	siniste	UNIQUE	59	92	6	90	0	1	/static/images/siniste/92.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2092.html	57	64	50.1	f	confirmed	knightware
+597	Necropolis Judge	siniste	UNIQUE	87	93	6	90	10	2	/static/images/siniste/93.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2093.html	47	42.6	51.4	f	confirmed	knightware
+598	Dwarven Stomper	siniste	UNIQUE	94	94	6	270	12	1	/static/images/siniste/94.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2094.html	54.9	48.7	61	f	confirmed	knightware
+599	Mummy	siniste	UNIQUE	77	95	6	90	0	1	/static/images/siniste/95.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2095.html	60.7	60.8	60.6	f	confirmed	knightware
+600	Solonavi Avenger	siniste	UNIQUE	86	96	6	180	0	1	/static/images/siniste/96.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2096.html	71.4	68.8	74	f	confirmed	knightware
+601	Solonavi Destroyer	siniste	UNIQUE	90	97	6	180	12	1	/static/images/siniste/97.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2097.html	57.7	52.9	62.5	f	confirmed	knightware
+602	Solonavi Striker	siniste	UNIQUE	112	98	6	180	14	1	/static/images/siniste/98.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2098.html	61.3	49.7	72.8	f	confirmed	knightware
+949	Ashek Sandslayer	ww	PROMO	45	149	0	180	6	1	/static/images/ww/149.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/149.html	35.9	43	28.8	f	confirmed	knightware
+950	Helkate Hookjaw	ww	PROMO	31	150	0	90	0	1	/static/images/ww/150.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/150.html	43.2	58.9	27.6	f	confirmed	knightware
+951	Ashell The Driven	ww	PROMO	24	151	0	90	0	1	/static/images/ww/151.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/151.html	46.3	66.9	25.6	f	confirmed	knightware
+953	Krech Dartcatcher	ww	PROMO	51	153	0	90	0	1	/static/images/ww/153.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/153.html	36.9	42.2	31.6	f	confirmed	knightware
+954	Snurga Longstrike	ww	PROMO	31	154	0	90	12	1	/static/images/ww/154.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/154.html	35.5	47.8	23.1	f	confirmed	knightware
+955	Dargrum	ww	PROMO	34	155	0	90	0	1	/static/images/ww/155.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/155.html	60.8	82.1	39.6	f	confirmed	knightware
+956	Muloch	ww	PROMO	39	156	0	90	8	1	/static/images/ww/156.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/156.html	42.7	54.5	31	f	confirmed	knightware
+957	Methefesokoi	ww	PROMO	35	157	0	90	6	1	/static/images/ww/157.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/157.html	33.9	43.9	23.8	f	confirmed	knightware
+958	Hambulandroika	ww	PROMO	41	158	0	90	0	1	/static/images/ww/158.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/158.html	43.4	54.5	32.3	f	confirmed	knightware
+603	Solonavi Tormentor	siniste	UNIQUE	121	99	6	180	0	1	/static/images/siniste/99.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2099.html	61.9	47.8	75.9	f	confirmed	knightware
+604	Solonavi Creator	siniste	UNIQUE	178	100	6	180	14	1	/static/images/siniste/100.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/100.html	71.1	42.2	100	f	confirmed	knightware
+605	Lord Andreus	siniste	PROMO	77	101	0	90	10	1	/static/images/siniste/101.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/101.html	58.3	58.1	58.5	f	confirmed	knightware
+606	Searle Of Congers	siniste	PROMO	90	102	0	90	0	1	/static/images/siniste/102.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/102.html	40	34.5	45.5	f	confirmed	knightware
+607	Ribhan Crag	siniste	PROMO	93	103	0	90	0	1	/static/images/siniste/103.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/103.html	56.5	50.7	62.3	f	confirmed	knightware
+608	Rax Coldstone	siniste	PROMO	97	104	0	90	0	1	/static/images/siniste/104.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/104.html	61.6	54.6	68.6	f	confirmed	knightware
+609	Duncan The Red	siniste	PROMO	93	105	0	180	0	1	/static/images/siniste/105.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/105.html	56.6	50.8	62.4	f	confirmed	knightware
+612	Gronther	siniste	PROMO	55	108	0	90	0	1	/static/images/siniste/108.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/108.html	63	73.2	52.8	f	confirmed	knightware
+625	Utem Crossbowman	alpha	Weak	10	1	1	90	8	1	/static/images/alpha/1.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%20%201.html	18.5	30.1	6.9	f	confirmed	\N
+708	Screeching Terror	alpha	TOUGH	35	84	4	90	8	1	/static/images/alpha/84.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2084.html	43	56.7	29.4	f	confirmed	nobleknight
+323	Whelp	lancers	STANDARD	23	83	3	90	0	1	/static/images/lancers/83.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2083.html	40.9	59.4	22.3	f	confirmed	nobleknight
+324	Whelp	lancers	TOUGH	28	84	4	90	0	1	/static/images/lancers/84.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2084.html	47.6	66.7	28.5	f	confirmed	nobleknight
+798	Snow	alpha	PROMO	19	174	0	90	10	1	/static/images/alpha/174.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/174.html	35.8	53.7	17.8	f	confirmed	knightware
+613	Pickett	siniste	PROMO	44	109	0	90	8	1	/static/images/siniste/109.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/109.html	50.8	63	38.6	f	confirmed	knightware
+618	Chofni	siniste	PROMO	43	114	0	90	10	1	/static/images/siniste/114.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/114.html	40.2	49.4	31	f	confirmed	knightware
+619	Foster Gray	siniste	PROMO	63	115	0	90	10	3	/static/images/siniste/115.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/115.html	38.4	40.2	36.7	f	confirmed	knightware
+620	Razi (Zombie)	siniste	PROMO	14	116	0	90	12	1	/static/images/siniste/116.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/116.html	1.2	1.1	1.3	f	confirmed	knightware
+959	Haan Redwood	ww	PROMO	73	159	0	180	0	1	/static/images/ww/159.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/159.html	39.5	38.5	40.6	t	confirmed	knightware
+960	Thaniel Sollar	ww	PROMO	64	160	0	180	10	1	/static/images/ww/160.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/160.html	42	44.1	39.9	t	confirmed	knightware
+961	Aycorn Trueshot	ww	PROMO	64	161	0	180	12	1	/static/images/ww/161.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/161.html	36.2	37.2	35.2	t	confirmed	knightware
+962	Roleric Stormborn	ww	PROMO	59	162	0	180	10	1	/static/images/ww/162.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/162.html	37.3	40	34.5	t	confirmed	knightware
+963	Kahlan	ww	PROMO	60	163	0	180	8	1	/static/images/ww/163.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/163.html	35.2	37.2	33.2	t	confirmed	knightware
+964	Haagor Dunebreaker	ww	PROMO	54	164	0	180	8	1	/static/images/ww/164.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/164.html	44.5	50.7	38.4	t	confirmed	knightware
+965	Ironshod Ako Bron	ww	PROMO	71	165	0	180	10	1	/static/images/ww/165.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/165.html	36.3	35.4	37.2	t	confirmed	knightware
+966	Sig Eightfingers	ww	PROMO	53	166	0	180	10	1	/static/images/ww/166.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/166.html	49.6	57.4	41.7	t	confirmed	knightware
+967	Booshac	ww	PROMO	52	167	0	180	0	1	/static/images/ww/167.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/167.html	55.8	65.6	45.9	t	confirmed	knightware
+968	Wandering Mochooch	ww	PROMO	43	168	0	180	0	1	/static/images/ww/168.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/168.html	70.6	89.7	51.5	t	confirmed	knightware
+969	Zechkin The Molog	ww	PROMO	65	169	0	180	10	1	/static/images/ww/169.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/169.html	43.3	45.2	41.3	t	confirmed	knightware
+122	Xandressan Sailor	minions	STANDARD	18	2	2	90	0	1	/static/images/minions/2.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%20%202.html	28.5	42.9	14.1	f	confirmed	knightware
+123	Xandressan Sailor	minions	TOUGH	22	3	3	90	0	1	/static/images/minions/3.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%20%203.html	33.7	49.2	18.3	f	confirmed	knightware
+124	Submersible Golem	minions	WEAK	26	4	1	90	8	1	/static/images/minions/4.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%20%204.html	27.9	38.9	17	f	confirmed	knightware
+952	Yoloria The Devoted	ww	PROMO	32	152	0	90	0	1	/static/images/ww/152.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/152.html	40.2	54.1	26.3	f	confirmed	knightware
+533	Fodder	siniste	STANDARD	14	29	2	90	0	1	/static/images/siniste/29.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2029.html	26.9	42.1	11.7	f	confirmed	knightware
+536	Impaling Golem	siniste	STANDARD	53	32	3	90	10	2	/static/images/siniste/32.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2032.html	50.3	58.3	42.3	f	confirmed	knightware
+537	Impaling Golem	siniste	TOUGH	59	33	4	90	10	2	/static/images/siniste/33.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2033.html	52.3	58.3	46.4	f	confirmed	knightware
+538	Magestone Lord	siniste	WEAK	23	34	2	90	10	1	/static/images/siniste/34.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2034.html	28.7	41.2	16.2	f	confirmed	knightware
+1003	Orc Tracker	up	Standard	28	29	2	90	6	1	/static/images/up/29.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2029.html	45.4	63.6	27.3	f	confirmed	knightware
+628	Utem Guardsman	alpha	Weak	11	4	1	90	0	1	/static/images/alpha/4.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%20%204.html	24.2	39	9.4	f	confirmed	nobleknight
+629	Utem Guardsman	alpha	Standard	13	5	2	90	0	1	/static/images/alpha/5.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%20%205.html	28.4	45	11.9	f	confirmed	nobleknight
+630	Utem Guardsman	alpha	Tough	14	6	3	90	0	1	/static/images/alpha/6.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%20%206.html	31.4	49.3	13.5	f	confirmed	nobleknight
+631	Brass Golem	alpha	Weak	18	7	1	90	0	1	/static/images/alpha/7.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%20%207.html	34.9	52.8	17	f	confirmed	nobleknight
+633	Brass Golem	alpha	Tough	23	9	3	90	0	1	/static/images/alpha/9.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%20%209.html	38	55.2	20.9	f	confirmed	nobleknight
+634	Demi-Magus	alpha	Weak	22	10	1	90	10	1	/static/images/alpha/10.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2010.html	15.7	22	9.5	f	confirmed	nobleknight
+635	Demi-Magus	alpha	Standard	25	11	2	90	10	1	/static/images/alpha/11.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2011.html	16.2	21.8	10.5	f	confirmed	nobleknight
+797	Fickett Townley	alpha	PROMO	13	173	0	90	8	1	/static/images/alpha/173.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/173.html	25	39.5	10.5	f	confirmed	manual
+720	Steam Golem	alpha	TOUGH	69	96	4	90	10	1	/static/images/alpha/96.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2096.html	50.9	52.7	49.1	f	confirmed	nobleknight
+722	Noble Archer	alpha	STANDARD	17	98	4	90	12	2	/static/images/alpha/98.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2098.html	20.7	31.1	10.2	f	confirmed	nobleknight
+273	Longbow Archer	lancers	TOUGH	22	33	3	90	14	1	/static/images/lancers/33.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2033.html	24.2	34.7	13.6	f	confirmed	nobleknight
+245	Iron Lung	lancers	STANDARD	13	5	2	90	0	1	/static/images/lancers/5.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%20%205.html	21.1	33.2	9	f	confirmed	nobleknight
+242	Whirling Golem	lancers	STANDARD	21	2	2	180	0	1	/static/images/lancers/2.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%20%202.html	31.6	46.4	16.8	f	confirmed	knightware
+243	Whirling Golem	lancers	TOUGH	24	3	3	180	0	1	/static/images/lancers/3.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%20%203.html	36.4	52.3	20.6	f	confirmed	knightware
+1004	Orc Tracker	up	Tough	31	30	3	90	6	1	/static/images/up/30.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2030.html	49.9	68.3	31.4	f	confirmed	knightware
+1005	Orc Sentry	up	Weak	25	31	1	90	0	1	/static/images/up/31.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2031.html	38.3	54.6	22	f	confirmed	knightware
+1006	Orc Sentry	up	Standard	31	32	2	90	0	1	/static/images/up/32.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2032.html	43.3	58.9	27.6	f	confirmed	knightware
+1007	Orc Sentry	up	Tough	38	33	3	90	0	1	/static/images/up/33.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2033.html	49.4	64	34.8	f	confirmed	knightware
+1012	Prieskan Barbarian	up	Standard	35	38	3	270	0	1	/static/images/up/38.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2038.html	49.1	65.2	33.1	f	confirmed	knightware
+1013	Prieskan Barbarian	up	Tough	39	39	4	270	0	1	/static/images/up/39.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2039.html	47.4	60.8	34	f	confirmed	knightware
+1014	Amazon Priestess	up	Weak	30	40	2	90	0	1	/static/images/up/40.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2040.html	34.7	47.1	22.3	f	confirmed	knightware
+414	Nuren The Tooth	lancers	PROMO	38	174	0	180	8	1	/static/images/lancers/174.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/174.html	27.1	33.6	20.6	t	confirmed	knightware
+28	Demolishing Ape	mkd	WEAK	20	28	2	90	4	1	/static/images/mkd/28.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2028.html	31.1	46	16.1	f	confirmed	knightware
+131	Crystal Protector	minions	STANDARD	15	11	2	90	0	1	/static/images/minions/11.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2011.html	9.3	13.8	4.8	f	confirmed	knightware
+132	Crystal Protector	minions	TOUGH	17	12	3	90	0	1	/static/images/minions/12.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2012.html	15.2	22.5	7.8	f	confirmed	knightware
+133	Darkwing Zombie	minions	WEAK	17	13	1	90	0	1	/static/images/minions/13.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2013.html	28.5	43.3	13.6	f	confirmed	knightware
+134	Darkwing Zombie	minions	STANDARD	21	14	2	90	0	1	/static/images/minions/14.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2014.html	31.8	46.7	16.9	f	confirmed	knightware
+135	Darkwing Zombie	minions	TOUGH	24	15	3	90	0	1	/static/images/minions/15.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2015.html	39.6	57	22.2	f	confirmed	knightware
+246	Iron Lung	lancers	TOUGH	15	6	3	90	0	1	/static/images/lancers/6.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%20%206.html	24.8	38.3	11.2	f	confirmed	nobleknight
+378	Martyr On Light Warhorse	lancers	UNIQUE	74	138	6	180	8	1	/static/images/lancers/138.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/138.html	38.8	37.3	40.2	t	confirmed	nobleknight
+136	Mindsifter	minions	WEAK	24	16	1	90	10	1	/static/images/minions/16.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2016.html	33.9	48.6	19.3	f	confirmed	knightware
+26	Potbellied Gremlin	mkd	STANDARD	19	26	3	90	0	1	/static/images/mkd/26.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2026.html	18.4	27	9.9	f	confirmed	knightware
+66	Thanatos Reaper	mkd	UNIQUE	99	66	6	180	0	1	/static/images/mkd/66.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2066.html	59.6	52	67.2	f	confirmed	knightware
+67	Revenant Priest	mkd	UNIQUE	93	67	6	90	12	1	/static/images/mkd/67.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2067.html	46	40	52.1	f	confirmed	knightware
+68	Gate Lord	mkd	UNIQUE	130	68	6	180	0	1	/static/images/mkd/68.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2068.html	68.6	51.4	85.8	f	confirmed	knightware
+69	Daren Brakensword	mkd	UNIQUE	63	69	6	90	0	1	/static/images/mkd/69.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2069.html	59.4	65.1	53.8	f	confirmed	knightware
+550	Nightfiend	siniste	WEAK	39	46	2	90	0	1	/static/images/siniste/46.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2046.html	42.6	54.3	30.9	f	confirmed	knightware
+551	Nightfiend	siniste	STANDARD	50	47	3	90	0	1	/static/images/siniste/47.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2047.html	49.6	58.7	40.5	f	confirmed	knightware
+581	Detonating Zombie	siniste	STANDARD	21	77	4	90	6	1	/static/images/siniste/77.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2077.html	6.7	8.5	4.9	f	confirmed	knightware
+590	Tomb Horror	siniste	STANDARD	37	86	4	90	0	1	/static/images/siniste/86.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2086.html	27.4	34.3	20.5	f	confirmed	knightware
+591	Tomb Horror	siniste	TOUGH	38	87	5	90	0	1	/static/images/siniste/87.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2087.html	32.2	40.5	23.8	f	confirmed	knightware
+592	Trog	siniste	WEAK	26	88	3	90	4	1	/static/images/siniste/88.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2088.html	27.5	38.3	16.8	f	confirmed	knightware
+459	Tridrax	pyramid	Tough	35	45	5	180	0	1	/static/images/pyramid/45.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2045.html	48.4	64.2	32.7	f	confirmed	nobleknight
+764	Werebear	alpha	STANDARD	40	140	4	90	0	1	/static/images/alpha/140.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/140.html	63.6	82.2	45	f	confirmed	nobleknight
+593	Trog	siniste	STANDARD	29	89	4	90	4	1	/static/images/siniste/89.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2089.html	32.6	44.5	20.7	f	confirmed	knightware
+594	Trog	siniste	TOUGH	35	90	5	90	4	1	/static/images/siniste/90.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2090.html	42.7	56.2	29.2	f	confirmed	knightware
+807	Tanglewood Spirit	ww	WEAK	14	7	1	180	0	1	/static/images/ww/7.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%20%207.html	17.1	26.4	7.7	f	confirmed	knightware
+858	Dwarven Rotary Fuser	ww	WEAK	29	58	2	90	10	2	/static/images/ww/58.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2058.html	28.2	38.2	18.2	f	confirmed	knightware
+859	Dwarven Rotary Fuser	ww	STANDARD	35	59	3	90	10	2	/static/images/ww/59.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2059.html	32.7	42.3	23.1	f	confirmed	knightware
+241	Whirling Golem	lancers	WEAK	19	1	1	180	0	1	/static/images/lancers/1.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%20%201.html	26.7	39.7	13.7	f	confirmed	knightware
+386	Laurell	lancers	PROMO	34	146	0	90	10	1	/static/images/lancers/146.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/146.html	25.3	32.4	18.3	f	confirmed	knightware
+388	Rendark	lancers	PROMO	32	148	0	90	0	1	/static/images/lancers/148.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/148.html	45.6	61.7	29.4	f	confirmed	knightware
+721	Noble Archer	alpha	WEAK	13	97	3	90	12	2	/static/images/alpha/97.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2097.html	14.5	22.6	6.4	f	confirmed	nobleknight
+725	Royal Pikeman	alpha	STANDARD	16	101	4	90	0	1	/static/images/alpha/101.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/101.html	35.3	54.5	16.1	f	confirmed	nobleknight
+379	High Elf General	lancers	UNIQUE	60	139	6	90	0	1	/static/images/lancers/139.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/139.html	60.1	67.3	53	f	confirmed	nobleknight
+380	Taskmaster	lancers	UNIQUE	32	140	6	90	0	1	/static/images/lancers/140.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/140.html	32.8	43.7	22	f	confirmed	nobleknight
+381	Lich	lancers	UNIQUE	93	141	6	180	12	1	/static/images/lancers/141.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/141.html	42.5	36.3	48.6	f	confirmed	nobleknight
+790	Rowan	alpha	PROMO	33	166	0	90	6	1	/static/images/alpha/166.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/166.html	20.4	25.8	15	f	confirmed	knightware
+792	Oakes	alpha	PROMO	23	168	0	90	8	1	/static/images/alpha/168.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/168.html	43.2	62.9	23.5	f	confirmed	knightware
+18	Gargoyle	mkd	TOUGH	19	18	3	90	0	1	/static/images/mkd/18.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2018.html	52	78.7	25.3	f	confirmed	knightware
+486	Seeker Contri	pyramid	Unique	70	74	6	90	8	1	/static/images/pyramid/74.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2074.html	51.6	53.2	50	f	confirmed	knightware
+652	Nightblade	alpha	Weak	12	28	1	90	0	1	/static/images/alpha/28.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2028.html	28.1	44.9	11.3	f	confirmed	nobleknight
+653	Nightblade	alpha	Standard	14	29	2	90	0	1	/static/images/alpha/29.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2029.html	34.2	53.8	14.7	f	confirmed	nobleknight
+662	Khamsin Freelancer	alpha	Standard	10	38	2	90	6	1	/static/images/alpha/38.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2038.html	19.2	31.3	7.2	f	confirmed	nobleknight
+663	Khamsin Freelancer	alpha	Tough	11	39	3	90	6	1	/static/images/alpha/39.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2039.html	22	35.4	8.6	f	confirmed	nobleknight
+454	Gorgon	pyramid	Weak	20	40	3	180	4	1	/static/images/pyramid/40.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2040.html	20.8	30.4	11.3	f	confirmed	nobleknight
+781	Magna Draconum	alpha	UNIQUE	68	157	6	90	0	1	/static/images/alpha/157.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/157.html	55.2	58	52.3	f	confirmed	nobleknight
+783	Mystic Draconum	alpha	UNIQUE	80	159	6	90	10	1	/static/images/alpha/159.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/159.html	38.9	35.9	42	f	confirmed	nobleknight
+784	Hierophant	alpha	UNIQUE	145	160	6	180	14	2	/static/images/alpha/160.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/160.html	63.7	43.5	84	f	confirmed	nobleknight
+762	Werewolf	alpha	TOUGH	30	138	5	90	0	1	/static/images/alpha/138.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/138.html	64.4	89.8	39.1	f	confirmed	nobleknight
+257	Lurker	lancers	STANDARD	18	17	2	90	0	1	/static/images/lancers/17.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2017.html	33.8	51.2	16.5	f	confirmed	nobleknight
+266	Squire	lancers	STANDARD	15	26	2	90	0	1	/static/images/lancers/26.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2026.html	21.3	32.8	9.8	f	confirmed	nobleknight
+267	Squire	lancers	TOUGH	18	27	3	90	0	1	/static/images/lancers/27.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2027.html	22.3	33.3	11.3	f	confirmed	nobleknight
+269	Elf-At-Arms	lancers	STANDARD	18	29	2	90	0	1	/static/images/lancers/29.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2029.html	44.8	68.3	21.4	f	confirmed	nobleknight
+270	Elf-At-Arms	lancers	TOUGH	19	30	3	90	0	1	/static/images/lancers/30.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2030.html	47.2	71.4	23.1	f	confirmed	nobleknight
+248	Centaur Outrider	lancers	STANDARD	20	8	2	90	0	1	/static/images/lancers/8.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%20%208.html	38.1	56.8	19.4	f	confirmed	nobleknight
+249	Centaur Outrider	lancers	TOUGH	21	9	3	90	0	1	/static/images/lancers/9.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%20%209.html	39.9	59.1	20.8	f	confirmed	nobleknight
+250	Centaur Archer	lancers	WEAK	25	10	1	90	8	1	/static/images/lancers/10.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2010.html	17.4	23.7	11.1	f	confirmed	nobleknight
+251	Centaur Archer	lancers	STANDARD	30	11	2	90	8	1	/static/images/lancers/11.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2011.html	20	26.1	14	f	confirmed	nobleknight
+253	Marsh Zombie	lancers	WEAK	10	13	1	90	0	1	/static/images/lancers/13.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2013.html	11.8	19.1	4.5	f	confirmed	nobleknight
+256	Lurker	lancers	WEAK	14	16	1	90	0	1	/static/images/lancers/16.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2016.html	25.3	39.5	11	f	confirmed	\N
+485	Seeker Azruk	pyramid	Unique	85	73	6	180	0	1	/static/images/pyramid/73.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2073.html	50.7	47.1	54.2	f	confirmed	knightware
+505	Scouting Automaton	siniste	WEAK	15	1	1	90	0	1	/static/images/siniste/1.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%20%201.html	37.4	58.3	16.5	f	confirmed	knightware
+506	Scouting Automaton	siniste	STANDARD	24	2	2	90	0	1	/static/images/siniste/2.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%20%202.html	46	66.6	25.4	f	confirmed	knightware
+507	Scouting Automaton	siniste	TOUGH	28	3	3	90	0	1	/static/images/siniste/3.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%20%203.html	54.6	76.9	32.3	f	confirmed	knightware
+508	Fighting Automaton	siniste	WEAK	18	4	1	90	0	1	/static/images/siniste/4.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%20%204.html	41.6	63.2	20	f	confirmed	knightware
+664	Khamsin Fuser	alpha	Weak	13	40	1	90	10	1	/static/images/alpha/40.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2040.html	18.7	29.4	8	f	confirmed	nobleknight
+333	Scorpem Crossbowman On Scorpion Mount	lancers	TOUGH	39	93	5	180	10	1	/static/images/lancers/93.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2093.html	35.5	44.6	26.3	t	confirmed	nobleknight
+335	Soaring Crossbowman On Dragonfly Mount	lancers	STANDARD	34	95	4	180	10	1	/static/images/lancers/95.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2095.html	60.2	81.2	39.2	t	confirmed	nobleknight
+456	Gorgon	pyramid	Tough	33	42	5	180	4	1	/static/images/pyramid/42.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2042.html	20.4	25.7	15	f	confirmed	nobleknight
+461	Acid Ooze	pyramid	Standard	23	47	4	90	4	1	/static/images/pyramid/47.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2047.html	37.2	53.9	20.5	f	confirmed	nobleknight
+462	Rattletail	pyramid	Weak	25	49	3	90	0	1	/static/images/pyramid/49.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2049.html	45.6	65.4	25.8	f	confirmed	nobleknight
+443	Desert Ape	pyramid	Standard	24	29	2	90	0	1	/static/images/pyramid/29.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2029.html	41	59.1	22.9	f	confirmed	nobleknight
+444	Desert Ape	pyramid	Tough	28	30	3	90	0	1	/static/images/pyramid/30.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2030.html	45.1	63.1	27.1	f	confirmed	nobleknight
+298	Huntsman	lancers	WEAK	24	58	2	90	10	1	/static/images/lancers/58.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2058.html	12.6	16.8	8.4	f	confirmed	nobleknight
+440	Squalid Gremlin	pyramid	Standard	16	26	2	90	0	1	/static/images/pyramid/26.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2026.html	19.3	29.2	9.3	f	confirmed	nobleknight
+793	Goltusep	alpha	PROMO	15	169	0	90	0	1	/static/images/alpha/169.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/169.html	35.5	55.3	15.7	f	confirmed	manual
+627	Utem Crossbowman	alpha	Tough	12	3	3	90	10	1	/static/images/alpha/3.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%20%203.html	24.6	39.3	10	f	confirmed	\N
+651	Zombie	alpha	Tough	14	27	3	90	0	1	/static/images/alpha/27.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2027.html	29.9	46.9	12.9	f	confirmed	nobleknight
+656	Grave Robber	alpha	Standard	16	32	2	90	0	1	/static/images/alpha/32.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2032.html	10.4	15.3	5.5	f	confirmed	nobleknight
+657	Grave Robber	alpha	Tough	19	33	3	90	0	1	/static/images/alpha/33.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2033.html	14.5	20.9	8.1	f	confirmed	nobleknight
+658	Feral Bloodsucker	alpha	Weak	26	34	1	90	0	1	/static/images/alpha/34.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2034.html	36.6	51.6	21.6	f	confirmed	nobleknight
+659	Feral Bloodsucker	alpha	Standard	31	35	2	90	0	1	/static/images/alpha/35.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2035.html	43.2	58.9	27.6	f	confirmed	nobleknight
+660	Feral Bloodsucker	alpha	Tough	33	36	3	90	0	1	/static/images/alpha/36.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2036.html	47.1	63.3	30.8	f	confirmed	nobleknight
+661	Khamsin Freelancer	alpha	Weak	9	37	1	90	6	1	/static/images/alpha/37.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2037.html	14.4	23.6	5.1	f	confirmed	nobleknight
+1075	Dwarven Hammerskald	alpha	UNIQUE	97	151	6	180	0	1	/static/images/alpha/151.jpeg	http://www.knight-ware.com/cmg/mageknight/unlimit/151.html	61	54	68	f	confirmed	nobleknight
+276	Deepwood Sentinel	lancers	TOUGH	19	36	3	90	0	1	/static/images/lancers/36.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2036.html	36	54.1	18	f	confirmed	nobleknight
+280	Goblin Cannibal	lancers	WEAK	10	40	1	90	0	1	/static/images/lancers/40.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2040.html	17.4	28.3	6.5	f	confirmed	nobleknight
+282	Goblin Cannibal	lancers	TOUGH	13	42	3	90	0	1	/static/images/lancers/42.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2042.html	18.2	28.5	7.8	f	confirmed	nobleknight
+287	Goblin Volunteer	lancers	STANDARD	6	47	2	90	0	1	/static/images/lancers/47.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2047.html	18.2	31	5.4	f	confirmed	nobleknight
+292	Centaur Lieutenant	lancers	WEAK	33	52	2	90	0	1	/static/images/lancers/52.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2052.html	31.6	41.6	21.7	f	confirmed	nobleknight
+319	Specter	lancers	WEAK	16	79	2	90	4	1	/static/images/lancers/79.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2079.html	35.9	55.3	16.4	f	confirmed	nobleknight
+321	Specter	lancers	TOUGH	23	81	4	90	4	1	/static/images/lancers/81.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2081.html	46.7	68.2	25.2	f	confirmed	nobleknight
+272	Longbow Archer	lancers	STANDARD	19	32	2	90	14	1	/static/images/lancers/32.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2032.html	20.4	30.1	10.8	f	confirmed	nobleknight
+296	Flesh Golem	lancers	STANDARD	25	56	3	90	0	1	/static/images/lancers/56.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2056.html	30.4	42.9	17.9	f	confirmed	nobleknight
+632	Brass Golem	alpha	Standard	21	8	2	90	0	1	/static/images/alpha/8.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%20%208.html	36.7	54.1	19.3	f	confirmed	knightware
+794	Kerraii	alpha	PROMO	19	170	0	90	0	1	/static/images/alpha/170.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/170.html	42.3	63.8	20.8	f	confirmed	manual
+384	Jolum The Fish	lancers	PROMO	19	144	0	90	0	1	/static/images/lancers/144.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/144.html	29.4	43.9	14.9	f	confirmed	knightware
+387	Slurshem The Zombie	lancers	PROMO	21	147	0	90	0	1	/static/images/lancers/147.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/147.html	31.5	46.2	16.8	f	confirmed	knightware
+142	Khamsin Sniper	minions	WEAK	17	22	1	90	14	1	/static/images/minions/22.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2022.html	13.4	19.7	7	f	confirmed	knightware
+143	Khamsin Sniper	minions	STANDARD	21	23	2	90	14	1	/static/images/minions/23.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2023.html	19.1	27.4	10.8	f	confirmed	knightware
+149	Phooka	minions	STANDARD	25	29	2	90	8	1	/static/images/minions/29.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2029.html	19.1	26.2	12	f	confirmed	knightware
+779	Wraith	alpha	UNIQUE	61	155	6	90	8	1	/static/images/alpha/155.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/155.html	61.5	68.4	54.5	f	confirmed	nobleknight
+466	Vine Golem	pyramid	Standard	30	53	4	270	0	1	/static/images/pyramid/53.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2053.html	42.4	58.1	26.6	f	confirmed	nobleknight
+703	Nightstalker	alpha	WEAK	22	79	2	90	6	1	/static/images/alpha/79.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2079.html	25.6	36.9	14.3	f	confirmed	nobleknight
+705	Nightstalker	alpha	TOUGH	30	81	4	90	10	1	/static/images/alpha/81.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2081.html	32.4	43.9	21	f	confirmed	nobleknight
+498	Ember	pyramid	Unique	60	86	6	90	12	1	/static/images/pyramid/86.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2086.html	48.1	52.8	43.4	f	confirmed	nobleknight
+548	Death Merchant	siniste	STANDARD	41	44	3	90	0	1	/static/images/siniste/44.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2044.html	43.3	54.4	32.2	f	confirmed	knightware
+584	Golem Mechanic	siniste	STANDARD	30	80	4	90	0	1	/static/images/siniste/80.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2080.html	23.2	30.6	15.8	f	confirmed	knightware
+665	Khamsin Fuser	alpha	Standard	15	41	2	90	10	1	/static/images/alpha/41.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2041.html	25.1	38.8	11.4	f	confirmed	nobleknight
+610	Sir Mishler	siniste	PROMO	77	106	0	90	0	1	/static/images/siniste/106.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/106.html	66.8	67.5	66	f	confirmed	knightware
+666	Khamsin Fuser	alpha	Tough	16	42	3	90	10	1	/static/images/alpha/42.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2042.html	28.5	43.8	13.2	f	confirmed	nobleknight
+667	Leech Medic	alpha	Weak	11	43	1	90	0	1	/static/images/alpha/43.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2043.html	13.1	20.9	5.3	f	confirmed	nobleknight
+473	Guardian Sphinx	pyramid	Unique	79	61	6	90	10	1	/static/images/pyramid/61.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2061.html	56.7	55.6	57.8	f	confirmed	knightware
+987	Whelp Monk	up	Weak	23	13	1	90	0	1	/static/images/up/13.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2013.html	29.1	41.8	16.4	f	confirmed	knightware
+1027	Half-Troll Gorger	up	Standard	53	53	3	90	0	1	/static/images/up/53.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2053.html	55.7	65.1	46.4	f	confirmed	knightware
+1070	Spiritcatcher	up	Unique	64	96	6	90	6	1	/static/images/up/96.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2096.html	44.3	46.8	41.8	f	confirmed	knightware
+455	Gorgon	pyramid	Standard	25	41	4	180	4	1	/static/images/pyramid/41.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2041.html	23.1	32.1	14.1	f	confirmed	nobleknight
+467	Vine Golem	pyramid	Tough	35	54	5	270	0	1	/static/images/pyramid/54.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2054.html	45	59.4	30.6	f	confirmed	nobleknight
+470	Sun Leopard	pyramid	Weak	35	58	3	90	4	1	/static/images/pyramid/58.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2058.html	39.7	52	27.3	f	confirmed	nobleknight
+670	Dwarven Berserker	alpha	Weak	19	46	1	90	0	1	/static/images/alpha/46.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2046.html	33.4	50	16.8	f	confirmed	nobleknight
+671	Dwarven Berserker	alpha	Standard	22	47	2	90	0	1	/static/images/alpha/47.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2047.html	37.9	55.5	20.3	f	confirmed	nobleknight
+672	Dwarven Berserker	alpha	Tough	27	48	3	90	0	1	/static/images/alpha/48.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2048.html	36.3	50.7	21.9	f	confirmed	nobleknight
+445	Temple Cat	pyramid	Weak	17	31	1	90	0	1	/static/images/pyramid/31.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2031.html	31.9	48.7	15.2	f	confirmed	nobleknight
+1074	Order Of Uhlrik	alpha	UNIQUE	88	150	6	90	0	1	/static/images/alpha/150.jpeg	http://www.knight-ware.com/cmg/mageknight/unlimit/150.html	53.4	49	57.7	f	confirmed	nobleknight
+138	Mindsifter	minions	TOUGH	34	18	3	90	10	1	/static/images/minions/18.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2018.html	46.3	61.7	30.9	f	confirmed	knightware
+139	Dwarven Thunder Gunner	minions	WEAK	22	19	1	90	8	4	/static/images/minions/19.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2019.html	14.4	19.9	8.8	f	confirmed	knightware
+141	Dwarven Thunder Gunner	minions	TOUGH	32	21	3	90	8	4	/static/images/minions/21.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2021.html	20.8	26.6	15	f	confirmed	knightware
+145	Wereraven	minions	WEAK	22	25	1	90	10	1	/static/images/minions/25.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2025.html	32.7	47.6	17.8	f	confirmed	knightware
+291	Technomancer	lancers	TOUGH	29	51	4	180	8	1	/static/images/lancers/51.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2051.html	26.9	36.4	17.5	f	confirmed	nobleknight
+472	Sun Leopard	pyramid	Tough	54	60	5	90	4	1	/static/images/pyramid/60.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2060.html	48.3	55.4	41.2	f	confirmed	nobleknight
+493	Amir	pyramid	Unique	82	81	6	270	0	1	/static/images/pyramid/81.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2081.html	53.4	51	55.8	f	confirmed	nobleknight
+769	Magus	alpha	UNIQUE	68	145	6	180	12	2	/static/images/alpha/145.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/145.html	38.4	38.6	38.2	f	confirmed	nobleknight
+450	Skull Warder	pyramid	Tough	39	36	3	90	0	1	/static/images/pyramid/36.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2036.html	49.2	63.3	35.2	f	confirmed	nobleknight
+495	Khoura	pyramid	Unique	73	83	6	90	8	1	/static/images/pyramid/83.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2083.html	54.7	55.6	53.8	f	confirmed	nobleknight
+496	Hazna	pyramid	Unique	65	84	6	90	4	1	/static/images/pyramid/84.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2084.html	51.2	54.6	47.8	f	confirmed	nobleknight
+500	Phreggs	pyramid	Unique	82	88	6	90	12	1	/static/images/pyramid/88.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2088.html	40.3	36.9	43.7	f	confirmed	nobleknight
+439	Squalid Gremlin	pyramid	Weak	12	25	1	90	0	1	/static/images/pyramid/25.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2025.html	11.8	18.5	5	f	confirmed	nobleknight
+1072	Troll Knight	alpha	UNIQUE	101	148	6	90	0	1	/static/images/alpha/148.jpeg	http://www.knight-ware.com/cmg/mageknight/unlimit/148.html	58.2	50	66.5	f	confirmed	manual
+1071	Emerald Warder	alpha	UNIQUE	68	147	6	90	10	1	/static/images/alpha/147.jpeg	http://www.knight-ware.com/cmg/mageknight/unlimit/147.html	47.4	49	45.7	f	confirmed	manual
+1073	Zombie Baron	alpha	UNIQUE	82	149	6	90	10	1	/static/images/alpha/149.jpeg	http://www.knight-ware.com/cmg/mageknight/unlimit/149.html	52.8	50.4	55.3	f	confirmed	manual
+1069	Seeress Kess	up	Unique	67	95	6	90	8	2	/static/images/up/95.jpeg	http://www.knight-ware.com/cmg/mageknight/uprisin/%2095.html	44.5	46	43	f	confirmed	manual
+146	Wereraven	minions	STANDARD	26	26	2	90	10	1	/static/images/minions/26.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2026.html	38.8	54.9	22.7	f	confirmed	knightware
+147	Wereraven	minions	TOUGH	27	27	3	90	10	1	/static/images/minions/27.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2027.html	42	59	24.9	f	confirmed	knightware
+777	Paladin Prince	alpha	UNIQUE	71	153	6	90	0	1	/static/images/alpha/153.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/153.html	46.6	47.2	46.1	f	confirmed	nobleknight
+385	Woodroot	lancers	PROMO	26	145	0	90	6	1	/static/images/lancers/145.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/145.html	37	52.2	21.8	f	confirmed	knightware
+16	Gargoyle	mkd	WEAK	14	16	1	90	0	1	/static/images/mkd/16.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2016.html	42.3	66.7	18	f	confirmed	knightware
+59	Weresabertooth	mkd	STANDARD	50	59	4	90	0	1	/static/images/mkd/59.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2059.html	56.1	67	45.2	f	confirmed	knightware
+60	Weresabertooth	mkd	TOUGH	60	60	5	90	0	1	/static/images/mkd/60.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2060.html	58.9	65.8	52	f	confirmed	knightware
+61	Wind Minion	mkd	UNIQUE	85	61	6	90	10	1	/static/images/mkd/61.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2061.html	59.7	56.7	62.6	f	confirmed	knightware
+62	Flame Minion	mkd	UNIQUE	85	62	6	90	10	1	/static/images/mkd/62.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2062.html	54	50.7	57.4	f	confirmed	knightware
+63	Water Minion	mkd	UNIQUE	85	63	6	90	8	1	/static/images/mkd/63.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2063.html	60.8	57.9	63.7	f	confirmed	knightware
+650	Zombie	alpha	Standard	12	26	2	90	0	1	/static/images/alpha/26.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2026.html	25.8	41.2	10.4	f	confirmed	nobleknight
+285	Goblin Archer	lancers	TOUGH	16	45	3	90	8	1	/static/images/lancers/45.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2045.html	15.6	23.6	7.7	f	confirmed	nobleknight
+71	Oracle Matteo	mkd	UNIQUE	61	71	6	90	8	1	/static/images/mkd/71.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2071.html	48.8	53.3	44.4	f	confirmed	knightware
+72	Arman Gessep	mkd	UNIQUE	65	72	6	90	8	1	/static/images/mkd/72.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2072.html	50.6	53.8	47.3	f	confirmed	knightware
+431	Skulk	pyramid	Standard	25	17	2	90	0	1	/static/images/pyramid/17.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2017.html	36.8	52.3	21.2	f	confirmed	knightware
+436	Ram Warrior	pyramid	Weak	12	22	1	90	0	1	/static/images/pyramid/22.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2022.html	11.8	18.5	5	f	confirmed	knightware
+482	Jadreen	pyramid	Unique	70	70	6	90	8	1	/static/images/pyramid/70.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2070.html	45.2	45.8	44.6	f	confirmed	knightware
+483	Ravenbane	pyramid	Unique	64	71	6	90	8	1	/static/images/pyramid/71.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2071.html	43.6	46	41.3	f	confirmed	knightware
+484	Delara	pyramid	Unique	69	72	6	90	8	1	/static/images/pyramid/72.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2072.html	42.7	43.3	42.1	f	confirmed	knightware
+328	Soaring Gunner On Dragonfly Mount	lancers	WEAK	40	88	3	180	10	1	/static/images/lancers/88.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2088.html	58.6	75.5	41.8	t	confirmed	nobleknight
+258	Lurker	lancers	TOUGH	21	18	3	90	0	1	/static/images/lancers/18.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2018.html	36.6	54	19.2	f	confirmed	\N
+638	Woodland Scout	alpha	Standard	12	14	2	90	6	1	/static/images/alpha/14.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2014.html	7.5	11.5	3.4	f	confirmed	knightware
+200	Spine Sucker	minions	STANDARD	40	80	4	90	4	1	/static/images/minions/80.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2080.html	51.4	65.7	37	f	confirmed	knightware
+540	Magestone Lord	siniste	TOUGH	34	36	4	90	10	1	/static/images/siniste/36.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2036.html	42.2	56	28.4	f	confirmed	knightware
+654	Nightblade	alpha	Tough	16	30	3	90	0	1	/static/images/alpha/30.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2030.html	36.9	56.9	16.8	f	confirmed	nobleknight
+655	Grave Robber	alpha	Weak	14	31	1	90	0	1	/static/images/alpha/31.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2031.html	5.8	8.4	3.1	f	confirmed	nobleknight
+463	Rattletail	pyramid	Standard	28	50	4	90	0	1	/static/images/pyramid/50.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2050.html	50.6	71.1	30.2	f	confirmed	nobleknight
+464	Rattletail	pyramid	Tough	31	51	5	90	0	1	/static/images/pyramid/51.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2051.html	58.5	80.6	36.4	f	confirmed	nobleknight
+465	Vine Golem	pyramid	Weak	25	52	3	270	0	1	/static/images/pyramid/52.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2052.html	39.2	55.9	22.5	f	confirmed	nobleknight
+317	Barber-Surgeon	lancers	STANDARD	17	77	3	90	0	1	/static/images/lancers/77.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2077.html	25.6	38.8	12.4	f	confirmed	nobleknight
+268	Elf-At-Arms	lancers	WEAK	15	28	1	90	0	1	/static/images/lancers/28.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2028.html	35.2	54.8	15.6	f	confirmed	nobleknight
+297	Flesh Golem	lancers	TOUGH	28	57	4	90	0	1	/static/images/lancers/57.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2057.html	39.3	54.6	23.9	f	confirmed	nobleknight
+265	Squire	lancers	WEAK	12	25	1	90	0	1	/static/images/lancers/25.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2025.html	17.6	28	7.3	f	confirmed	\N
+304	Faith Healer	lancers	WEAK	16	64	2	90	0	1	/static/images/lancers/64.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2064.html	25.8	39.4	12.1	f	confirmed	\N
+825	Standard Bearer	ww	WEAK	11	25	1	90	0	1	/static/images/ww/25.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2025.html	27.2	43.9	10.5	f	confirmed	knightware
+833	Berserker	ww	TOUGH	36	33	3	90	0	1	/static/images/ww/33.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2033.html	36.7	47.4	25.9	f	confirmed	knightware
+643	Crystal Bladesman	alpha	Weak	15	19	1	90	0	1	/static/images/alpha/19.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2019.html	27.8	43.1	12.5	f	confirmed	nobleknight
+644	Crystal Bladesman	alpha	Standard	16	20	2	90	0	1	/static/images/alpha/20.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2020.html	32.9	50.7	15.1	f	confirmed	nobleknight
+645	Crystal Bladesman	alpha	Tough	17	21	3	90	0	1	/static/images/alpha/21.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2021.html	37.6	57.6	17.7	f	confirmed	nobleknight
+646	Ranger	alpha	Weak	15	22	1	90	8	1	/static/images/alpha/22.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2022.html	28.4	44.1	12.8	f	confirmed	nobleknight
+1076	Amazon Huntress	alpha	UNIQUE	73	152	6	90	12	1	/static/images/alpha/152.jpeg	http://www.knight-ware.com/cmg/mageknight/unlimit/152.html	55.5	56.4	54.5	f	confirmed	nobleknight
+1078	Summoner	alpha	UNIQUE	76	154	6	90	12	1	/static/images/alpha/154.jpeg	http://www.knight-ware.com/cmg/mageknight/unlimit/154.html	53.8	53.5	54.1	f	confirmed	nobleknight
+1079	Pyre Spirit	alpha	UNIQUE	87	155	6	180	0	1	/static/images/alpha/155.jpeg	http://www.knight-ware.com/cmg/mageknight/unlimit/155.html	54.7	50.7	58.6	f	confirmed	nobleknight
+1080	Whelp Master	alpha	UNIQUE	40	156	6	90	6	1	/static/images/alpha/156.jpeg	http://www.knight-ware.com/cmg/mageknight/unlimit/156.html	54.9	70.4	39.3	f	confirmed	nobleknight
+277	Goblin Grenadier	lancers	WEAK	24	37	1	90	6	1	/static/images/lancers/37.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2037.html	4.5	4.8	4.3	f	confirmed	nobleknight
+279	Goblin Grenadier	lancers	TOUGH	26	39	3	90	6	1	/static/images/lancers/39.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2039.html	10.9	13.9	8	f	confirmed	nobleknight
+283	Goblin Archer	lancers	WEAK	13	43	1	90	8	1	/static/images/lancers/43.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2043.html	9.7	14.9	4.5	f	confirmed	nobleknight
+284	Goblin Archer	lancers	STANDARD	14	44	2	90	8	1	/static/images/lancers/44.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2044.html	15.1	23.3	6.9	f	confirmed	nobleknight
+1081	Bladesmith Draconum	alpha	UNIQUE	58	157	6	90	6	1	/static/images/alpha/157.jpeg	http://www.knight-ware.com/cmg/mageknight/unlimit/157.html	52.9	59.4	46.4	f	confirmed	nobleknight
+1077	Temple Lord	alpha	UNIQUE	68	153	6	90	0	1	/static/images/alpha/153.jpeg	http://www.knight-ware.com/cmg/mageknight/unlimit/153.html	51.8	54.2	49.5	f	confirmed	manual
+1082	Eldritch Draconum	alpha	UNIQUE	93	158	6	180	10	1	/static/images/alpha/158.jpeg	http://www.knight-ware.com/cmg/mageknight/unlimit/158.html	51.9	46	57.8	f	confirmed	manual
+1084	Regal Draconum	alpha	UNIQUE	174	160	6	180	14	4	/static/images/alpha/160.jpeg	http://www.knight-ware.com/cmg/mageknight/unlimit/160.html	52.6	29.1	76	f	confirmed	manual
+539	Magestone Lord	siniste	STANDARD	30	35	3	90	10	1	/static/images/siniste/35.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2035.html	35.4	48.1	22.7	f	confirmed	knightware
+286	Goblin Volunteer	lancers	WEAK	5	46	1	90	0	1	/static/images/lancers/46.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2046.html	10.5	18.2	2.7	f	confirmed	nobleknight
+288	Goblin Volunteer	lancers	TOUGH	7	48	3	90	0	1	/static/images/lancers/48.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2048.html	19.2	32.4	6.1	f	confirmed	nobleknight
+688	Troll Brawler	alpha	WEAK	27	64	2	90	0	1	/static/images/alpha/64.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2064.html	33.6	46.8	20.4	f	confirmed	nobleknight
+307	Shieldwall Knight	lancers	WEAK	18	67	2	90	0	1	/static/images/lancers/67.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2067.html	36.7	55.7	17.8	f	confirmed	nobleknight
+308	Shieldwall Knight	lancers	STANDARD	20	68	3	90	0	1	/static/images/lancers/68.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2068.html	40.7	60.8	20.7	f	confirmed	nobleknight
+309	Shieldwall Knight	lancers	TOUGH	24	69	4	90	0	1	/static/images/lancers/69.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2069.html	42.1	60.7	23.5	f	confirmed	nobleknight
+318	Barber-Surgeon	lancers	TOUGH	19	78	4	90	0	1	/static/images/lancers/78.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2078.html	26.9	40	13.7	f	confirmed	nobleknight
+320	Specter	lancers	STANDARD	21	80	3	90	4	1	/static/images/lancers/80.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2080.html	41	60.7	21.3	f	confirmed	nobleknight
+745	Imp	alpha	WEAK	5	121	3	90	0	1	/static/images/alpha/121.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/121.html	3	5.6	0.5	f	confirmed	nobleknight
+301	Elven Zealot	lancers	WEAK	27	61	2	90	0	1	/static/images/lancers/61.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2061.html	25.7	35.3	16.2	f	confirmed	nobleknight
+302	Elven Zealot	lancers	STANDARD	31	62	3	90	0	1	/static/images/lancers/62.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2062.html	32.4	43.4	21.4	f	confirmed	nobleknight
+303	Elven Zealot	lancers	TOUGH	33	63	4	90	0	1	/static/images/lancers/63.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2063.html	35.4	46.9	23.9	f	confirmed	nobleknight
+305	Faith Healer	lancers	STANDARD	20	65	3	90	0	1	/static/images/lancers/65.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2065.html	32.2	47.8	16.7	f	confirmed	nobleknight
+306	Faith Healer	lancers	TOUGH	22	66	4	90	0	1	/static/images/lancers/66.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2066.html	35.2	51.4	19	f	confirmed	nobleknight
+293	Centaur Lieutenant	lancers	STANDARD	36	53	3	90	0	1	/static/images/lancers/53.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2053.html	36.8	47.7	26	f	confirmed	nobleknight
+294	Centaur Lieutenant	lancers	TOUGH	37	54	4	90	0	1	/static/images/lancers/54.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2054.html	39.1	50.3	27.8	f	confirmed	nobleknight
+295	Flesh Golem	lancers	WEAK	20	55	2	90	0	1	/static/images/lancers/55.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2055.html	27.8	41	14.6	f	confirmed	nobleknight
+169	Stalking Skeleton	minions	WEAK	21	49	2	90	0	1	/static/images/minions/49.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2049.html	22.4	32.4	12.4	f	confirmed	knightware
+170	Stalking Skeleton	minions	STANDARD	23	50	3	90	0	1	/static/images/minions/50.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2050.html	32.7	47.2	18.2	f	confirmed	knightware
+171	Stalking Skeleton	minions	TOUGH	27	51	4	90	0	1	/static/images/minions/51.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2051.html	38	53.3	22.8	f	confirmed	knightware
+172	Chimeric Worm	minions	WEAK	52	52	2	180	8	1	/static/images/minions/52.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2052.html	62	73.5	50.6	f	confirmed	knightware
+173	Chimeric Worm	minions	STANDARD	55	53	3	180	8	1	/static/images/minions/53.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2053.html	65.9	76.8	55	f	confirmed	knightware
+174	Chimeric Worm	minions	TOUGH	60	54	4	180	8	1	/static/images/minions/54.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2054.html	75.4	85.7	65.1	f	confirmed	knightware
+175	Shadow	minions	WEAK	32	55	2	90	0	1	/static/images/minions/55.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2055.html	38.6	51.9	25.4	f	confirmed	knightware
+176	Shadow	minions	STANDARD	36	56	3	90	0	1	/static/images/minions/56.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2056.html	40.5	52.7	28.3	f	confirmed	knightware
+177	Shadow	minions	TOUGH	41	57	4	90	0	1	/static/images/minions/57.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2057.html	50.2	63.7	36.8	f	confirmed	knightware
+178	Solonavi Drone	minions	WEAK	24	58	2	180	0	1	/static/images/minions/58.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2058.html	39.3	56.5	22	f	confirmed	knightware
+179	Solonavi Drone	minions	STANDARD	34	59	3	180	0	1	/static/images/minions/59.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2059.html	48.8	65.2	32.4	f	confirmed	knightware
+180	Solonavi Drone	minions	TOUGH	44	60	4	180	0	1	/static/images/minions/60.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2060.html	55.8	69.6	42	f	confirmed	knightware
+181	Xandressan Captain	minions	WEAK	23	61	3	90	8	1	/static/images/minions/61.jpeg	http://www.knight-ware.com/cmg/mageknight/minions/%2061.html	35.5	51.4	19.6	f	confirmed	knightware
+65	Wyvern	mkd	UNIQUE	44	65	6	90	0	1	/static/images/mkd/65.jpeg	http://www.knight-ware.com/cmg/mageknight/dungeon/%2065.html	78.9	100	57.8	f	confirmed	knightware
+543	Warbear	siniste	TOUGH	46	39	4	90	0	1	/static/images/siniste/39.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2039.html	57.6	70.8	44.3	f	confirmed	knightware
+589	Tomb Horror	siniste	WEAK	36	85	3	90	0	1	/static/images/siniste/85.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2085.html	25.7	32.3	19.1	f	confirmed	knightware
+861	Immortal Fanatic	ww	WEAK	23	61	2	180	0	1	/static/images/ww/61.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2061.html	27.5	39.4	15.6	f	confirmed	knightware
+862	Immortal Fanatic	ww	STANDARD	25	62	3	180	0	1	/static/images/ww/62.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2062.html	31.3	44.2	18.3	f	confirmed	knightware
+863	Immortal Fanatic	ww	TOUGH	27	63	4	180	0	1	/static/images/ww/63.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2063.html	35.4	49.5	21.4	f	confirmed	knightware
+864	Clurch Piper	ww	WEAK	15	64	2	90	0	1	/static/images/ww/64.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2064.html	34.2	53.2	15.2	f	confirmed	knightware
+868	Shelled One	ww	STANDARD	21	68	3	90	0	1	/static/images/ww/68.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2068.html	46.8	69.5	24.1	f	confirmed	knightware
+692	Troll Artillerist	alpha	STANDARD	33	68	3	90	12	1	/static/images/alpha/68.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2068.html	33.8	44.7	23	f	confirmed	nobleknight
+693	Troll Artillerist	alpha	TOUGH	38	69	4	90	12	1	/static/images/alpha/69.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2069.html	39.7	50.8	28.6	f	confirmed	nobleknight
+694	Living Elemental	alpha	WEAK	32	70	2	90	0	1	/static/images/alpha/70.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2070.html	47.7	64.7	30.7	f	confirmed	nobleknight
+695	Living Elemental	alpha	STANDARD	36	71	3	90	0	1	/static/images/alpha/71.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2071.html	51.6	68.1	35.2	f	confirmed	nobleknight
+696	Living Elemental	alpha	TOUGH	40	72	4	90	0	1	/static/images/alpha/72.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2072.html	55.6	71.4	39.8	f	confirmed	nobleknight
+697	Seething Knight	alpha	WEAK	25	73	2	90	0	1	/static/images/alpha/73.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2073.html	45.3	65	25.7	f	confirmed	nobleknight
+698	Seething Knight	alpha	STANDARD	28	74	3	90	0	1	/static/images/alpha/74.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2074.html	49.8	69.9	29.7	f	confirmed	nobleknight
+699	Seething Knight	alpha	TOUGH	31	75	4	90	0	1	/static/images/alpha/75.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2075.html	49.9	68.4	31.4	f	confirmed	nobleknight
+701	Bone Golem	alpha	STANDARD	32	77	3	90	0	1	/static/images/alpha/77.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2077.html	48	65.1	30.9	f	confirmed	nobleknight
+702	Bone Golem	alpha	TOUGH	36	78	4	90	0	1	/static/images/alpha/78.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2078.html	52	68.5	35.4	f	confirmed	nobleknight
+468	Stone Boar	pyramid	Standard	35	56	4	90	0	1	/static/images/pyramid/56.jpeg	http://www.knight-ware.com/cmg/mageknight/pyramid/%2056.html	42.2	55.6	28.9	f	confirmed	knightware
+395	Boombock	lancers	PROMO	28	155	0	90	6	1	/static/images/lancers/155.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/155.html	10.9	13.4	8.4	f	confirmed	knightware
+848	Bond Maker	ww	TOUGH	36	48	3	90	0	1	/static/images/ww/48.jpeg	http://www.knight-ware.com/cmg/mageknight/whirlwi/%2048.html	32.4	41.6	23.3	f	confirmed	knightware
+735	Slasher	alpha	TOUGH	18	111	5	90	4	1	/static/images/alpha/111.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/111.html	36.1	54.7	17.5	f	confirmed	nobleknight
+527	Dwarven Miner	siniste	STANDARD	26	23	2	90	6	1	/static/images/siniste/23.jpeg	http://www.knight-ware.com/cmg/mageknight/siniste/%2023.html	31.5	44.1	18.9	f	confirmed	knightware
+337	Fell Reaper On Skeletal Fell Beast	lancers	WEAK	36	97	3	180	0	1	/static/images/lancers/97.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2097.html	53.6	70.9	36.4	t	confirmed	nobleknight
+338	Fell Reaper On Skeletal Fell Beast	lancers	STANDARD	38	98	4	180	0	1	/static/images/lancers/98.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2098.html	53.7	69.9	37.5	t	confirmed	nobleknight
+339	Fell Reaper On Skeletal Fell Beast	lancers	TOUGH	43	99	5	180	0	1	/static/images/lancers/99.jpeg	http://www.knight-ware.com/cmg/mageknight/lancers/%2099.html	59.5	75.1	44	t	confirmed	nobleknight
+686	Wood Golem	alpha	STANDARD	26	62	3	90	0	1	/static/images/alpha/62.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2062.html	41.4	58.7	24.1	f	confirmed	nobleknight
+700	Bone Golem	alpha	WEAK	27	76	2	90	0	1	/static/images/alpha/76.jpeg	http://www.knight-ware.com/cmg/mageknight/rebelli/%2076.html	42.1	59.2	25	f	confirmed	nobleknight
 \.
 
 
 --
--- Data for Name: click_stats; Type: TABLE DATA; Schema: public; Owner: mageknight_user
+-- Data for Name: click_stats; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.click_stats (id, miniature_id, click_number, speed, attack, defense, damage, speed_ability_id, attack_ability_id, defense_ability_id, damage_ability_id) FROM stdin;
@@ -3383,18 +3382,6 @@ COPY public.click_stats (id, miniature_id, click_number, speed, attack, defense,
 2218	185	9	0	0	0	0	8	8	8	8
 2219	185	10	0	0	0	0	8	8	8	8
 2220	185	11	0	0	0	0	8	8	8	8
-2221	186	0	6	9	15	2	6	\N	17	\N
-2222	186	1	11	9	14	2	\N	\N	23	\N
-2223	186	2	10	8	13	2	\N	\N	23	\N
-2224	186	3	9	7	12	1	\N	\N	23	\N
-2225	186	4	8	6	11	1	\N	\N	32	\N
-2226	186	5	7	6	10	1	\N	\N	32	\N
-2227	186	6	0	0	0	0	8	8	8	8
-2228	186	7	0	0	0	0	8	8	8	8
-2229	186	8	0	0	0	0	8	8	8	8
-2230	186	9	0	0	0	0	8	8	8	8
-2231	186	10	0	0	0	0	8	8	8	8
-2232	186	11	0	0	0	0	8	8	8	8
 2233	187	0	8	8	15	2	\N	\N	\N	21
 2234	187	1	8	8	14	2	\N	\N	\N	21
 2235	187	2	7	7	13	2	\N	\N	\N	\N
@@ -6131,10 +6118,6 @@ COPY public.click_stats (id, miniature_id, click_number, speed, attack, defense,
 4966	414	9	0	0	0	0	8	8	8	8
 4967	414	10	0	0	0	0	8	8	8	8
 4968	414	11	0	0	0	0	8	8	8	8
-4969	415	0	13	6	8	2	\N	\N	\N	\N
-4970	415	1	12	5	7	2	\N	\N	\N	\N
-4971	415	2	11	4	5	2	\N	\N	\N	\N
-4972	415	3	10	4	0	0	\N	\N	\N	10
 4973	415	4	0	0	0	0	8	8	8	8
 4974	415	5	0	0	0	0	8	8	8	8
 4975	415	6	0	0	0	0	8	8	8	8
@@ -6143,11 +6126,6 @@ COPY public.click_stats (id, miniature_id, click_number, speed, attack, defense,
 4978	415	9	0	0	0	0	8	8	8	8
 4979	415	10	0	0	0	0	8	8	8	8
 4980	415	11	0	0	0	0	8	8	8	8
-4981	416	0	14	6	8	2	\N	\N	\N	\N
-4982	416	1	13	6	7	2	\N	\N	\N	\N
-4983	416	2	12	5	6	2	\N	\N	\N	\N
-4984	416	3	11	4	5	2	\N	\N	\N	\N
-4985	416	4	10	4	0	0	\N	\N	\N	10
 4986	416	5	0	0	0	0	8	8	8	8
 4987	416	6	0	0	0	0	8	8	8	8
 4988	416	7	0	0	0	0	8	8	8	8
@@ -6167,10 +6145,6 @@ COPY public.click_stats (id, miniature_id, click_number, speed, attack, defense,
 5002	417	9	0	0	0	0	8	8	8	8
 5003	417	10	0	0	0	0	8	8	8	8
 5004	417	11	0	0	0	0	8	8	8	8
-5005	418	0	14	8	7	2	\N	\N	\N	\N
-5006	418	1	14	6	6	1	\N	\N	\N	\N
-5007	418	2	13	5	5	1	\N	\N	\N	\N
-5008	418	3	12	4	0	0	\N	\N	\N	10
 5009	418	4	0	0	0	0	\N	8	8	8
 5010	418	5	0	0	0	0	8	8	8	8
 5011	418	6	0	0	0	0	8	8	8	8
@@ -6185,6 +6159,17 @@ COPY public.click_stats (id, miniature_id, click_number, speed, attack, defense,
 5020	419	3	4	5	12	1	\N	\N	\N	\N
 5021	419	4	4	0	11	0	\N	\N	\N	10
 5022	419	5	0	0	0	0	8	8	8	8
+5006	418	1	6	6	14	1	\N	\N	\N	\N
+5007	418	2	5	5	13	1	\N	\N	\N	\N
+5008	418	3	0	4	12	0	\N	\N	\N	10
+4969	415	0	8	6	13	2	\N	\N	\N	\N
+4970	415	1	7	5	12	2	\N	\N	\N	\N
+4971	415	2	5	4	11	2	\N	\N	\N	\N
+4972	415	3	0	4	10	0	\N	\N	\N	10
+4981	416	0	8	6	14	2	\N	\N	\N	\N
+4983	416	2	6	5	12	2	\N	\N	\N	\N
+4984	416	3	5	4	11	2	\N	\N	\N	\N
+4985	416	4	0	4	10	0	\N	\N	\N	10
 5023	419	6	0	0	0	0	8	8	8	8
 5024	419	7	0	0	0	0	8	8	8	8
 5025	419	8	0	0	0	0	8	8	8	8
@@ -9499,8 +9484,6 @@ COPY public.click_stats (id, miniature_id, click_number, speed, attack, defense,
 8334	719	5	6	7	13	3	\N	\N	\N	3
 8335	719	6	5	7	12	3	\N	\N	\N	3
 8336	719	7	4	6	11	2	\N	\N	\N	3
-8337	719	8	3	5	19	1	\N	\N	\N	\N
-8338	719	9	2	4	19	1	\N	\N	\N	\N
 8339	719	10	0	0	0	0	8	8	8	8
 8340	719	11	0	0	0	0	8	8	8	8
 8341	720	0	8	11	18	4	\N	\N	37	3
@@ -13883,11 +13866,15 @@ COPY public.click_stats (id, miniature_id, click_number, speed, attack, defense,
 12718	1084	9	4	8	14	2	\N	\N	23	\N
 12719	1084	10	4	7	13	2	\N	\N	23	\N
 12720	1084	11	0	0	0	0	8	8	8	8
+5005	418	0	7	8	14	2	\N	\N	\N	\N
+4982	416	1	7	6	13	2	\N	\N	\N	\N
+8337	719	8	3	5	10	1	\N	\N	\N	\N
+8338	719	9	2	4	10	1	\N	\N	\N	\N
 \.
 
 
 --
--- Data for Name: factions; Type: TABLE DATA; Schema: public; Owner: mageknight_user
+-- Data for Name: factions; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.factions (id, name) FROM stdin;
@@ -13907,7 +13894,7 @@ COPY public.factions (id, name) FROM stdin;
 
 
 --
--- Data for Name: miniature_factions; Type: TABLE DATA; Schema: public; Owner: mageknight_user
+-- Data for Name: miniature_factions; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.miniature_factions (miniature_id, faction_id) FROM stdin;
@@ -14096,7 +14083,6 @@ COPY public.miniature_factions (miniature_id, faction_id) FROM stdin;
 183	1
 184	4
 185	4
-186	7
 187	8
 188	8
 189	8
@@ -15035,18 +15021,6 @@ COPY public.miniature_factions (miniature_id, faction_id) FROM stdin;
 1045	6
 1046	1
 1046	6
-1047	12
-1048	12
-1049	12
-1050	12
-1051	12
-1052	12
-1053	12
-1054	12
-1055	12
-1056	12
-1057	12
-1058	12
 1059	1
 1059	5
 1060	1
@@ -15071,32 +15045,70 @@ COPY public.miniature_factions (miniature_id, faction_id) FROM stdin;
 1069	5
 1070	5
 1070	8
+1076	2
+1075	2
+1084	3
+1083	3
+1082	3
+1081	3
+1080	3
+1072	4
+1071	4
+1077	6
+1079	7
+1073	8
+1074	8
+1078	9
+1047	2
+1047	9
+1048	2
+1048	9
+1049	2
+1049	9
+1050	2
+1050	9
+1051	2
+1051	9
+1052	2
+1052	9
+1053	2
+1053	9
+1054	2
+1054	9
+1055	2
+1055	9
+1056	2
+1056	9
+1057	2
+1057	9
+1058	2
+1058	9
 \.
 
 
 --
--- Name: abilities_id_seq; Type: SEQUENCE SET; Schema: public; Owner: mageknight_user
+-- Name: abilities_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.abilities_id_seq', 40, true);
 
 
 --
--- Name: click_stats_id_seq; Type: SEQUENCE SET; Schema: public; Owner: mageknight_user
+-- Name: click_stats_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.click_stats_id_seq', 12720, true);
 
 
 --
--- Name: factions_id_seq; Type: SEQUENCE SET; Schema: public; Owner: mageknight_user
+-- Name: factions_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.factions_id_seq', 12, true);
 
 
 --
--- Name: miniatures_id_seq; Type: SEQUENCE SET; Schema: public; Owner: mageknight_user
+-- Name: miniatures_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.miniatures_id_seq', 1084, true);
@@ -15106,5 +15118,5 @@ SELECT pg_catalog.setval('public.miniatures_id_seq', 1084, true);
 -- PostgreSQL database dump complete
 --
 
-\unrestrict IAfMAS0gVO1qy4V5mdckv2VgWxTgS6QulcSkjEHi100QMxlp53D9gL2gvfOCKhh
+\unrestrict 8d780Bvqef05VunOVI1cWabuXvR8xdI02PSabcIZWqcHXcSw2OlU5Zaskwib4fN
 
